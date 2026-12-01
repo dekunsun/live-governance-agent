@@ -2,7 +2,7 @@
 
 **English summary** · [中文（完整版）](PRD.md)
 
-Dekun Sun · summary of PRD v3.5 (Oct 21, 2026). This page condenses the full PRD, which is written in Chinese; where the two differ, the full PRD is authoritative. Strategies, markets, guilds and numbers are synthetic. Values written as xxx / xx are to be set from real baselines before launch, and numbers marked "prototype" come from the synthetic world.
+Dekun Sun · summary of PRD v3.5 (Oct 21, 2026). This page condenses the full PRD, which is written in Chinese; where the two differ, the full PRD is authoritative. The engineering view is in the [technical summary](technical-one-pager.en.md). Strategies, markets, guilds and numbers are synthetic. Values written as xxx / xx are to be set from real baselines before launch, and numbers marked "prototype" come from the synthetic world.
 
 Terms: a *strategy* is an enforcement rule on the platform, a *policy* is the written rule it implements, a *guild* is an agency that manages creators, and a *metric definition* is the agreed way a number is counted (denominator, window, version).
 

@@ -8,7 +8,7 @@ It simulates a mature live-streaming governance platform and puts a read-only co
 
 **Status:** prototype, evaluation and post-training experiments complete (2026-10-19). The documents were consolidated into one PRD and one technical appendix on 2026-10-21.
 
-**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Full PRD (Chinese)](docs/PRD.md) · [Technical one-pager (Chinese)](docs/technical-one-pager.md) · [Post-training report (Chinese)](reports/posttrain_report.md) · [Eval report (Chinese)](reports/eval_report.md)
+**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Full PRD (Chinese)](docs/PRD.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Full technical one-pager (Chinese)](docs/technical-one-pager.md) · [Post-training report (Chinese)](reports/posttrain_report.md) · [Eval report (Chinese)](reports/eval_report.md)
 
 In this repository a *strategy* is an enforcement rule on the platform (for example S-102), a *policy* is the written rule it implements, and a *guild* is an agency that manages creators.
 
@@ -47,7 +47,7 @@ In this repository a *strategy* is an enforcement rule on the platform (for exam
 
 3. **Conclusions.** Fix the interaction layer first, then the demonstrations, and reinforcement learning last: the three differ by about an order of magnitude in return for effort. A 4B model is enough for this task. A single run varies by about ±8 tasks, so gates are set on the median over several seeds. The numbers measure only agreement with the rule engine; validation on real data is a gate before launch. Frontier models used without training (79–81%) do not reach the fine-tuned 4B model (94–96%), and the gap is in platform conventions, not capability. The prototype also shows that a governance platform can be turned into a training environment with an answer key (tools, tasks, grader). That is its value to the model side: an environment that can be used directly is more useful than raw data.
 
-4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical one-pager](docs/technical-one-pager.md) and every experiment number is in the [post-training report](reports/posttrain_report.md); both are in Chinese.
+4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical summary](docs/technical-one-pager.en.md), and every experiment number is in the [post-training report](reports/posttrain_report.md) (Chinese).
 
 Strategies, markets, guilds and numbers in this repository are synthetic. Values written as xxx / xx are to be set from real baselines before launch, and numbers marked "prototype" come from the synthetic world.
 
@@ -138,6 +138,7 @@ live-governance-agent/
   demo/                     sources for the partner demo page and the flow animation (see demo/README.md); feedback_to_tasks.py turns partner feedback into new tasks to label
   docs/PRD.en.md            PRD summary (English)
   docs/PRD.md               full PRD, v3.5 (Chinese)
+  docs/technical-one-pager.en.md  technical summary (English)
   docs/technical-one-pager.md   PRD appendix, engineering view (Chinese): evaluation, agent architecture, model knowledge and prompts, gated online learning
   docs/simulated-*.md       plain-language notes on the simulated strategy library and data (Chinese)
   posttrain/                post-training prototype: multi-world environment, tasks, grader, LoRA SFT and evaluation

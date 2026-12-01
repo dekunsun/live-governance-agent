@@ -1,5 +1,7 @@
 # 治理策略助手 原型技术说明（PRD 附件，研发视角，v1.9）
 
+[English summary](technical-one-pager.en.md) · **中文（完整版）**
+
 Oct 21, 2026 · Dekun Sun · 全部基于本仓库的可运行原型与合成数据；不含任何真实平台的内部实现。
 
 本文是 [PRD.md](PRD.md) 的研发附件，从研发视角回答三件事：系统怎么搭、关键选择为什么这样选、现在做到了什么。背景、目标、方案选型、结果与结论以 PRD 为准，这里不重复。后训练过程与全部数字见 [../reports/posttrain_report.md](../reports/posttrain_report.md)。
