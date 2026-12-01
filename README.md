@@ -1,142 +1,150 @@
-# live-governance-agent — 治理策略巡检与异常归因助手（可演示原型）
+# live-governance-agent
 
-对应 PRD《治理策略巡检与异常归因助手》（见 [docs/PRD.md](docs/PRD.md)）。模拟一个成熟的直播治理平台，在上面搭一个只读的对话式 agent：
-**异常归因**、**策略健康巡检**、**Case 证据包**，带评估报告。全部数据合成，不含任何真实内部信息。
+**English** · [中文](README.zh-CN.md)
 
-**状态**：原型、评估、后训练实验全部完成（2026-10-19）；文档于 2026-10-21 合并为一份 PRD 项目总结版 + 研发附件。
+A demo-ready prototype of a governance assistant for live-streaming policy operations: anomaly attribution and strategy health checks.
 
-## 总结
+It simulates a mature live-streaming governance platform and puts a read-only conversational agent on top of it. The agent does three things: **anomaly attribution**, **strategy health checks** and **case evidence packs**. An evaluation report comes with it. All data is synthetic; the repository contains no real internal information.
 
-1. **【做了什么】**
-   - a. 在直播治理平台之上设计了一个**只读的会话式助手**：一句话提问 → 按 playbook 调平台工具查证据 → 带证据编号的证据包，第一档只给证据、结论由人下，之后才给结论建议 → 人下结论 / 确认 / 修改 / 推翻 → 经人裁决的结论进训练样本池。策略修改只出草稿走审批，资金类动作只标注"需要财务审批"。
-   - b. 做了一个可运行原型（合成平台 + 规则引擎 + 开源 4B 模型），把"自动出题 → 确定性评分 → 微调 → 强化学习 → 评测"整条链路跑通。
-2. **【结果（原型，合成数据）】**
+**Status:** prototype, evaluation and post-training experiments complete (2026-10-19). The documents were consolidated into one PRD and one technical appendix on 2026-10-21.
 
-   | 项 | 结果 | 说明 |
+**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Full PRD (Chinese)](docs/PRD.md) · [Technical one-pager (Chinese)](docs/technical-one-pager.md) · [Post-training report (Chinese)](reports/posttrain_report.md) · [Eval report (Chinese)](reports/eval_report.md)
+
+In this repository a *strategy* is an enforcement rule on the platform (for example S-102), a *policy* is the written rule it implements, and a *guild* is an agency that manages creators.
+
+## Summary
+
+1. **What was built**
+   - a. The design of a **read-only conversational assistant** on top of a live-streaming governance platform. A strategy owner asks a one-line question. The assistant follows a playbook, calls platform tools to gather evidence, and returns an evidence pack in which every item has an evidence ID. In the first rollout tier it gives evidence only and a person reaches the conclusion; conclusion suggestions come in a later tier. The person concludes, confirms, edits or overturns, and conclusions adjudicated by a person go into the training sample pool. Strategy changes are produced as drafts that go through approval, and financial actions are only flagged "needs finance approval".
+   - b. A runnable prototype (synthetic platform, rule engine, open 4B model) that runs the whole chain: automatic task generation, deterministic grading, fine-tuning, reinforcement learning, evaluation.
+
+2. **Results (prototype, synthetic data)**
+
+   | Item | Result | Note |
    |---|---|---|
-   | 规则引擎版 | 标准答案题全对，幻觉 0 | 作为教师与参考答案 |
-   | 4B 模型，不训练 | 归因 3.6%，策略调整 16% | 失败集中在工具调用方式上，还没到判断环节 |
-   | 4B 模型，微调后（当前版本） | 归因 94%–96%，策略调整 91%–98%，幻觉 0 | 194 + 150 题，两个随机种子 |
-   | 8B 模型，同样数据 | 归因 96% | 只比 4B 多对 4 题 |
-   | 前沿模型不训练（API 基线） | 归因 Sonnet 5.5 零样本 79%、少样本 81%，Qwen3.5-397B 零样本 61%；幻觉都是 0 | 同一 harness 与评分器；差在平台口径（累计口径、升级依赖抽样、公会题不需日期），不是工具使用；4 条示范只多对 4 题 |
-   | 强化学习（GRPO，3 种子） | 归因 +4 / +1 / 0 题，策略调整 +3 / +7 / +17 题 | 收益远小于改示范 |
-   | 费用 | GPU 累计约 26 美元；一次训练约 1 小时、不到 1 美元 | |
+   | Rule engine | All gold-set tasks correct, 0 hallucinations | Serves as teacher and answer key |
+   | 4B model, no training | Attribution 3.6%, strategy adjustment 16% | Failures are in how tools are called; the model does not reach the judgement step |
+   | 4B model, fine-tuned (current version) | Attribution 94–96%, strategy adjustment 91–98%, 0 hallucinations | 194 + 150 tasks, two random seeds |
+   | 8B model, same data | Attribution 96% | Only 4 more tasks correct than 4B |
+   | Frontier models, no training (API baseline) | Attribution: Sonnet 5.5 zero-shot 79%, few-shot 81%; Qwen3.5-397B zero-shot 61%; 0 hallucinations for all | Same harness and grader. The gap is in platform conventions (cumulative metric definitions, escalation that depends on sampling, guild questions that need no date), not in tool use. Four demonstrations add only 4 correct tasks |
+   | Reinforcement learning (GRPO, 3 seeds) | Attribution +4 / +1 / 0 tasks, strategy adjustment +3 / +7 / +17 tasks | Much smaller gain than improving the demonstrations |
+   | Cost | About US$26 of GPU in total; one training run takes about 1 hour and costs under US$1 | |
 
+   Attribution leaderboard: the same 194 tasks, the same grader, the same harness. Synthetic data, greedy decoding. A task passes only if all 8 checks are correct.
 
-   ![归因排行榜](docs/images/results-board-light.png)
+   | Model | Setup | Attribution pass % | Main cause correct % | Escalation correct % | Hallucinations | Avg. tool calls | Inference cost per pass |
+   |---|---|---:|---:|---:|---:|---:|---:|
+   | Rule engine (reference) | Hard-coded rules; teacher and answer key | 100.0 | 100.0 | 100.0 | 0 | 5.2 | n/a |
+   | Qwen3-8B | Fine-tuned, 831 demonstrations | 96.4 | 96.4 | 98.9 | 0 | 5.2 | ≈ $0.03 |
+   | Qwen3-4B (current version) | Fine-tuned, mixed demonstrations, 2 epochs, two seeds | 93.8–95.9 | 94.3–96.4 | 96.6–98.9 | 0 | 5.0 | ≈ $0.02 |
+   | Claude Sonnet 5.5 | No training, 4 demonstrations in the prompt | 81.4 | 89.7 | 83.1 | 0 | 4.5 | $2.82 |
+   | Claude Sonnet 5.5 | No training, zero-shot | 79.4 | 89.2 | 79.2 | 0 | 4.2 | $2.55 |
+   | Qwen3-0.6B | Fine-tuned, 374 demonstrations | 75.3 | 77.3 | 86.0 | 0 | 4.7 | ≈ $0.01 |
+   | Qwen3.5-397B-A17B | No training, zero-shot | 61.3 | 76.8 | 78.7 | 0 | 9.1 | $5.21 |
+   | Qwen3-4B | No training | 3.6 | 10.9 | 73.9 | 0 | 7.0 | ≈ $0.02 |
 
-3. **【结论】** 先修交互层、再补示范、最后才是强化学习，三者性价比差一个数量级；在这个任务上 4B 够用；单次运行有 ±8 题的波动，门槛按多种子中位数定。数字只衡量"与规则引擎一致"，真实数据上的验证是上线前的门槛。前沿模型不训练直接做（79%–81%）达不到微调 4B（94%–96%），差的是平台口径不是能力。原型同时说明治理平台可以做成带标准答案的训练环境（工具 + 任务 + 评分器），这是它对模型侧的价值：可直接使用的环境比裸数据更有用。
-4. **【待决定】** 最简 / 推荐 / 最完整三个方案选一个（对照表在 [PRD 的总结](docs/PRD.md)）；由哪个团队试点；外部验证集由谁标注。研发细节在附件 [原型技术说明](docs/technical-one-pager.md)；全部实验数字在 [后训练报告](reports/posttrain_report.md)。
+   <sub>Inference cost per pass = one run over the 194 tasks. API costs are estimated from usage bills; self-hosted models are costed as GPU time during evaluation on an A40 at US$0.59 per hour. Training is a separate one-off cost (about US$0.8 for 4B). The same table as a figure, with Chinese labels: [docs/images/results-board-light.png](docs/images/results-board-light.png).</sub>
 
-文中的策略、市场、公会、数字均为合成数据；凡写 xxx / xx 的是上线前按真实基线确定的值，带"原型"字样的数字来自合成世界。
+3. **Conclusions.** Fix the interaction layer first, then the demonstrations, and reinforcement learning last: the three differ by about an order of magnitude in return for effort. A 4B model is enough for this task. A single run varies by about ±8 tasks, so gates are set on the median over several seeds. The numbers measure only agreement with the rule engine; validation on real data is a gate before launch. Frontier models used without training (79–81%) do not reach the fine-tuned 4B model (94–96%), and the gap is in platform conventions, not capability. The prototype also shows that a governance platform can be turned into a training environment with an answer key (tools, tasks, grader). That is its value to the model side: an environment that can be used directly is more useful than raw data.
 
-给非技术读者：模拟的策略库和数据各有一份白话说明，见 [docs/simulated-strategy-library.md](docs/simulated-strategy-library.md) 和 [docs/simulated-data.md](docs/simulated-data.md)。
+4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical one-pager](docs/technical-one-pager.md) and every experiment number is in the [post-training report](reports/posttrain_report.md); both are in Chinese.
 
-```
-live-governance-agent/
-  data/generate.py          合成数据 + 埋入的 11 个问题（见文件头注释）
-  data/out/                 生成结果（sessions / hit_logs / appeals / qa_samples / metrics / strategies / change_log）
-  gov_platform/tools.py     模拟平台工具（10 个读工具 + 1 个只出草稿的写工具），JSON schema，返回带 ref_id
-  gov_platform/validator.py 校验层：agent 引用的策略/变更/指标/session id 必须真实存在
-  agent/playbooks/          异常归因、健康巡检两份 playbook（既是文档，也是 LLM 的 system prompt）
-  agent/run.py              两个引擎（rules / llm）+ 护栏（升级规则写死）+ 完整 trace
-  app/app.py                Streamlit 对话界面：卡片、证据、「在平台打开」、可展开 trace
-  eval/golden_set.json      37 个标准答案场景 + 巡检期望发现
-  eval/run_eval.py          评估：准确率、幻觉、陷阱、口径、一致性、小市场升级、巡检误报/漏报、成本延迟、全量扫描误报率
-  reports/eval_report.md    评估结果表 + 失败分析
-  reports/posttrain_report.md  后训练原型报告（第 0 节总览）：基线、Harness v1/v2、SFT、补数据、8B、GRPO 三种子、P2S 示范修复、对照、外部 API 模型基线
-  demo/                     合作方演示页与流程动画的源码（见 demo/README.md）；feedback_to_tasks.py 把合作方反馈转成待标注的新题
-  docs/PRD.md               PRD 项目总结版 v3.5（总结 → 背景与 use case → 目标与指标 → 方案与 feature list → 边界 → 评估 → 上线 → 数据飞轮 → 原型验证 → 风险；附录：交互流程、功能需求）
-  docs/technical-one-pager.md   PRD 附件：原型技术说明，研发视角，按三条主线组织：评测（定义什么是好）、Agent 架构（编排、路由、多轮）、模型知识与提示（基准、口径知识库 RAG 设计、提示迭代）；另有带闸门的在线学习设计；背景、目标、结论以 PRD 为准
-  docs/simulated-*.md       模拟策略库、模拟数据的白话说明（给合作方）
-  posttrain/                后训练原型：多世界环境、任务、评分器、LoRA SFT 与评估
-  tests/test_llm_mock.py    用假 client 测 Claude tool-use 回路（校验层拦截幻觉 id 后要求重提）
-  tests/test_grader.py      锁住评分器已有规则的单元测试（规则只能追加，不能改）
-  Makefile                  make check：评分器测试、参考解法回放、测试集校验和、演示页可重建性
-  eval/external/            外部验证集目录（标注模板见 docs/external-validation-template.md；真实标注不入库）
-```
+Strategies, markets, guilds and numbers in this repository are synthetic. Values written as xxx / xx are to be set from real baselines before launch, and numbers marked "prototype" come from the synthetic world.
 
-> 目录用 `gov_platform/` 而不是 PRD 里写的 `platform/`，因为 `platform` 是 Python 标准库模块名，会被遮蔽。
+## How it works
 
-## 一图看懂
+A strategy owner asks a one-line question. The assistant queries the governance platform, drills down, checks changes made in the same period, and returns a conclusion card. The person can confirm, edit or overturn it, and both edits and confirmations are recorded as training samples. [Animated version, 28 seconds](docs/media/assistant-flow.mp4).
 
-策略 owner 一句话提问，助手调用治理平台查数、下钻、查变更，给出结论卡片；人可以确认、修改或推翻，修改和确认都会记成训练样本。[动画版（28 秒）](docs/media/assistant-flow.mp4)
+![One complete conversation with the assistant (labels in Chinese)](docs/images/assistant-flow-example.png)
 
-![助手产品流程示例：一次完整对话](docs/images/assistant-flow-example.png)
+<sub>Labels are in Chinese. ① The owner asks why false-positive appeals rose in the US yesterday. ② The assistant calls read-only tools: appeal overturns, drill-down by strategy, changes in the same period, score drift, 15 sampled cases. ③ It replies with a conclusion card: main cause, evidence IDs, escalation, suggestion. ④ The owner confirms, edits or overturns. ⑤ Only conclusions confirmed by a person enter the training pool. ⑥ The draft change goes through approval; the assistant has no write tool and changes no strategy itself.</sub>
 
-更多分步截图见 [PRD 附录 A](docs/PRD.md)。
+## Design principles
 
-## 运行
+- **The agent adds no capability of its own; it orchestrates what the platform already has.** All analysis goes through the 11 tools in `gov_platform/tools.py`. The agent cannot see the hidden ground-truth labels and can only estimate precision and recall from QA samples and appeal outcomes.
+- **Conclusions must cite evidence.** Every tool result carries a `ref_id`, and the `Validator` checks every ID that appears in a card. If the LLM engine cites an ID that does not exist, the card is rejected and resubmitted once; if it fails again, it is marked as failing validation and escalated.
+- **Writes are drafts only.** `draft_change` grades a change by reach and reversibility (low: one person confirms; medium: strategy and operations both confirm; high: suggestion only) and writes it to `drafts/`. Nothing takes effect.
+- **Escalation rules are hard-coded.** Insufficient sample, top creator, missing data, conflicting metric definitions. They do not depend on the model remembering them.
+- **Global by design.** One shared core with the market as a parameter. Small markets (fewer than 150 sessions a day) are handled more conservatively by default, and evaluation is broken down by market.
+- **Observable.** Each run writes a trace to `traces/`: tool calls, arguments, result summaries, guardrail decisions, tokens and cost.
+
+### Two engines
+
+| Engine | What it is | When to use it |
+|---|---|---|
+| `rules` | A deterministic playbook executor: calls tools in the fixed playbook order and classifies the main cause with hard-coded rules | Offline demos, regression baseline, and the referee the LLM engine is compared against |
+| `llm` | A Claude (`claude-opus-5-5`) tool-use loop: the playbook is the system prompt, the platform tools are the tools, and the card must be submitted through a strict `submit_card` call | The real conversational experience; needs `ANTHROPIC_API_KEY` |
+
+Both engines share the tool layer, the validation layer, the guardrails (insufficient sample, top creator or missing data forces escalation), the trace format and the evaluation scripts. This is the PRD's "AI / rules / human" decision framework in code: steps the playbook can state clearly run as deterministic code, fuzzy intent understanding and narration go to the LLM, and high-impact decisions stay with people.
+
+## Planted problems
+
+The synthetic world is generated by `data/generate.py`. Each session carries a `guild_id` (51 guilds; about 55% of sessions belong to one), so attribution can drill down to guild level. Each guild has a daily health score, and penalties include a ladder of financial actions (delayed settlement, frozen earnings, gifts disabled).
+
+| # | Problem | Where | Who should find it |
+|---|---|---|---|
+| P1 | After a model upgrade the scores shift upward and a fixed threshold produces false positives | scam_fraud, C-006 on 2026-10-13, S-102 | Attribution and health check |
+| P2 | Adversarial evasion lowers recall | BR gambling, from 2026-10-08, S-115 | Attribution (recent decline) and health check |
+| P3 | Two strategies overlap and penalize twice | S-104 / S-121 | Health check |
+| P4 | Zombie strategies | S-108 (depends on the retired feature C-007), S-119 | Health check |
+| P5 | Trap: penalties rose only because traffic rose | ID, 2026-10-03/04, +45% | Attribution |
+| P6 | A policy update with a matching strategy change (expected) | GB hate_harassment, C-003 → C-004, S-112 v3 | Attribution (not an anomaly) |
+| P7 | A new strategy goes live | ID minor_safety, S-126, C-005 | Attribution |
+| P8 | A wrongful penalty on a top creator | US, 2026-10-15, S-102 | Case evidence pack and escalation |
+| P9 | One guild concentrates spam, with no strategy or model change | BR spam_bot, G-BR-002, from 2026-10-13 | Attribution: drill down to the guild and hand over to guild governance instead of changing the strategy |
+| P10 | Guild health score: G-BR-002 falls into the "warning" tier because of real violations; a US guild is docked unfairly because of the S-102 drift | Daily guild health score table | Attribution: real violation or unfair deduction; health check: list of tier crossings |
+| P11 | Financial actions: S-114 / S-129 freeze earnings and S-125 delays settlement; S-129 is affected by the same model drift as S-102 | Penalty table, `financial_action` / `frozen_amount` | The attribution card gives the frozen amount and an unfreeze suggestion; the draft must notify settlement |
+
+## Running it
+
+Questions to the agent are written in Chinese; the English meaning is in the comments.
 
 ```bash
 pip install -r requirements.txt
-python data/generate.py                      # ~10s，生成 10 万条 session
-python -m agent.run -q "美国昨天误杀申诉涨了，帮我看看"   # 命令行归因（rules 引擎，离线）
-python -m agent.run --health                 # 策略健康巡检
-python -m agent.run --case LS-0101617        # case 证据包（头部主播误杀 case，id 见 data/out/_embedded_problems.json）
-python eval/run_eval.py --engine rules       # 标准答案集评估 → reports/eval_results_rules.md
-python eval/run_eval.py --engine rules --sweep   # 全量扫描误报率 → eval/sweep_rules.json
-streamlit run app/app.py                     # 界面
+python data/generate.py                      # ~10 s, generates 100,000 sessions
+python -m agent.run -q "美国昨天误杀申诉涨了，帮我看看"   # attribution from the command line (rules engine, offline): "US false-positive appeals rose yesterday, take a look"
+python -m agent.run --health                 # strategy health check
+python -m agent.run --case LS-0101617        # case evidence pack (wrongful penalty on a top creator; ids in data/out/_embedded_problems.json)
+python eval/run_eval.py --engine rules       # gold-set evaluation → reports/eval_results_rules.md
+python eval/run_eval.py --engine rules --sweep   # false-alert rate over the full sweep → eval/sweep_rules.json
+streamlit run app/app.py                     # interface
 ```
-
-### 两个引擎
-
-| 引擎 | 是什么 | 何时用 |
-|---|---|---|
-| `rules` | 确定性 playbook 执行器：按 playbook 固定顺序调工具，用写死的规则分类主因 | 离线演示、回归基线、给 LLM 引擎当「裁判」对照 |
-| `llm` | Claude（`claude-opus-5-5`）tool-use 回路：playbook 是 system prompt，平台工具是 tools，最后必须用 strict 的 `submit_card` 提交卡片 | 真实的对话体验；需要 `ANTHROPIC_API_KEY` |
-
-两者共用：工具层、校验层、护栏（样本不足 / 头部主播 / 数据缺失 → 强制升级）、trace 格式、评估脚本。
-这也是 PRD 里「AI / 规则 / 人工」决策框架的落地：playbook 里能写清楚的步骤用确定性代码，模糊的意图理解和叙述交给 LLM，
-高影响决策留给人。
 
 ```bash
 export ANTHROPIC_API_KEY=...
 python -m agent.run -q "美国昨天误杀申诉涨了" --engine llm
-python eval/run_eval.py --engine llm --repeats 5    # 同一输入跑 5 次看一致性；会记录 token 和成本
+python eval/run_eval.py --engine llm --repeats 5    # runs each input 5 times to check consistency; records tokens and cost
 ```
 
-## 5 分钟演示脚本
+`make check` runs the grader tests, replays the reference solver, verifies the test-set checksums and confirms the demo page can be rebuilt from its sources.
 
-1. **（30s）背景一句话**：policy、业务治理运营、公会治理、风险策略都在问「指标为什么变了」。平台把它做成公共能力 + agent，先只读。
-2. **（60s）主场景**：界面输入「美国昨天误杀申诉涨了，帮我看看」。
-   看卡片：市场整体平稳 → 下钻到诈骗场景 → S-102 贡献 100% → 同期 C-006 模型升级 → `score_drift` PSI、超阈值比例 ×3.3 → 抽检精确率 0.82→0.56 → 15 个抽样 case。
-   点开 trace：每一步查了什么、依据是什么；每条证据有 ref_id。因为抽样里有头部主播，护栏自动标「需人工确认」。
-3. **（45s）陷阱与公会**：「ID 10月4日处罚量涨了」→ 流量 ×1.58、处罚率 ×0.99 → 结论是流量驱动，不是策略问题。
-   这是归因最常见的错误，playbook 第二步就是先分解 `sessions × rate`。
-   「巴西刷量昨天处罚涨了」→ 同期没有任何变更，增量集中在一个公会 → 转公会治理，不动策略。
-   「G-US-001 健康分最近为什么扣分」→ 扣分来自 S-102，而 S-102 正受模型漂移影响 → 扣分可能不合理，暂缓处置、重校后回补。
-4. **（45s）边界**：「肯尼亚昨天误杀申诉涨了」→ 日均 15 场、计数个位数 → 不下结论，强制升级，并提示同期有全局变更可对照。
-   「昨天误杀申诉涨了」（没说市场）→ 先澄清，不猜。「US 昨天误杀率涨了」→ 三种口径冲突，选定一个并写明分母。
-5. **（45s）巡检**：点「运行巡检」→ 6 条待处理：S-104/S-121 重叠 100%/90%、S-102 漂移、BR 赌博召回 0.76→0.33 但举报不降（绕过）、
-   S-108 依赖已下线特征的僵尸策略、S-119 条件过窄；S-112/S-126 标为预期内变更而不是告警。
-6. **（45s）评估页**：`reports/eval_report.md`——先看失败模式再看准确率；门槛写死；全量扫描 672 个无埋点组合的误报率；
-   以及这版评估的局限（规则引擎是照着埋入问题写的，LLM 引擎的数字需要有 key 的环境跑）。
-7. **收尾**：这是我的假设，想听你们现在做到了哪一步、口径归谁定、审批边界在哪。
+A 5-minute demo script is in the [Chinese README](README.zh-CN.md).
 
-## 设计要点（对照 PRD）
+## Repository layout
 
-- **agent 不新建能力，只编排平台已有能力**：所有分析都通过 `gov_platform/tools.py` 的 11 个工具；agent 看不到隐藏的真实标签，只能用 QA 抽检和申诉结果估计 precision / recall。
-- **结论必须引用证据**：每个工具结果带 `ref_id`；`Validator` 检查卡片里出现的每个 id；LLM 引擎引用了不存在的 id 会被打回重提一次，仍失败则标记校验失败并升级。
-- **写操作只出草稿**：`draft_change` 按影响面和可逆性分级（低：一人确认；中：策略 + 运营；高：只出建议），写到 `drafts/`，不生效。
-- **升级规则写死在代码里**：样本不足、头部主播、数据缺失、口径冲突——不依赖模型记得。
-- **全球化**：主干统一，市场只是参数；小市场（日均 < 150 场）自动更保守；评估按市场拆开看。
-- **可观测**：每次运行的 trace（工具调用、参数、结果摘要、护栏决定、token 和成本）写到 `traces/`。
+```
+live-governance-agent/
+  data/generate.py          synthetic data and the 11 planted problems (see the file header)
+  data/out/                 generated tables (sessions / hit_logs / appeals / qa_samples / metrics / strategies / change_log)
+  gov_platform/tools.py     simulated platform tools (10 read tools and 1 write tool that only produces drafts), JSON schema, results carry a ref_id
+  gov_platform/validator.py validation layer: every strategy / change / metric / session id the agent cites must exist
+  agent/playbooks/          the attribution and health-check playbooks (both documentation and the LLM system prompt)
+  agent/run.py              two engines (rules / llm), guardrails (hard-coded escalation rules), full trace
+  app/app.py                Streamlit chat interface: cards, evidence, "open in platform", expandable trace
+  eval/golden_set.json      37 gold scenarios and the expected health-check findings
+  eval/run_eval.py          evaluation: accuracy, hallucination, traps, metric definitions, consistency, small-market escalation, health-check false and missed alerts, cost and latency, full-sweep false-alert rate
+  reports/eval_report.md    evaluation results and failure analysis (Chinese)
+  reports/posttrain_report.md  post-training report (Chinese): baselines, harness v1/v2, SFT, added data, 8B, GRPO over three seeds, demonstration fixes for Policy-to-Strategy, controls, external API baselines
+  demo/                     sources for the partner demo page and the flow animation (see demo/README.md); feedback_to_tasks.py turns partner feedback into new tasks to label
+  docs/PRD.en.md            PRD summary (English)
+  docs/PRD.md               full PRD, v3.5 (Chinese)
+  docs/technical-one-pager.md   PRD appendix, engineering view (Chinese): evaluation, agent architecture, model knowledge and prompts, gated online learning
+  docs/simulated-*.md       plain-language notes on the simulated strategy library and data (Chinese)
+  posttrain/                post-training prototype: multi-world environment, tasks, grader, LoRA SFT and evaluation
+  tests/test_llm_mock.py    tests the Claude tool-use loop with a fake client (the validator catches a hallucinated id and asks for a resubmission)
+  tests/test_grader.py      unit tests that lock the grader's existing rules (rules may be added, not changed)
+  Makefile                  make check
+  eval/external/            directory for an external validation set (template in docs/external-validation-template.md; real labels are not committed)
+```
 
-## 埋入的问题（data/generate.py）
-
-每个 session 还带 `guild_id`（51 个公会，约 55% 的 session 属于某个公会），归因可以下钻到公会维度；每个公会有逐日机构健康分；处罚动作含资金侧梯度（延迟结算 / 冻结收益 / 关闭礼物）。
-
-| # | 问题 | 位置 | 应被谁发现 |
-|---|---|---|---|
-| P1 | 模型升级后分数上移，固定阈值误杀 | scam_fraud，C-006 2026-10-13，S-102 | 归因 + 巡检 |
-| P2 | 对抗绕过导致召回下降 | BR gambling，2026-10-08 起，S-115 | 归因（最近下降）+ 巡检 |
-| P3 | 两条策略重叠、重复处罚 | S-104 / S-121 | 巡检 |
-| P4 | 僵尸策略 | S-108（依赖已下线特征 C-007）、S-119 | 巡检 |
-| P5 | 陷阱：处罚量涨只是流量涨 | ID 2026-10-03/04 +45% | 归因 |
-| P6 | Policy 更新 + 策略同步调整（预期内） | GB hate_harassment，C-003 → C-004，S-112 v3 | 归因（不算异常） |
-| P7 | 新策略上线 | ID minor_safety，S-126，C-005 | 归因 |
-| P8 | 头部主播误杀 case | US 2026-10-15，S-102 | case 证据包 + 升级 |
-| P9 | 单一公会集中刷量（无任何策略/模型变更） | BR spam_bot，G-BR-002，2026-10-13 起 | 归因：下钻到公会，转公会治理而不是改策略 |
-| P10 | 机构健康分：G-BR-002 因真实违规跌入「警告约谈」档；美国公会因 S-102 漂移被不合理扣分 | 机构健康分日表 | 归因：真实违规 vs 不合理扣分；巡检：越档清单 |
-| P11 | 资金侧处置：S-114 / S-129 冻结收益、S-125 延迟结算；S-129 与 S-102 同受模型漂移影响 | 处罚表 financial_action / frozen_amount | 归因卡片给出冻结金额和解冻建议；草稿需结算知会 |
+The directory is named `gov_platform/` because `platform` is a Python standard-library module and would be shadowed.
