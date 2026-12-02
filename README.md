@@ -8,7 +8,9 @@ It simulates a mature live-streaming governance platform and puts a read-only co
 
 **Status:** prototype, evaluation and post-training experiments complete (2026-10-19). The documents were consolidated into one PRD and one technical appendix on 2026-10-21.
 
-**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Full PRD (Chinese)](docs/PRD.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Full technical one-pager (Chinese)](docs/technical-one-pager.md) · [Post-training report (Chinese)](reports/posttrain_report.md) · [Eval report (Chinese)](reports/eval_report.md)
+**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Post-training report summary (English)](reports/posttrain_report.en.md) · [Eval report summary (English)](reports/eval_report.en.md)
+
+The English documents are summaries; the full versions are in Chinese and linked from each summary.
 
 In this repository a *strategy* is an enforcement rule on the platform (for example S-102), a *policy* is the written rule it implements, and a *guild* is an agency that manages creators.
 
@@ -47,7 +49,7 @@ In this repository a *strategy* is an enforcement rule on the platform (for exam
 
 3. **Conclusions.** Fix the interaction layer first, then the demonstrations, and reinforcement learning last: the three differ by about an order of magnitude in return for effort. A 4B model is enough for this task. A single run varies by about ±8 tasks, so gates are set on the median over several seeds. The numbers measure only agreement with the rule engine; validation on real data is a gate before launch. Frontier models used without training (79–81%) do not reach the fine-tuned 4B model (94–96%), and the gap is in platform conventions, not capability. The prototype also shows that a governance platform can be turned into a training environment with an answer key (tools, tasks, grader). That is its value to the model side: an environment that can be used directly is more useful than raw data.
 
-4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical summary](docs/technical-one-pager.en.md), and every experiment number is in the [post-training report](reports/posttrain_report.md) (Chinese).
+4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical summary](docs/technical-one-pager.en.md), and the experiment record is in the [post-training report summary](reports/posttrain_report.en.md).
 
 Strategies, markets, guilds and numbers in this repository are synthetic. Values written as xxx / xx are to be set from real baselines before launch, and numbers marked "prototype" come from the synthetic world.
 
@@ -133,8 +135,8 @@ live-governance-agent/
   app/app.py                Streamlit chat interface: cards, evidence, "open in platform", expandable trace
   eval/golden_set.json      37 gold scenarios and the expected health-check findings
   eval/run_eval.py          evaluation: accuracy, hallucination, traps, metric definitions, consistency, small-market escalation, health-check false and missed alerts, cost and latency, full-sweep false-alert rate
-  reports/eval_report.md    evaluation results and failure analysis (Chinese)
-  reports/posttrain_report.md  post-training report (Chinese): baselines, harness v1/v2, SFT, added data, 8B, GRPO over three seeds, demonstration fixes for Policy-to-Strategy, controls, external API baselines
+  reports/eval_report.en.md evaluation summary (English); eval_report.md is the full report (Chinese)
+  reports/posttrain_report.en.md  post-training summary (English); posttrain_report.md is the full report (Chinese): baselines, harness v1/v2, SFT, added data, 8B, GRPO over three seeds, demonstration fixes for Policy-to-Strategy, controls, external API baselines
   demo/                     sources for the partner demo page and the flow animation (see demo/README.md); feedback_to_tasks.py turns partner feedback into new tasks to label
   docs/PRD.en.md            PRD summary (English)
   docs/PRD.md               full PRD, v3.5 (Chinese)

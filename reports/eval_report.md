@@ -1,5 +1,7 @@
 # 评估报告：治理策略巡检与异常归因助手（原型）
 
+[English summary](eval_report.en.md) · **中文（完整版）**
+
 评估日期 2026-10-17 ｜ 数据：合成（`data/generate.py`，seed 20261016，104,494 条 session，28 条线上策略，51 个公会（含逐日机构健康分），11 个埋入问题）
 评估对象：`rules` 引擎（确定性 playbook 执行器）。`llm` 引擎（Claude tool use）的代码和回路测试已完成，但本环境没有 API 凭证，**没有跑出数字**；见第 4 节。
 
