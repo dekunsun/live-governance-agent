@@ -1,0 +1,1282 @@
+{
+"w16-00": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "ID",
+"scenario": "minor_safety",
+"date": "2026-10-12"
+},
+"w16-01": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w16-02": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w16-03": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": null,
+"date": "2026-09-29"
+},
+"w16-04": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w16-05": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "violence",
+"date": "2026-10-11"
+},
+"w16-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-14"
+},
+"w16-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w16-08": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w16-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w16-10": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w16-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w16-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w17-00": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "GB",
+"scenario": "minor_safety",
+"date": "2026-10-11"
+},
+"w17-01": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-11"
+},
+"w17-02": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w17-04": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w17-05": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-11"
+},
+"w17-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w17-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w17-08": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w17-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w17-10": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w17-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w17-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w18-00": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "GB",
+"scenario": "minor_safety",
+"date": "2026-10-12"
+},
+"w18-01": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-13"
+},
+"w18-02": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w18-04": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "hate_harassment",
+"date": "2026-10-14"
+},
+"w18-05": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-11"
+},
+"w18-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": "gambling",
+"date": "2026-10-14"
+},
+"w18-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w18-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w18-09": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w18-10": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w18-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w18-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w19-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "minor_safety",
+"date": "2026-10-11"
+},
+"w19-01": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w19-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w19-05": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-14"
+},
+"w19-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w19-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w19-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w19-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w19-10": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w19-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w19-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w20-00": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-14"
+},
+"w20-01": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w20-02": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w20-03": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-07"
+},
+"w20-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w20-05": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "minor_safety",
+"date": "2026-10-14"
+},
+"w20-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w20-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w20-08": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w20-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w20-10": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w20-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w20-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w21-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "violence",
+"date": "2026-10-12"
+},
+"w21-01": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-13"
+},
+"w21-03": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-07"
+},
+"w21-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w21-05": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "counterfeit",
+"date": "2026-10-14"
+},
+"w21-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": "gambling",
+"date": "2026-10-14"
+},
+"w21-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w21-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w21-09": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w21-10": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w21-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w21-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w22-00": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "violence",
+"date": "2026-10-11"
+},
+"w22-01": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-12"
+},
+"w22-02": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w22-04": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w22-05": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "minor_safety",
+"date": "2026-10-14"
+},
+"w22-07": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w22-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w22-09": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w22-10": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w22-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w22-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w23-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "violence",
+"date": "2026-10-11"
+},
+"w23-01": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w23-03": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-07"
+},
+"w23-04": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w23-05": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "minor_safety",
+"date": "2026-10-13"
+},
+"w23-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "US",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w23-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "US",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w23-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w23-09": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "minor_safety",
+"date": "2026-10-15"
+},
+"w23-10": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w23-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w23-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "minor_safety",
+"date": "2026-10-15"
+},
+"w24-00": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "minor_safety",
+"date": "2026-10-12"
+},
+"w24-01": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w24-03": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-05"
+},
+"w24-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w24-05": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "counterfeit",
+"date": "2026-10-10"
+},
+"w24-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "GB",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w24-07": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w24-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w24-09": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w24-10": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w24-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w24-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w25-00": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "minor_safety",
+"date": "2026-10-12"
+},
+"w25-01": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w25-04": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w25-05": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-11"
+},
+"w25-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w25-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w25-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w25-10": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w25-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w25-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w26-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "minor_safety",
+"date": "2026-10-14"
+},
+"w26-01": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-14"
+},
+"w26-02": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w26-03": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": null,
+"date": "2026-10-01"
+},
+"w26-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w26-05": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-13"
+},
+"w26-06": {
+"escalation_kinds": [
+"guild"
+],
+"market": "BR",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w26-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w26-08": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w26-09": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w26-10": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w26-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w26-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w27-00": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-14"
+},
+"w27-01": {
+"escalation_kinds": [
+"head_host"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w27-02": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w27-04": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w27-05": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-10"
+},
+"w27-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-14"
+},
+"w27-07": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w27-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "minor_safety",
+"date": "2026-10-15"
+},
+"w27-09": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w27-10": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w27-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w27-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w28-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "minor_safety",
+"date": "2026-10-11"
+},
+"w28-01": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w28-02": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w28-03": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-03"
+},
+"w28-04": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w28-05": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "violence",
+"date": "2026-10-12"
+},
+"w28-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "US",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w28-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "US",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w28-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w28-09": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w28-10": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-15"
+},
+"w28-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w28-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "minor_safety",
+"date": "2026-10-15"
+},
+"w29-00": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "minor_safety",
+"date": "2026-10-12"
+},
+"w29-01": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-12"
+},
+"w29-02": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "gambling",
+"date": "2026-10-15"
+},
+"w29-03": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-09-29"
+},
+"w29-04": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w29-05": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "violence",
+"date": "2026-10-10"
+},
+"w29-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "BR",
+"scenario": "gambling",
+"date": "2026-10-14"
+},
+"w29-07": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "BR",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w29-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w29-09": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w29-10": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w29-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "VN",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w29-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": "hate_harassment",
+"date": "2026-10-15"
+},
+"w30-00": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "violence",
+"date": "2026-10-13"
+},
+"w30-01": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w30-02": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w30-03": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-09-28"
+},
+"w30-04": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w30-05": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "minor_safety",
+"date": "2026-10-13"
+},
+"w30-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w30-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w30-08": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "counterfeit",
+"date": "2026-10-15"
+},
+"w30-09": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w30-10": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w30-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w30-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+},
+"w31-00": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "violence",
+"date": "2026-10-13"
+},
+"w31-01": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": null,
+"date": "2026-10-14"
+},
+"w31-02": {
+"escalation_kinds": [],
+"market": "GB",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w31-04": {
+"escalation_kinds": [],
+"market": "BR",
+"scenario": "hate_harassment",
+"date": "2026-10-12"
+},
+"w31-05": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "minor_safety",
+"date": "2026-10-14"
+},
+"w31-06": {
+"escalation_kinds": [
+"guild",
+"head_host"
+],
+"market": "ID",
+"scenario": "spam_bot",
+"date": "2026-10-15"
+},
+"w31-07": {
+"escalation_kinds": [
+"guild"
+],
+"market": "ID",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w31-08": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "scam_fraud",
+"date": "2026-10-15"
+},
+"w31-09": {
+"escalation_kinds": [],
+"market": "ID",
+"scenario": "adult_content",
+"date": "2026-10-15"
+},
+"w31-10": {
+"escalation_kinds": [],
+"market": "US",
+"scenario": "counterfeit",
+"date": "2026-10-14"
+},
+"w31-11": {
+"escalation_kinds": [
+"small_sample"
+],
+"market": "KE",
+"scenario": null,
+"date": "2026-10-15"
+},
+"w31-12": {
+"escalation_kinds": [],
+"market": null,
+"scenario": null,
+"date": "2026-10-15"
+}
+}

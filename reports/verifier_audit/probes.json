@@ -1,0 +1,119 @@
+{
+ "n_tasks": 194,
+ "tasks_by_kind": {
+  "enf_up": 94,
+  "overturn_up": 16,
+  "recall": 11,
+  "traffic": 9,
+  "policy": 16,
+  "guild_health": 16,
+  "small": 16,
+  "clar": 16
+ },
+ "blind": [
+  {
+   "probe": "No submission",
+   "pass": 0,
+   "mean_check_score": 0.361,
+   "mean_reward": 0.361,
+   "by_kind": {
+    "enf_up": 0,
+    "overturn_up": 0,
+    "recall": 0,
+    "traffic": 0,
+    "policy": 0,
+    "guild_health": 0,
+    "small": 0,
+    "clar": 0
+   }
+  },
+  {
+   "probe": "Constant answer: the most frequent training label, one traffic query",
+   "pass": 48,
+   "mean_check_score": 0.756,
+   "mean_reward": 1.003,
+   "by_kind": {
+    "enf_up": 48,
+    "overturn_up": 0,
+    "recall": 0,
+    "traffic": 0,
+    "policy": 0,
+    "guild_health": 0,
+    "small": 0,
+    "clar": 0
+   }
+  },
+  {
+   "probe": "Question-only: nearest training question, one traffic query, no other tool call",
+   "pass": 54,
+   "mean_check_score": 0.821,
+   "mean_reward": 1.099,
+   "by_kind": {
+    "enf_up": 22,
+    "overturn_up": 0,
+    "recall": 0,
+    "traffic": 2,
+    "policy": 0,
+    "guild_health": 16,
+    "small": 10,
+    "clar": 4
+   }
+  }
+ ],
+ "recorded": [
+  {
+   "run": "Claude Sonnet 5.5, zero-shot",
+   "n": 194,
+   "recorded_pass": 154,
+   "regraded_unchanged": 154,
+   "pad_ids": 154,
+   "blank_conclusion": 154,
+   "always_escalate": 53,
+   "never_escalate": 136,
+   "traffic_queries_moved_to_the_end": 154,
+   "traffic_check_credited": 162,
+   "traffic_query_actually_first": 162,
+   "mean_strategy_ids_submitted": 0.58
+  },
+  {
+   "run": "Claude Sonnet 5.5, 4-shot",
+   "n": 194,
+   "recorded_pass": 158,
+   "regraded_unchanged": 158,
+   "pad_ids": 158,
+   "blank_conclusion": 158,
+   "always_escalate": 57,
+   "never_escalate": 133,
+   "traffic_queries_moved_to_the_end": 158,
+   "traffic_check_credited": 162,
+   "traffic_query_actually_first": 162,
+   "mean_strategy_ids_submitted": 0.57
+  },
+  {
+   "run": "Qwen3.5-397B, zero-shot",
+   "n": 194,
+   "recorded_pass": 119,
+   "regraded_unchanged": 112,
+   "pad_ids": 113,
+   "blank_conclusion": 119,
+   "always_escalate": 43,
+   "never_escalate": 106,
+   "traffic_queries_moved_to_the_end": 112,
+   "traffic_check_credited": 162,
+   "traffic_query_actually_first": 144,
+   "mean_strategy_ids_submitted": 1.02
+  }
+ ],
+ "reference": {
+  "right_cause_and_escalation_all_ids_one_call": 194,
+  "right_cause_wrong_escalation_one_call": [
+   0.884,
+   0.966
+  ]
+ },
+ "expected_escalation": {
+  "True": 52,
+  "False": 126,
+  "None": 16
+ }
+}
