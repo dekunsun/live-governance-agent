@@ -12,6 +12,7 @@
 #   RESULT_PORT  http.server port for results                                 default 8000
 #   MAX_SECONDS  hard stop: kill the stage and mark TIMEOUT                   default 14400
 #   GRACE_SECONDS seconds to keep serving results after DONE before exiting  default 2700
+#   HF_TOKEN      B1: when set (Runpod account secret), upload the SFT adapters to <owner>/$HF_REPO_NAME on the Hugging Face Hub
 #   SAVE_LORA=1  B1: also publish each SFT adapter as lora_<name>.tgz (downloaded per file, not in the bundle)
 set -uo pipefail
 STAGE=${STAGE:-B0}; MODELS=${MODELS:-"Qwen/Qwen3-4B Qwen/Qwen3-8B"}; SEEDS=${SEEDS:-"1 2 3"}
@@ -102,6 +103,11 @@ case "$STAGE" in
       stop_serve
       if [ "${SAVE_LORA:-0}" != 0 ]; then   # publish the SFT adapters next to the results (kept out of bundle.tgz: ~130 MB each for 4B)
         for s in $seeds; do tar czf $R/lora_sft_v2_${t}_s$s.tgz -C $W/lora/${t}_s$s adapter_config.json adapter_model.safetensors 2>>$R/LOG; done
+      fi
+      if [ -n "${HF_TOKEN:-}" ]; then      # upload the adapters to the Hugging Face Hub from inside the Pod (token = Runpod account secret)
+        pip install -q huggingface_hub >/dev/null 2>&1
+        python3 posttrain/gpu/hf_upload.py --lora-dir $W/lora --results $R --base "$m" > $R/log_hf_upload.txt 2>&1 || log "hf upload failed (see log_hf_upload.txt)"
+        tail -1 $R/log_hf_upload.txt >> $R/LOG
       fi
     done ;;
   B2)
