@@ -13,6 +13,8 @@
 #   MAX_SECONDS  hard stop: kill the stage and mark TIMEOUT                   default 14400
 #   GRACE_SECONDS seconds to keep serving results after DONE before exiting  default 2700
 #   HF_TOKEN      B1: when set (Runpod account secret), upload the SFT adapters to <owner>/$HF_REPO_NAME on the Hugging Face Hub
+#   DEMO_FIX=1   regenerate the attribution demonstrations with the trace-audit fixes (posttrain/tasks_v2.py); HF_PATH_PREFIX
+#                puts the uploaded adapters in a sub-folder of the Hub repo instead of replacing seed1/ and seed2/
 #   SAVE_LORA=1  B1: also publish each SFT adapter as lora_<name>.tgz (downloaded per file, not in the bundle)
 set -uo pipefail
 STAGE=${STAGE:-B0}; MODELS=${MODELS:-"Qwen/Qwen3-4B Qwen/Qwen3-8B"}; SEEDS=${SEEDS:-"1 2 3"}
@@ -42,7 +44,7 @@ log "building worlds"
 python3 data/generate.py >/dev/null && python3 posttrain/worlds.py --train 16 --test 6 --jobs 8 >/dev/null && python3 posttrain/worlds.py --extra-test 10 --jobs 8 >/dev/null \
   && python3 posttrain/tasks.py >/dev/null && python3 posttrain/tasks_v2.py >/dev/null && python3 posttrain/p2s.py gen >/dev/null || { status FAILED_DATA; sleep infinity; }
 if [ "$EXTRA_TRAIN" != 0 ] || [ "$AUGMENT_RARE" != 0 ]; then   # more / oversampled TRAIN data; test sets and P2S data stay as above
-  log "extra train worlds=$EXTRA_TRAIN augment_rare=$AUGMENT_RARE"
+  log "extra train worlds=$EXTRA_TRAIN augment_rare=$AUGMENT_RARE demo_fix=${DEMO_FIX:-0}"
   [ "$EXTRA_TRAIN" != 0 ] && python3 posttrain/worlds.py --extra-train $EXTRA_TRAIN --jobs 8 >/dev/null
   md5sum posttrain/runs/tasks_test.jsonl | cut -c1-32 > /tmp/test_md5
   python3 posttrain/tasks.py >/dev/null && AUGMENT_RARE=$AUGMENT_RARE python3 posttrain/tasks_v2.py >/dev/null || { status FAILED_DATA; sleep infinity; }
@@ -53,6 +55,7 @@ if [ "$EXTRA_TRAIN" != 0 ] || [ "$AUGMENT_RARE" != 0 ]; then   # more / oversamp
     [ "$(md5sum posttrain/runs/p2s_tasks_test.jsonl | cut -c1-32)" = "$(cat /tmp/p2s_md5)" ] || { log "P2S TEST SET CHANGED"; status FAILED_DATA; sleep infinity; }
   fi
   wc -l posttrain/runs/tasks_train.jsonl posttrain/runs/sft_train_v2.jsonl posttrain/runs/p2s_sft_train.jsonl | tee -a $R/LOG
+  md5sum posttrain/runs/sft_train_v2.jsonl | tee -a $R/LOG
 fi
 cp posttrain/runs/task_stats.json posttrain/runs/sft_v2_stats.json posttrain/runs/p2s_task_stats.json $R/ 2>/dev/null
 wc -l posttrain/runs/tasks_test.jsonl posttrain/runs/p2s_tasks_test.jsonl | tee -a $R/LOG
@@ -93,7 +96,7 @@ case "$STAGE" in
         lora_args+=("sft_s$s=$W/lora/${t}_s$s")
       done
       serve "$m" --enable-lora --max-lora-rank 16 --lora-modules "${lora_args[@]}" || continue
-      evaluate "base_v2_$t" "$m"
+      [ "${SKIP_BASE:-0}" != 0 ] || evaluate "base_v2_$t" "$m"   # SKIP_BASE=1: the untrained base was already measured at this commit
       for s in $seeds; do evaluate "sft_v2_${t}_s$s" "sft_s$s"; done
       if [ "$PASSK" != 0 ]; then
         s1=${seeds%% *}; log "pass@$PASSK T=$PASSK_TEMP for sft_s$s1"

@@ -10,12 +10,21 @@
 Test tasks are untouched: posttrain/runs/tasks_test.jsonl is the comparison set for every harness version.
 
   python posttrain/tasks_v2.py        -> posttrain/runs/sft_train_v2.jsonl (+ sft_v2_stats.json)
+
+DEMO_FIX=1 applies the two changes proposed by the trace audit (reports/trace_audit/README.md, section 4). It is off
+by default, so the published 831-demonstration set stays reproducible.
+  1. A note labels a count "clearly abnormal" or "within normal variation" with the rule engine's own single-day
+     test, and only on the 8-day window where the printed baseline is the one the engine tests. Other windows get
+     the numbers without a label. The 21-day query is named as what it is (a check for a sustained change).
+  2. A tool call identical to an earlier call in the same episode is dropped.
 """
 import json
+import math
 import os
 import random
 import re
 import sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -26,6 +35,7 @@ from posttrain.harness_v2 import parse_scope  # noqa: E402
 from posttrain import tasks as T1  # noqa: E402
 
 RUNS = os.path.join(ROOT, "posttrain", "runs")
+DEMO_FIX = os.environ.get("DEMO_FIX", "0") == "1"
 WORLDS = os.path.join(ROOT, "data", "worlds")
 
 TC = {  # template set C: training only, wording distinct from A and B
@@ -58,6 +68,24 @@ def _ratio(obs):
     return float(m.group(1)) if m else None
 
 
+def _window_days(args):
+    try:
+        return (date.fromisoformat(args["end_date"]) - date.fromisoformat(args["start_date"])).days
+    except Exception:
+        return None
+
+
+def _engine_label(args, cur, base):
+    """The rule engine's single-day test (agent/run.py, attribution step 1) on the numbers the observation prints.
+    Only the 8-day window prints the baseline that test uses; any other window returns None (no label)."""
+    if _window_days(args) != 7 or cur is None or base is None:
+        return None
+    ratio = (cur / base) if base else (float("inf") if cur else 1.0)
+    up = cur > base + 2.5 * math.sqrt(max(base, 1)) + 2 and ratio >= 1.5
+    down = cur < base - 2.5 * math.sqrt(max(base, 1)) and ratio <= 0.7
+    return "明显异常" if up or down else "在正常波动内"
+
+
 def evidence(prev_tool, prev_args, prev_obs):
     """One short clause summarising what the previous observation showed."""
     if prev_obs is None:
@@ -85,6 +113,9 @@ def evidence(prev_tool, prev_args, prev_obs):
         if r is not None:
             cur = re.search(r"当日=([\d.]+)", o)
             base = re.search(r"中位数=([\d.]+)", o)
+            if DEMO_FIX:
+                lvl = _engine_label(prev_args, float(cur.group(1)) if cur else None, float(base.group(1)) if base else None)
+                return f"{metric} 当日 {cur.group(1) if cur else '?'} vs 基线 {base.group(1) if base else '?'}（×{r:.2f}" + (f"，{lvl}" if lvl else "") + "）"
             lvl = "明显异常" if r >= 1.5 or r <= 0.67 else "在正常波动内"
             return f"{metric} 当日 {cur.group(1) if cur else '?'} vs 基线 {base.group(1) if base else '?'}（×{r:.2f}，{lvl}）"
         return f"{metric} 序列已拿到"
@@ -135,9 +166,19 @@ def decision(tool, args):
             "get_strategy_config": "查策略版本历史", "get_guild_info": "查公会信息", "get_guild_health": "查健康分和扣分来源"}.get(tool, tool)
 
 
+def _is_sustained_check(prev, tool, args):
+    """The engine's fallback after a normal single day: the same series over 21 days."""
+    if not prev or tool != "query_metrics" or prev[0] != "query_metrics":
+        return False
+    strip = lambda a: {k: v for k, v in a.items() if k != "start_date"}
+    return strip(prev[1]) == strip(args) and not args.get("group_by") and _window_days(prev[1]) == 7 and _window_days(args) == 20
+
+
 def thought_for(prev, tool, args):
     ev = evidence(*prev) if prev else ""
     d = decision(tool, args)
+    if DEMO_FIX and _is_sustained_check(prev, tool, args):
+        d = "再看近 21 天有没有持续变化"
     return f"{ev}，{d}。" if ev else f"{d}。"
 
 
@@ -147,9 +188,14 @@ def assistant_text(tool, args, thought):
 
 def teacher_turns(trace):
     calls = [e for e in trace.events if e["kind"] == "tool_call" and e["tool"] in TOOL_NAMES]
-    turns, prev = [], None
+    turns, prev, seen = [], None, set()
     for e in calls:
         args = {k: v for k, v in e["args"].items() if v is not None}
+        if DEMO_FIX:
+            key = (e["tool"], json.dumps(args, sort_keys=True, ensure_ascii=False))
+            if key in seen:   # the engine restarts from the top when it narrows the scope; the repeat shows nothing new
+                continue
+            seen.add(key)
         obs = compact(e["tool"], args, e["result"])
         turns.append((assistant_text(e["tool"], args, thought_for(prev, e["tool"], args)), obs))
         prev = (e["tool"], args, obs)
@@ -181,7 +227,7 @@ def main():
     augment = os.environ.get("AUGMENT_RARE", "0") == "1"
     rng_x = random.Random(1103)   # augmentation only; never touches the main stream
     RARE = {"recall": 6, "overturn_up": 2}   # kind -> max extra demonstrations per task (keeps the mix from tipping over)
-    stats = {"a": 0, "c_kept": 0, "c_dropped": 0, "mismatch_with_v1": 0, "x_kept": 0, "x_dropped": 0, "augment": augment}
+    stats = {"demo_fix": DEMO_FIX, "a": 0, "c_kept": 0, "c_dropped": 0, "mismatch_with_v1": 0, "x_kept": 0, "x_dropped": 0, "augment": augment}
     out = []
     for spec in idx:
         p = Platform(data_dir=os.path.join(WORLDS, spec["world_id"]))

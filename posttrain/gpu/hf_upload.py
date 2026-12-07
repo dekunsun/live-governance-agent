@@ -17,7 +17,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lora-dir", required=True); ap.add_argument("--results", required=True); ap.add_argument("--base", required=True)
     ap.add_argument("--repo-name", default=os.environ.get("HF_REPO_NAME", "live-governance-agent-qwen3-4b-lora"))
+    ap.add_argument("--path-prefix", default=os.environ.get("HF_PATH_PREFIX", ""), help="sub-folder for a variant run; the model card is left as it is")
     a = ap.parse_args()
+    prefix = a.path_prefix.strip("/") + "/" if a.path_prefix.strip("/") else ""
     from huggingface_hub import HfApi
     api = HfApi(token=os.environ["HF_TOKEN"])
     repo = f"{api.whoami()['name']}/{a.repo_name}"
@@ -28,8 +30,8 @@ def main():
         seed = d.rsplit("_s", 1)[1]
         if not os.path.exists(os.path.join(d, "adapter_model.safetensors")):
             continue
-        api.upload_folder(repo_id=repo, folder_path=d, path_in_repo=f"seed{seed}", allow_patterns=["adapter_config.json", "adapter_model.safetensors", "train_log.jsonl"])
-        line = f"| seed {seed} | `seed{seed}/` |"
+        api.upload_folder(repo_id=repo, folder_path=d, path_in_repo=f"{prefix}seed{seed}", allow_patterns=["adapter_config.json", "adapter_model.safetensors", "train_log.jsonl"])
+        line = f"| seed {seed} | `{prefix}seed{seed}/` |"
         for pre in ("eval_sft_v2_*_s%s_test.jsonl", "p2s_eval_sft_v2_*_s%s_test.jsonl"):
             f = [x for x in glob.glob(os.path.join(a.results, pre % seed)) if os.path.basename(x).startswith(pre[:4])]
             try:
@@ -56,7 +58,9 @@ synthetic worlds (attribution demos plus policy-to-strategy demos, 2 epochs). Al
 A task passes only if every check of the deterministic grader holds. Per-task records for these exact adapters are
 in the GitHub repo under `reports/runs/`. Single runs vary by several tasks; read the report before comparing.
 """
-    api.upload_file(path_or_fileobj=card.encode(), path_in_repo="README.md", repo_id=repo)
+    if prefix:   # a variant run: keep the main card, describe the variant next to its adapters
+        card = f"Variant run `{prefix.rstrip('/')}` of commit `{commit}`.\n\n| Adapter | Path | Attribution tasks passed | P2S tasks passed |\n|---|---|---|---|\n" + "\n".join(rows) + "\n"
+    api.upload_file(path_or_fileobj=card.encode(), path_in_repo=f"{prefix}README.md", repo_id=repo)
     open(os.path.join(a.results, "hf_repo.txt"), "w").write(f"https://huggingface.co/{repo}\n")
     print(f"uploaded {len(rows)} adapters to {repo}")
 

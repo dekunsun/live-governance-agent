@@ -141,14 +141,34 @@ None of these has been run. Each is one change with one measurable prediction.
 | Change | Where | Prediction |
 |---|---|---|
 | Write the note's label from the engine's own test, so a note never says "clearly abnormal" before a "no anomaly" card | `posttrain/tasks_v2.py`, regenerate the 831 demonstrations | The contradictory pattern disappears from the model's episodes, and fewer overturned-appeals episodes stop at the market total. Penalty tasks stay at 94 of 94 |
-| Remove repeated calls from the demonstrations | Same file | The reference path on the weak family drops from 13 calls to about 10. Fewer episodes reach the reminder or run out of turns |
+| Remove repeated calls from the demonstrations | Same file | The demonstrated path on the weak family drops from 13 calls to 12 (only the traffic query is an exact repeat). Fewer episodes reach the reminder or run out of turns |
 | State the convention in the prompt, or show the tested quantity in the observation | System prompt or observation text | This changes the environment, so it needs a new harness version and a re-run of the baselines too. It would also show how much of the frontier models' gap on this family is the unstated convention |
 | Check the conclusion against the evidence (scenario named, versions cited) | A later grader version | Outside the pre-registered verifier study. The counts above are the baseline for it |
 
 The first two are data-only changes on the current harness: one training run per seed, about US$1 and one hour
 each, with the weak family (16 tasks) as the target and penalties (94 tasks) as the control.
 
-## 5. Limits
+## 5. Follow-up run: demonstrations with the first two changes
+
+Written before the run started (2026-12-07).
+
+- **Change.** `DEMO_FIX=1` in `posttrain/tasks_v2.py`: the note's label comes from the engine's single-day test and is
+  written only on the 8-day window, the 21-day query is named as a check for a sustained change, and a call
+  identical to an earlier one in the episode is dropped. The 831 demonstrations keep the same questions and the
+  same answer cards. Contradictory notes go from 64 to 0, demonstrations with a repeated call from 106 to 0, and
+  the longest demonstration from 13 calls to 12.
+- **Everything else is the December configuration**: same base model, harness, grader, test set, policy-to-strategy
+  demonstrations, 2 epochs, seeds 1 and 2. The control is the December run (6 and 9 of 16 on the weak family).
+- **Reading rule, fixed in advance.** The weak family has 16 tasks and single runs vary by several tasks. Both
+  seeds at 12 of 16 or more counts as support. Both seeds at 9 or fewer counts as no support. Anything between is
+  inconclusive. The other seven families must not lose more than 2 tasks in total per seed.
+- **Trace-level predictions.** Episodes whose note says "clearly abnormal" before a "no anomaly" card drop from
+  17 and 14 to 3 or fewer per seed. Episodes with a repeated call drop from 9 and 12.
+- **What it cannot show.** The two changes are applied together, so a gain cannot be assigned to one of them.
+
+Result: pending.
+
+## 6. Limits
 
 - Two seeds of one model. The split in 3.2 has 32 episodes.
 - The checks are pattern matches on Chinese note templates. They find the patterns listed and nothing else; an
