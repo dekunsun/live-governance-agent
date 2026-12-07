@@ -34,8 +34,8 @@ Two base-model attribution tasks (`w27-11`, `w28-11`) ended in a grader error an
 |---|---|---|
 | Attribution, seed 1 / seed 2 | 182 / 186 | 184 / 187 |
 | P2S, seed 1 / seed 2 | 147 / 136 | 147 / 147 |
-| Untrained base, attribution | 6/192 (section 10) | 7/192 graded |
-| Untrained base, P2S | 24 to 31 of 150 (sections 10 and 16) | 33/150 |
+| Untrained base, attribution | 7/194 (section 9), 6/192 (section 10) | 7/194 (7/192 graded) |
+| Untrained base, P2S | 24/150 (section 9), 31/150 (section 10) | 33/150 |
 
 Attribution is within 2 tasks of the report for both seeds, and P2S seed 1 is identical. P2S seed 2 is
 11 tasks higher than the earlier run (147 against 136); the report already describes that seed's P2S result
