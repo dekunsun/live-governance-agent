@@ -8,7 +8,7 @@ It simulates a mature live-streaming governance platform and puts a read-only co
 
 **Status:** prototype, evaluation and post-training experiments complete (2026-10-19). The documents were consolidated into one PRD and one technical appendix on 2026-10-21.
 
-**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Post-training report summary (English)](reports/posttrain_report.en.md) · [Eval report summary (English)](reports/eval_report.en.md)
+**Documents:** [PRD summary (English)](docs/PRD.en.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Post-training report summary (English)](reports/posttrain_report.en.md) · [Eval report summary (English)](reports/eval_report.en.md) · [Program brief (English)](docs/program-brief.en.md)
 
 The English documents are summaries; the full versions are in Chinese and linked from each summary.
 
