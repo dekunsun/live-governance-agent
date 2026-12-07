@@ -6,13 +6,28 @@ A demo-ready prototype of a governance assistant for live-streaming policy opera
 
 It simulates a mature live-streaming governance platform and puts a read-only conversational agent on top of it. The agent does three things: **anomaly attribution**, **strategy health checks** and **case evidence packs**. An evaluation report comes with it. All data is synthetic; the repository contains no real internal information.
 
-**Status:** prototype, evaluation and post-training experiments complete (2026-10-19). The documents were consolidated into one PRD and one technical appendix on 2026-10-21.
+**Status:** prototype, evaluation and post-training experiments complete (2026-10-19); documents consolidated into one PRD and one technical appendix (2026-10-21). December 2026: the current version was re-run with public per-task records and weights (done), and a calibration study of the grader is in progress.
 
 **Documents:** [PRD summary (English)](docs/PRD.en.md) · [Technical summary (English)](docs/technical-one-pager.en.md) · [Post-training report summary (English)](reports/posttrain_report.en.md) · [Eval report summary (English)](reports/eval_report.en.md) · [Program brief (English)](docs/program-brief.en.md)
 
 The English documents are summaries; the full versions are in Chinese and linked from each summary.
 
 In this repository a *strategy* is an enforcement rule on the platform (for example S-102), a *policy* is the written rule it implements, and a *guild* is an agency that manages creators.
+
+## Post-training study at a glance
+
+The prototype is also a small post-training study: can a 4B open model learn tool-based anomaly attribution to the platform's own standard, and which lever gets it there. All numbers are on synthetic data.
+
+- **Setup.** Synthetic worlds with planted problems. A rule engine writes the reference answers and the demonstrations. A deterministic grader with 8 checks is both the exam and the RL reward. Test tasks come from worlds the model never trains on: 194 attribution tasks and 150 strategy-adjustment tasks.
+- **Result.** Qwen3-4B goes from 3.6% untrained to 94–96% after LoRA fine-tuning. Frontier API models without training reach 61–81% on the same harness and grader.
+- **What moved the score.** Harness fixes first, then demonstration fixes (10–30 points per change, under US$1 each), and RL last (1–2 points). The chart below shows each data change landing on the task class it targeted.
+- **Evidence.** The current version was re-run on 2026-12-07 with two seeds: 184 and 187 of 194 attribution tasks, 147 and 147 of 150 strategy-adjustment tasks. Per-task records are in [reports/runs/4b_current/](reports/runs/4b_current/) and the two adapters are on [Hugging Face](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora).
+- **Grader audit.** Scripted probes show what the grader accepts without the work being done: a constant answer passes 48 of 194 tasks, and a correct cause submitted with every identifier on the platform passes all 194. A [pre-registered study](reports/verifier_audit/PREREGISTRATION.md) with 100 blind human labels measures false rejects and false accepts and tests four amendments; labelling is in progress.
+- **How it was run.** Stage by stage, with the question, the one change, the result and the decision: [program brief](docs/program-brief.en.md).
+
+![Pass rate by task class after each data change (labels in Chinese)](docs/images/results-ablation.png)
+
+<sub>Labels are in Chinese. Task classes, left to right: recall drop (attribution, 11 tasks), tightening a threshold (strategy adjustment, 54), a new-market rule asked in a phrasing that appears only in the test set (strategy adjustment, 16), model drift (attribution, 32), no anomaly (attribution, 48, the control). Bars, light to dark: 374 demonstrations; rare classes added, 831 demonstrations; strategy-adjustment demonstrations rewritten to show the comparison of candidates; one more phrasing in training; 2 epochs, the current version. Bar height is the mean over seeds and each dot is one seed. The chart uses the October runs.</sub>
 
 ## Summary
 
@@ -26,11 +41,11 @@ In this repository a *strategy* is an enforcement rule on the platform (for exam
    |---|---|---|
    | Rule engine | All gold-set tasks correct, 0 hallucinations | Serves as teacher and answer key |
    | 4B model, no training | Attribution 3.6%, strategy adjustment 16% | Failures are in how tools are called; the model does not reach the judgement step |
-   | 4B model, fine-tuned (current version) | Attribution 94–96%, strategy adjustment 91–98%, 0 hallucinations | 194 + 150 tasks, two random seeds |
+   | 4B model, fine-tuned (current version) | Attribution 94–96%, strategy adjustment 91–98%, 0 hallucinations | 194 + 150 tasks, two random seeds. December re-run: 184 and 187 of 194; 147 and 147 of 150 ([records](reports/runs/4b_current/)) |
    | 8B model, same data | Attribution 96% | Only 4 more tasks correct than 4B |
    | Frontier models, no training (API baseline) | Attribution: Sonnet 5.5 zero-shot 79%, few-shot 81%; Qwen3.5-397B zero-shot 61%; 0 hallucinations for all | Same harness and grader. The gap is in platform conventions (cumulative metric definitions, escalation that depends on sampling, guild questions that need no date), not in tool use. Four demonstrations add only 4 correct tasks |
    | Reinforcement learning (GRPO, 3 seeds) | Attribution +4 / +1 / 0 tasks, strategy adjustment +3 / +7 / +17 tasks | Much smaller gain than improving the demonstrations |
-   | Cost | About US$26 of GPU in total; one training run takes about 1 hour and costs under US$1 | |
+   | Cost | About US$34 of GPU and US$13 of API in total; one training run takes about 1 hour and costs under US$1 | GPU: US$26 in the report's ledger, about US$6 of later runs, US$2 for the December re-run |
 
    Attribution leaderboard: the same 194 tasks, the same grader, the same harness. Synthetic data, greedy decoding. A task passes only if all 8 checks are correct.
 
@@ -47,7 +62,7 @@ In this repository a *strategy* is an enforcement rule on the platform (for exam
 
    <sub>Inference cost per pass = one run over the 194 tasks. API costs are estimated from usage bills; self-hosted models are costed as GPU time during evaluation on an A40 at US$0.59 per hour. Training is a separate one-off cost (about US$0.8 for 4B). The same table as a figure, with Chinese labels: [docs/images/results-board-light.png](docs/images/results-board-light.png).</sub>
 
-3. **Conclusions.** Fix the interaction layer first, then the demonstrations, and reinforcement learning last: the three differ by about an order of magnitude in return for effort. A 4B model is enough for this task. A single run varies by about ±8 tasks, so gates are set on the median over several seeds. The numbers measure only agreement with the rule engine; validation on real data is a gate before launch. Frontier models used without training (79–81%) do not reach the fine-tuned 4B model (94–96%), and the gap is in platform conventions, not capability. The prototype also shows that a governance platform can be turned into a training environment with an answer key (tools, tasks, grader). That is its value to the model side: an environment that can be used directly is more useful than raw data.
+3. **Conclusions.** Fix the interaction layer first, then the demonstrations, and reinforcement learning last: the three differ by about an order of magnitude in return for effort. A 4B model is enough for this task. A single run varies by about ±8 tasks, so gates are set on the median over several seeds. The numbers measure only agreement with the rule engine; validation on real data is a gate before launch. The grader has known gaps (it checks that required identifiers are present but not that extra ones are absent, and its escalation check depends on which cases the rule engine happened to sample); they are being measured in the [verifier study](reports/verifier_audit/PREREGISTRATION.md). Frontier models used without training (79–81%) do not reach the fine-tuned 4B model (94–96%), and the gap is in platform conventions, not capability. The prototype also shows that a governance platform can be turned into a training environment with an answer key (tools, tasks, grader). That is its value to the model side: an environment that can be used directly is more useful than raw data.
 
 4. **Open decisions.** Choose one of three options: minimal, recommended, or full (comparison table in the [PRD summary](docs/PRD.en.md)). Which team pilots it. Who labels the external validation set. Engineering details are in the [technical summary](docs/technical-one-pager.en.md), and the experiment record is in the [post-training report summary](reports/posttrain_report.en.md).
 
@@ -122,6 +137,14 @@ python eval/run_eval.py --engine llm --repeats 5    # runs each input 5 times to
 
 A 5-minute demo script is in the [Chinese README](README.zh-CN.md).
 
+## Evidence and weights
+
+- **Per-task records of the current version:** [reports/runs/4b_current/](reports/runs/4b_current/). One row per test task with the full transcript and the grader's checks, for the untrained base model and both fine-tuned seeds, plus training logs and the commit the pod ran.
+- **Adapters:** [DekunSun/live-governance-agent-qwen3-4b-lora](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora) on Hugging Face, folders `seed1/` and `seed2/`, LoRA r=16 on `Qwen/Qwen3-4B`.
+- **Frontier API baselines:** [reports/external/](reports/external/), per-task records for Claude Sonnet 5.5 (zero-shot and 4-shot) and Qwen3.5-397B.
+- **Grader audit:** [reports/verifier_audit/](reports/verifier_audit/). The pre-registration, the probe results, the v1 and candidate-v2 verdict for all 970 (task, run) pairs, and the 100-item sample with its labelling page.
+- **Not available:** per-task records and adapters of the October small-model runs were kept on a session disk and lost. The numbers of those runs are in the report; the December re-run is the public evidence for the current version.
+
 ## Repository layout
 
 ```
@@ -136,14 +159,23 @@ live-governance-agent/
   eval/golden_set.json      37 gold scenarios and the expected health-check findings
   eval/run_eval.py          evaluation: accuracy, hallucination, traps, metric definitions, consistency, small-market escalation, health-check false and missed alerts, cost and latency, full-sweep false-alert rate
   reports/eval_report.en.md evaluation summary (English); eval_report.md is the full report (Chinese)
+  reports/runs/4b_current/  per-task records of the December re-run of the current version (two seeds and the untrained base)
+  reports/external/         per-task records of the frontier API baselines
+  reports/verifier_audit/   grader calibration study: pre-registration, probe results, sample, labelling page, v1 and v2 verdicts
+  eval/verifier_probes.py   scripted probes of the grader: what passes without doing the work
+  eval/verifier_sample.py   draws the pre-registered sample; eval/verifier_second_rater.py is the automated second rater
   reports/posttrain_report.en.md  post-training summary (English); posttrain_report.md is the full report (Chinese): baselines, harness v1/v2, SFT, added data, 8B, GRPO over three seeds, demonstration fixes for Policy-to-Strategy, controls, external API baselines
   demo/                     sources for the partner demo page and the flow animation (see demo/README.md); feedback_to_tasks.py turns partner feedback into new tasks to label
+  docs/program-brief.en.md  the post-training work as a program: stages, decisions, budget, what went wrong
+  docs/diagrams/            sources of the charts and diagrams in docs/images/
   docs/PRD.en.md            PRD summary (English)
   docs/PRD.md               full PRD, v3.5 (Chinese)
   docs/technical-one-pager.en.md  technical summary (English)
   docs/technical-one-pager.md   PRD appendix, engineering view (Chinese): evaluation, agent architecture, model knowledge and prompts, gated online learning
   docs/simulated-*.md       plain-language notes on the simulated strategy library and data (Chinese)
-  posttrain/                post-training prototype: multi-world environment, tasks, grader, LoRA SFT and evaluation
+  posttrain/                post-training prototype: multi-world environment, tasks, grader, LoRA SFT, GRPO and evaluation
+  posttrain/grader_v2.py    candidate amendments to the grader, each switchable; the v1 grader in harness.py is unchanged
+  posttrain/gpu/            pod job and controller for the GPU runs (Runpod), upload of adapters to Hugging Face
   tests/test_llm_mock.py    tests the Claude tool-use loop with a fake client (the validator catches a hallucinated id and asks for a resubmission)
   tests/test_grader.py      unit tests that lock the grader's existing rules (rules may be added, not changed)
   Makefile                  make check

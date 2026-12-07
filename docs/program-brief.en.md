@@ -11,7 +11,7 @@ platform's own standard, and which lever gets it there. Setup: synthetic worlds 
 engine that writes reference answers and demonstrations, and a deterministic grader used both as the exam and as
 the RL reward. Result: a fine-tuned 4B model passes 94–96% of 194 held-out attribution tasks and 91–98% of 150
 policy-to-strategy tasks; an untrained 4B model passes 3.6%; frontier API models without training pass 61–81% on
-the same harness and grader. Cost: about US$32 of GPU and US$13 of API over more than a dozen GPU runs in about a week.
+the same harness and grader. Cost: about US$34 of GPU and US$13 of API over more than a dozen GPU runs; the main work took about a week.
 
 ## The working rule
 
@@ -57,7 +57,7 @@ Defined in the PRD and the technical summary, and applied to every stage above:
 
 | Item | Spend | Note |
 |---|---|---|
-| GPU, more than a dozen runs | About US$32 | US$26 in the report plus later runs, including two lost 14B runs. One training run is about an hour and under US$1 |
+| GPU, more than a dozen runs | About US$34 | US$26 in the report, about US$6 of later runs including two lost 14B runs, US$2 for the December re-run. One training run is about an hour and under US$1 |
 | Of which avoidable | About US$3 | Two failed pod runs, one pod idling behind a usage limit, one early stop |
 | Frontier API baselines | About US$13 | Against a US$25 budget |
 | Calendar time | About a week for stages 1–12 | 2026-10-17 to 2026-10-23 |
@@ -74,12 +74,15 @@ Defined in the PRD and the technical summary, and applied to every stage above:
 
 ## Open items (December)
 
-1. **Evidence re-run.** The current version is being retrained on two seeds so that per-task records and adapters
-   are public. Earlier numbers stay in the report; the re-run is reported next to them, whatever it shows.
+1. **Evidence re-run (done, 2026-12-07).** The current version was retrained on two seeds so that per-task records
+   and adapters are public: 184 and 187 of 194 attribution tasks (report: 182 and 186) and 147 and 147 of 150
+   policy-to-strategy tasks (report: 147 and 136). Seed 2's policy-to-strategy score is 11 tasks above the October
+   run; that class was already described as unstable, so this is one more sample of the spread, not a gain.
+   Records: [reports/runs/4b_current/](../reports/runs/4b_current/). Cost US$1.99, 3 h 13 min.
 2. **Verifier calibration study.** [Pre-registered](../reports/verifier_audit/PREREGISTRATION.md): a blind human
    review of about 100 graded answers to measure false rejects and false accepts of the grader, four candidate
-   amendments judged against those labels, and scripted probes of what can pass without doing the work. First
-   probe results: a constant answer passes 48 of 194 tasks, a policy that reads only the question passes 54, and a
+   amendments judged against those labels, and scripted probes of what can pass without doing the work. The
+   sample of 100 is drawn and labelling is in progress. First probe results: a constant answer passes 48 of 194 tasks, a policy that reads only the question passes 54, and a
    correct cause submitted with every identifier on the platform passes all 194.
 3. **Reward experiment.** GRPO from the same published adapter with the current reward and with the amended one,
    compared on pass rate and on two exploit indicators. Run only if the study adopts at least one amendment.
