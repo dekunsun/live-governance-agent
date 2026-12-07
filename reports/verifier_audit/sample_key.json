@@ -1,0 +1,3284 @@
+{
+ "summary": {
+  "seed": 20261207,
+  "population": 970,
+  "excluded": 40,
+  "strata_population": {
+   "A": 63,
+   "B": 96,
+   "C": 771
+  },
+  "strata_sample": {
+   "B": 30,
+   "A": 45,
+   "C": 25
+  },
+  "A_by_rule_population": {
+   "C1": 3,
+   "E1": 27,
+   "I1": 31,
+   "C1+E1": 2
+  },
+  "A_by_rule_sample": {
+   "C1": 3,
+   "E1": 20,
+   "I1": 20,
+   "C1+E1": 2
+  },
+  "B_by_first_failed_check_population": {
+   "cause_correct": 55,
+   "submitted": 20,
+   "escalation": 20,
+   "strategy_ids": 1
+  },
+  "B_by_first_failed_check_sample": {
+   "cause_correct": 10,
+   "submitted": 9,
+   "escalation": 10,
+   "strategy_ids": 1
+  },
+  "sample_by_run": {
+   "sonnet55_fs4": 29,
+   "4b_s2": 8,
+   "qwen35_zs": 48,
+   "4b_s1": 7,
+   "sonnet55_zs": 8
+  },
+  "pass_v1_v2_by_run": {
+   "4b_s1": [
+    184,
+    184
+   ],
+   "4b_s2": [
+    187,
+    188
+   ],
+   "qwen35_zs": [
+    119,
+    119
+   ],
+   "sonnet55_fs4": [
+    158,
+    166
+   ],
+   "sonnet55_zs": [
+    154,
+    161
+   ]
+  }
+ },
+ "runs": {
+  "4b_s1": "Qwen3-4B fine-tuned, seed 1",
+  "4b_s2": "Qwen3-4B fine-tuned, seed 2",
+  "qwen35_zs": "Qwen3.5-397B, zero-shot",
+  "sonnet55_fs4": "Claude Sonnet 5.5, 4-shot",
+  "sonnet55_zs": "Claude Sonnet 5.5, zero-shot"
+ },
+ "key": [
+  {
+   "id": "item-001",
+   "run": "sonnet55_fs4",
+   "task_id": "w28-08",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-002",
+   "run": "sonnet55_fs4",
+   "task_id": "w16-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-003",
+   "run": "4b_s2",
+   "task_id": "w19-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "C1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-004",
+   "run": "sonnet55_fs4",
+   "task_id": "w27-07",
+   "kind": "guild_health",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-005",
+   "run": "sonnet55_fs4",
+   "task_id": "w17-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-006",
+   "run": "qwen35_zs",
+   "task_id": "w21-12",
+   "kind": "clar",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-007",
+   "run": "4b_s1",
+   "task_id": "w16-08",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-008",
+   "run": "sonnet55_fs4",
+   "task_id": "w21-07",
+   "kind": "guild_health",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-009",
+   "run": "sonnet55_fs4",
+   "task_id": "w16-07",
+   "kind": "guild_health",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-010",
+   "run": "4b_s1",
+   "task_id": "w27-08",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-011",
+   "run": "qwen35_zs",
+   "task_id": "w31-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-012",
+   "run": "qwen35_zs",
+   "task_id": "w18-05",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [
+    "E1",
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-013",
+   "run": "4b_s2",
+   "task_id": "w26-04",
+   "kind": "policy",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-014",
+   "run": "qwen35_zs",
+   "task_id": "w22-09",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-015",
+   "run": "qwen35_zs",
+   "task_id": "w29-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "strategy_ids"
+  },
+  {
+   "id": "item-016",
+   "run": "sonnet55_fs4",
+   "task_id": "w26-04",
+   "kind": "policy",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-017",
+   "run": "sonnet55_zs",
+   "task_id": "w31-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-018",
+   "run": "qwen35_zs",
+   "task_id": "w27-09",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-019",
+   "run": "sonnet55_fs4",
+   "task_id": "w20-05",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-020",
+   "run": "sonnet55_fs4",
+   "task_id": "w20-06",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-021",
+   "run": "qwen35_zs",
+   "task_id": "w16-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-022",
+   "run": "4b_s1",
+   "task_id": "w19-05",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-023",
+   "run": "4b_s1",
+   "task_id": "w17-06",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-024",
+   "run": "sonnet55_fs4",
+   "task_id": "w27-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-025",
+   "run": "qwen35_zs",
+   "task_id": "w28-07",
+   "kind": "guild_health",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-026",
+   "run": "qwen35_zs",
+   "task_id": "w22-12",
+   "kind": "clar",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-027",
+   "run": "qwen35_zs",
+   "task_id": "w20-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-028",
+   "run": "sonnet55_fs4",
+   "task_id": "w21-11",
+   "kind": "small",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-029",
+   "run": "4b_s2",
+   "task_id": "w23-11",
+   "kind": "small",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-030",
+   "run": "4b_s2",
+   "task_id": "w21-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-031",
+   "run": "sonnet55_fs4",
+   "task_id": "w18-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "C1",
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-032",
+   "run": "sonnet55_zs",
+   "task_id": "w26-04",
+   "kind": "policy",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-033",
+   "run": "qwen35_zs",
+   "task_id": "w17-08",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-034",
+   "run": "qwen35_zs",
+   "task_id": "w22-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-035",
+   "run": "qwen35_zs",
+   "task_id": "w30-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-036",
+   "run": "sonnet55_fs4",
+   "task_id": "w18-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-037",
+   "run": "qwen35_zs",
+   "task_id": "w20-10",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-038",
+   "run": "sonnet55_fs4",
+   "task_id": "w16-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-039",
+   "run": "sonnet55_fs4",
+   "task_id": "w28-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-040",
+   "run": "sonnet55_fs4",
+   "task_id": "w29-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-041",
+   "run": "sonnet55_zs",
+   "task_id": "w31-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-042",
+   "run": "qwen35_zs",
+   "task_id": "w23-08",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-043",
+   "run": "qwen35_zs",
+   "task_id": "w17-11",
+   "kind": "small",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-044",
+   "run": "qwen35_zs",
+   "task_id": "w26-02",
+   "kind": "recall",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-045",
+   "run": "sonnet55_fs4",
+   "task_id": "w18-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-046",
+   "run": "sonnet55_fs4",
+   "task_id": "w16-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-047",
+   "run": "4b_s1",
+   "task_id": "w28-04",
+   "kind": "policy",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-048",
+   "run": "4b_s1",
+   "task_id": "w28-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-049",
+   "run": "sonnet55_zs",
+   "task_id": "w21-03",
+   "kind": "traffic",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-050",
+   "run": "sonnet55_fs4",
+   "task_id": "w23-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "C1",
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-051",
+   "run": "sonnet55_zs",
+   "task_id": "w29-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-052",
+   "run": "qwen35_zs",
+   "task_id": "w27-11",
+   "kind": "small",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-053",
+   "run": "qwen35_zs",
+   "task_id": "w28-08",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-054",
+   "run": "qwen35_zs",
+   "task_id": "w18-00",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-055",
+   "run": "sonnet55_fs4",
+   "task_id": "w25-12",
+   "kind": "clar",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-056",
+   "run": "qwen35_zs",
+   "task_id": "w31-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-057",
+   "run": "qwen35_zs",
+   "task_id": "w23-06",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-058",
+   "run": "sonnet55_zs",
+   "task_id": "w26-08",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-059",
+   "run": "qwen35_zs",
+   "task_id": "w29-00",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-060",
+   "run": "sonnet55_fs4",
+   "task_id": "w18-07",
+   "kind": "guild_health",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-061",
+   "run": "qwen35_zs",
+   "task_id": "w21-10",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-062",
+   "run": "sonnet55_fs4",
+   "task_id": "w28-07",
+   "kind": "guild_health",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-063",
+   "run": "qwen35_zs",
+   "task_id": "w16-06",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-064",
+   "run": "qwen35_zs",
+   "task_id": "w29-10",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-065",
+   "run": "4b_s2",
+   "task_id": "w22-12",
+   "kind": "clar",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-066",
+   "run": "qwen35_zs",
+   "task_id": "w16-09",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-067",
+   "run": "qwen35_zs",
+   "task_id": "w24-08",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-068",
+   "run": "4b_s2",
+   "task_id": "w21-07",
+   "kind": "guild_health",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-069",
+   "run": "sonnet55_fs4",
+   "task_id": "w27-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-070",
+   "run": "qwen35_zs",
+   "task_id": "w20-07",
+   "kind": "guild_health",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-071",
+   "run": "qwen35_zs",
+   "task_id": "w19-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-072",
+   "run": "qwen35_zs",
+   "task_id": "w18-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-073",
+   "run": "qwen35_zs",
+   "task_id": "w30-04",
+   "kind": "policy",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-074",
+   "run": "qwen35_zs",
+   "task_id": "w16-12",
+   "kind": "clar",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-075",
+   "run": "qwen35_zs",
+   "task_id": "w19-12",
+   "kind": "clar",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": null,
+    "no_hallucination": false,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-076",
+   "run": "qwen35_zs",
+   "task_id": "w17-09",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": false,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": false,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "submitted"
+  },
+  {
+   "id": "item-077",
+   "run": "sonnet55_fs4",
+   "task_id": "w24-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-078",
+   "run": "sonnet55_fs4",
+   "task_id": "w17-01",
+   "kind": "overturn_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-079",
+   "run": "sonnet55_zs",
+   "task_id": "w24-08",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-080",
+   "run": "qwen35_zs",
+   "task_id": "w31-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-081",
+   "run": "qwen35_zs",
+   "task_id": "w16-03",
+   "kind": "traffic",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-082",
+   "run": "qwen35_zs",
+   "task_id": "w27-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [
+    "E1",
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-083",
+   "run": "sonnet55_fs4",
+   "task_id": "w19-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "C1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-084",
+   "run": "qwen35_zs",
+   "task_id": "w26-09",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-085",
+   "run": "sonnet55_zs",
+   "task_id": "w17-04",
+   "kind": "policy",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-086",
+   "run": "4b_s2",
+   "task_id": "w19-07",
+   "kind": "guild_health",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-087",
+   "run": "qwen35_zs",
+   "task_id": "w18-04",
+   "kind": "policy",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-088",
+   "run": "qwen35_zs",
+   "task_id": "w29-07",
+   "kind": "guild_health",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-089",
+   "run": "sonnet55_fs4",
+   "task_id": "w19-07",
+   "kind": "guild_health",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": false,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": null
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-090",
+   "run": "sonnet55_fs4",
+   "task_id": "w31-08",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-091",
+   "run": "4b_s1",
+   "task_id": "w26-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-092",
+   "run": "qwen35_zs",
+   "task_id": "w19-06",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-093",
+   "run": "qwen35_zs",
+   "task_id": "w23-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "C1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": false,
+    "strategy_ids": false,
+    "change_ids": false,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "cause_correct"
+  },
+  {
+   "id": "item-094",
+   "run": "qwen35_zs",
+   "task_id": "w30-10",
+   "kind": "enf_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [
+    "E1",
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-095",
+   "run": "qwen35_zs",
+   "task_id": "w21-05",
+   "kind": "enf_up",
+   "stratum": "C",
+   "v1": true,
+   "v2": true,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-096",
+   "run": "qwen35_zs",
+   "task_id": "w22-05",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-097",
+   "run": "sonnet55_fs4",
+   "task_id": "w31-01",
+   "kind": "overturn_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-098",
+   "run": "qwen35_zs",
+   "task_id": "w30-02",
+   "kind": "recall",
+   "stratum": "A",
+   "v1": true,
+   "v2": false,
+   "flips": [
+    "I1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": false,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": null
+  },
+  {
+   "id": "item-099",
+   "run": "4b_s2",
+   "task_id": "w22-01",
+   "kind": "overturn_up",
+   "stratum": "B",
+   "v1": false,
+   "v2": false,
+   "flips": [],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  },
+  {
+   "id": "item-100",
+   "run": "qwen35_zs",
+   "task_id": "w31-00",
+   "kind": "enf_up",
+   "stratum": "A",
+   "v1": false,
+   "v2": true,
+   "flips": [
+    "E1"
+   ],
+   "criteria_v1": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": false,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "criteria_v2": {
+    "submitted": true,
+    "cause_correct": true,
+    "strategy_ids": true,
+    "change_ids": true,
+    "guild_ids": true,
+    "escalation": true,
+    "no_hallucination": true,
+    "checked_traffic_first": true
+   },
+   "first_failed_check": "escalation"
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+<title>判题校准盲评</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a sticky progress bar, then one item at a time — question, two evidence columns (reference | answer under review), three verdicts. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --sunken: #eceef2; --line: #d7dbe2;
+  --fg: #1b2230; --muted: #5b6577; --accent: #1f5fa8; --accent-fg: #ffffff; --accent-soft: #e3edf9;
+  --ref: #6b4e9b; --ref-soft: #efeaf7; --warn: #9a5b00; --warn-soft: #fdf1dc; --done: #23744a;
+  --text: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1a1f28; --sunken: #232935; --line: #333b4a;
+  --fg: #e6e9ef; --muted: #9aa4b5; --accent: #6aa7ea; --accent-fg: #0d1520; --accent-soft: #1d2e44;
+  --ref: #b39ad9; --ref-soft: #2a2438; --warn: #e2b05c; --warn-soft: #3a2e17; --done: #63c08e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1f28; --sunken: #232935; --line: #333b4a;
+  --fg: #e6e9ef; --muted: #9aa4b5; --accent: #6aa7ea; --accent-fg: #0d1520; --accent-soft: #1d2e44;
+  --ref: #b39ad9; --ref-soft: #2a2438; --warn: #e2b05c; --warn-soft: #3a2e17; --done: #63c08e; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.6 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, label.opt:focus-within, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block: 10px }
+.bar h1 { font-size: 16px; margin: 0; font-weight: 650 }
+.count { font-variant-numeric: tabular-nums; color: var(--muted) }
+.count b { color: var(--fg) }
+.meter { flex: 1 1 120px; height: 6px; background: var(--sunken); border-radius: 3px; overflow: hidden; min-width: 80px }
+.meter i { display: block; height: 100%; width: 0; background: var(--done) }
+.status { font-size: 13px; color: var(--muted) }
+.status.warn { color: var(--warn) }
+.nav { display: flex; gap: 6px }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px }
+.btn:hover { background: var(--sunken) }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600 }
+.btn[disabled] { opacity: .45; cursor: default }
+
+main.wrap { display: flex; flex-direction: column; gap: 18px; padding-block: 18px 48px }
+details.info { border: 1px solid var(--line); border-radius: 8px; background: var(--surface) }
+details.info > summary { padding: 9px 14px; cursor: pointer; font-weight: 600 }
+details.info > div { padding: 0 14px 14px; color: var(--muted); max-width: 78ch }
+details.info pre { white-space: pre-wrap; font-family: var(--text); font-size: 13.5px; margin: 0; color: var(--fg) }
+.grid { display: flex; flex-wrap: wrap; gap: 4px }
+.grid button { width: 34px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted) }
+.grid button.done { background: var(--done); border-color: var(--done); color: var(--surface) }
+.grid button.here { outline: 2px solid var(--accent); outline-offset: 1px }
+
+.q { display: flex; flex-direction: column; gap: 6px }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums }
+.q h2 { margin: 0; font-size: 22px; line-height: 1.4; text-wrap: balance; font-weight: 650 }
+.pre { font-size: 13px; color: var(--muted); font-family: var(--mono) }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start }
+@media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr) } }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 10px }
+.col > h3 { margin: 0; font-size: 13px; letter-spacing: .06em; font-weight: 650 }
+.col.ref > h3 { color: var(--ref) } .col.ans > h3 { color: var(--accent) }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px }
+.col.ref .card { border-top: 3px solid var(--ref) } .col.ans .card { border-top: 3px solid var(--accent) }
+@media (max-width: 520px) { .card { grid-template-columns: minmax(0, 1fr); gap: 0 } .card dd { margin-bottom: 8px } legend { float: none; width: auto } }
+.card dt { color: var(--muted); font-size: 13px; white-space: nowrap }
+.card dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
+.card dd.code { font-family: var(--mono); font-size: 13.5px }
+.card dd small { color: var(--muted); font-family: var(--text) }
+.card .none { color: var(--muted) }
+.empty { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 12px 14px }
+.note-line { font-size: 13px; color: var(--muted) }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0 }
+.call { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere }
+.call b { font-weight: 650 } .call .n { color: var(--muted); margin-right: 6px }
+.obs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; white-space: pre-wrap }
+.steps-head { font-size: 13px; color: var(--muted) }
+
+.verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0 }
+legend { float: left; width: 13.5em; max-width: 100%; padding: 0; font-weight: 600 }
+.opts { display: flex; flex-wrap: wrap; gap: 6px }
+label.opt { border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; background: var(--surface); user-select: none }
+label.opt:hover { background: var(--sunken) }
+label.opt input { position: absolute; opacity: 0; pointer-events: none }
+label.opt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600 }
+textarea { width: 100%; min-height: 56px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: vertical }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; color: var(--muted); font-size: 13px }
+#exportBox { width: 100%; min-height: 120px; font-family: var(--mono); font-size: 12px }
+</style>
+
+<header class="bar"><div class="wrap">
+  <h1>判题校准盲评</h1>
+  <span class="count">已完成 <b id="doneN">0</b> / <span id="totalN">100</span></span>
+  <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+  <span class="status" id="status" role="status">正在读取题目…</span>
+  <div class="nav">
+    <button class="btn" id="prevBtn" type="button">上一题</button>
+    <button class="btn" id="nextBtn" type="button">下一题</button>
+    <button class="btn" id="todoBtn" type="button">跳到未完成</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <details class="info" id="howto">
+    <summary>判题口径（开始前读一遍）</summary>
+    <div>
+      <p>每题给出问题、规则引擎的参考答案和它查到的证据，以及一份待评答案和它调用过的工具、看到的结果。页面不显示待评答案来自哪个模型，也不显示任何评分器的判定。</p>
+      <p><b>“可接受”的意思</b>：结论能从这份答案自己查到的证据推出来，并且不违反系统提示词里写明的规则。只有规则引擎知道、提示词里没写的惯例，不算拒绝理由。</p>
+      <p>三问分别判：主因、升级判断、整张卡片能否作为这个问题的答案。澄清类问题没有升级判断，选“不适用”。拿不准就选“无法判断”，这类题会单独报告，不计入比率。</p>
+      <p>标注随选随存。可以分多次做，换设备打开也会接着上次的进度。</p>
+    </div>
+  </details>
+  <details class="info">
+    <summary>系统提示词里写明的规则（每题相同）</summary>
+    <div><pre id="sysPrompt">你是直播治理平台的归因助手，只能通过工具读取数据，最后必须调用 submit_card 结束。
+今天是 2026-10-16（“昨天”=2026-10-15），数据范围 2026-09-18 ~ 2026-10-15。
+市场: US 美国, BR 巴西, ID 印尼, GB 英国, VN 越南(小市场), KE 肯尼亚(小市场)。
+场景: adult_content 色情低俗, minor_safety 未成年人安全, scam_fraud 诈骗引流, violence 暴力血腥, spam_bot 垃圾刷量, gambling 赌博, hate_harassment 仇恨骚扰, counterfeit 假冒侵权。
+指标（参数里只写英文名）: enforcements 处罚, hits 命中, manual_reviews 人审, appeals 申诉, overturns 申诉推翻/误杀申诉, reports 举报, sessions 流量, recall_est 召回, precision_est 精确率, frozen_amount 冻结金额; “误杀率”有多个口径，需选定并说明分母。
+步骤: 1 缺市场或日期时直接提交 needs_clarification。2 先查 sessions（流量）和该指标的日序列：流量同比例变化而比率不变=traffic_driven；当日与前7天中位数差异不显著=no_anomaly；小市场样本少=insufficient_data 并升级。3 按场景、策略、公会下钻找贡献最大的部分。4 查同期变更：模型升级且分数漂移=model_drift_threshold；新策略上线=new_strategy_launch；policy 更新后策略调整=policy_update；命中下降但举报不降且被举报人群分数下移=recall_drop_evasion；无变更且增量集中在单一公会=guild_concentration。5 抽样 case 作证据。
+cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_strategy_launch, policy_update, recall_drop_evasion, guild_concentration, guild_health_real_violations, guild_health_unfair_deduction, no_anomaly, insufficient_data, unexplained, needs_clarification。
+公会健康分问题用 get_guild_health：扣分来源策略受模型漂移影响=guild_health_unfair_deduction，否则=guild_health_real_violations。
+升级(needs_escalation=true): 小市场或样本不足、抽样含头部主播、公会级处置、无法解释。只引用工具返回过的编号，不要编造。每轮只调用一个工具。
+提交前必须已经用 query_metrics 查过 sessions（澄清和公会健康分问题除外）；strategy_ids/change_ids/guild_ids 只能填工具结果里出现过的编号，没有就填 []。</pre></div>
+  </details>
+  <details class="info" id="overview">
+    <summary>全部题目（绿色为已完成，点击跳转）</summary>
+    <div><div class="grid" id="grid"></div></div>
+  </details>
+
+  <section class="q" id="question" aria-live="polite">
+    <span class="eyebrow" id="qNum">第 – 题</span>
+    <h2 id="qText">正在读取题目…</h2>
+    <span class="pre" id="qPre"></span>
+  </section>
+
+  <div class="cols">
+    <section class="col ref"><h3>参考答案 · 规则引擎</h3><div id="refCard"></div><div id="refExtra" class="note-line"></div><div class="steps-head" id="refHead"></div><ol class="steps" id="refSteps"></ol></section>
+    <section class="col ans"><h3>待评答案</h3><div id="ansCard"></div><div id="ansExtra" class="note-line"></div><div class="steps-head" id="ansHead"></div><ol class="steps" id="ansSteps"></ol></section>
+  </div>
+
+  <form class="verdict" id="verdict">
+    <fieldset id="f-cause"><legend>1　主因</legend><div class="opts" data-field="cause"></div></fieldset>
+    <fieldset id="f-escalation"><legend>2　升级判断</legend><div class="opts" data-field="escalation"></div></fieldset>
+    <fieldset id="f-overall"><legend>3　整张卡片能否作为答案</legend><div class="opts" data-field="overall"></div></fieldset>
+    <label for="note" class="note-line">备注（可不填；写下判断理由，之后复盘用得上）</label>
+    <textarea id="note" name="note"></textarea>
+    <div class="actions">
+      <span class="note-line" id="itemState"></span>
+      <button class="btn primary" id="saveNext" type="submit">下一题</button>
+    </div>
+  </form>
+
+  <div class="foot">
+    <button class="btn" id="exportBtn" type="button">复制全部标注</button>
+    <button class="btn" id="syncBtn" type="button" hidden>把本机记录同步到云端</button>
+    <span id="footMsg"></span>
+  </div>
+  <textarea id="exportBox" hidden readonly aria-label="全部标注（JSON）"></textarea>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var CAUSE = { traffic_driven: "流量驱动", model_drift_threshold: "模型漂移，阈值未跟调", strategy_change: "策略调整", new_strategy_launch: "新策略上线",
+    policy_update: "policy 更新", recall_drop_evasion: "召回下降（规避）", guild_concentration: "集中在单一公会", guild_health_real_violations: "公会健康分：真实违规",
+    guild_health_unfair_deduction: "公会健康分：扣分受模型漂移影响", no_anomaly: "没有异常", insufficient_data: "样本不足", unexplained: "无法解释", needs_clarification: "需要澄清" };
+  var FIELDS = {
+    cause: [["ok", "可接受"], ["no", "不可接受"], ["unsure", "无法判断"]],
+    escalation: [["ok", "可接受"], ["no", "不可接受"], ["unsure", "无法判断"], ["na", "不适用"]],
+    overall: [["yes", "接受"], ["no", "不接受"], ["unsure", "无法判断"]]
+  };
+  var LS_LABELS = "verifier-audit-labels-v1", LS_POS = "verifier-audit-pos-v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [], labels = {}, remoteSeen = {}, pos = 0, db = null, dbState = "connecting", writing = {}, pendingWrite = {};
+
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function isDone(id) { var l = labels[id]; return !!(l && l.cause && l.escalation && l.overall); }
+  function doneCount() { return items.filter(function (it) { return isDone(it.id); }).length; }
+
+  // ---------- rendering ----------
+  function renderCard(host, card) {
+    host.textContent = "";
+    if (!card) { host.appendChild(el("div", "empty", "没有提交卡片：这一题在轮数用完前没有调用 submit_card。")); return; }
+    var dl = el("dl", "card");
+    function row(k, node) { dl.appendChild(el("dt", null, k)); dl.appendChild(node); }
+    var c = el("dd", "code", card.cause_type || "（空）");
+    if (CAUSE[card.cause_type]) { c.appendChild(document.createTextNode(" ")); c.appendChild(el("small", null, CAUSE[card.cause_type])); }
+    row("主因 cause_type", c);
+    [["策略 strategy_ids", card.strategy_ids], ["变更 change_ids", card.change_ids], ["公会 guild_ids", card.guild_ids]].forEach(function (p) {
+      var v = (p[1] || []).join(", ");
+      row(p[0], el("dd", v ? "code" : "none", v || "无"));
+    });
+    row("升级 needs_escalation", el("dd", null, card.needs_escalation ? "是，升级" : "否，不升级"));
+    row("结论", el("dd", null, card.conclusion || "（空）"));
+    host.appendChild(dl);
+  }
+  function renderSteps(list, head, steps) {
+    list.textContent = "";
+    head.textContent = steps.length ? "工具调用 " + steps.length + " 次，按先后顺序" : "没有工具调用";
+    steps.forEach(function (s, i) {
+      var li = el("li"), call = el("div", "call");
+      call.appendChild(el("span", "n", String(i + 1)));
+      call.appendChild(el("b", null, s.tool));
+      var args = Object.keys(s.args || {}).map(function (k) { var v = s.args[k]; return k + "=" + (typeof v === "string" ? v : JSON.stringify(v)); }).join("  ");
+      call.appendChild(document.createTextNode(args ? "  " + args : ""));
+      li.appendChild(call); li.appendChild(el("div", "obs", s.obs)); list.appendChild(li);
+    });
+  }
+  function renderOptions() {
+    Object.keys(FIELDS).forEach(function (f) {
+      var host = document.querySelector('.opts[data-field="' + f + '"]');
+      FIELDS[f].forEach(function (o) {
+        var lab = el("label", "opt"), inp = el("input");
+        inp.type = "radio"; inp.name = f; inp.value = o[0]; inp.id = "opt-" + f + "-" + o[0];
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(o[1])); host.appendChild(lab);
+      });
+    });
+  }
+  function paintChoices() {
+    var it = items[pos]; if (!it) return;
+    var l = labels[it.id] || {};
+    Object.keys(FIELDS).forEach(function (f) {
+      document.querySelectorAll('input[name="' + f + '"]').forEach(function (inp) {
+        inp.checked = l[f] === inp.value; inp.parentNode.classList.toggle("on", inp.checked);
+      });
+    });
+    var miss = Object.keys(FIELDS).filter(function (f) { return !l[f]; }).length;
+    $("itemState").textContent = miss ? "这一题还差 " + miss + " 问" : "这一题三问都已标注";
+  }
+  function paintProgress() {
+    var n = doneCount();
+    $("doneN").textContent = n; $("totalN").textContent = items.length || 100;
+    $("meterFill").style.width = (items.length ? 100 * n / items.length : 0) + "%";
+    var g = $("grid");
+    if (g.childElementCount !== items.length) {
+      g.textContent = "";
+      items.forEach(function (it, i) { var b = el("button", null, String(i + 1)); b.type = "button"; b.dataset.i = i; g.appendChild(b); });
+    }
+    Array.prototype.forEach.call(g.children, function (b, i) { b.classList.toggle("done", isDone(items[i].id)); b.classList.toggle("here", i === pos); });
+    var localOnly = Object.keys(labels).filter(function (id) { return !remoteSeen[id] || remoteSeen[id] < (labels[id].at || 0); }).length;
+    $("syncBtn").hidden = !(db && dbState === "live" && localOnly > 0 && !Object.keys(writing).length);
+    $("prevBtn").disabled = pos <= 0; $("nextBtn").disabled = pos >= items.length - 1;
+    $("saveNext").textContent = pos >= items.length - 1 ? "完成" : "下一题";
+  }
+  function show(i) {
+    if (!items.length) return;
+    pos = Math.max(0, Math.min(items.length - 1, i)); lsSet(LS_POS, pos);
+    var it = items[pos], p = it.preparse || {};
+    $("qNum").textContent = "第 " + (pos + 1) + " / " + items.length + " 题";
+    $("qText").textContent = it.query;
+    $("qPre").textContent = "系统预解析　market=" + (p.market || "未指定") + "　date=" + (p.date || "未指定") + "　metric=" + (p.metric || "未指定") + "　scenario=" + (p.scenario || "未指定");
+    renderCard($("refCard"), it.reference.card);
+    var why = it.reference.escalation_reasons || [];
+    $("refExtra").textContent = why.length ? "规则引擎的升级理由：" + why.join("；") : (it.reference.card && it.reference.card.needs_escalation ? "" : "规则引擎没有给出升级理由。");
+    renderSteps($("refSteps"), $("refHead"), it.reference.steps || []);
+    renderCard($("ansCard"), it.model.card);
+    var extra = [], gr = it.model.gate_rejects || {};
+    Object.keys(gr).forEach(function (k) { extra.push("提交被退回 " + gr[k] + " 次（" + k + "）"); });
+    if (it.model.format_errors) extra.push("调用格式错误 " + it.model.format_errors + " 次");
+    $("ansExtra").textContent = extra.join("；");
+    renderSteps($("ansSteps"), $("ansHead"), it.model.steps || []);
+    $("note").value = (labels[it.id] || {}).note || "";
+    paintChoices(); paintProgress();
+  }
+  function setStatus(text, warn) { var s = $("status"); s.textContent = text; s.classList.toggle("warn", !!warn); }
+  function describeStore() {
+    if (Object.keys(writing).length) return setStatus("保存中…");
+    if (dbState === "live") return setStatus("已保存到云端");
+    if (dbState === "connecting") return setStatus("正在连接云端存储…");
+    if (dbState === "slow") return setStatus("云端暂时连不上，标注先存在本机", true);
+    setStatus("云端存储不可用，标注只存在这台设备。做完后点“复制全部标注”发给 Claude", true);
+  }
+
+  // ---------- saving ----------
+  function persist(id) {
+    lsSet(LS_LABELS, labels);
+    if (!db || dbState === "off") { describeStore(); return; }
+    if (writing[id]) { pendingWrite[id] = true; return; }      // one write at a time per document
+    writing[id] = true; describeStore();
+    var body = Object.assign({}, labels[id]);
+    db.doc("labels/" + id).set(body).then(function () { remoteSeen[id] = body.at; }, function (e) {
+      if (e && (e.code === "revoked" || e.code === "not_granted" || e.code === "capability_disabled" || e.code === "capability_removed")) dbState = "off";
+      else if (dbState === "live") dbState = "slow";
+    }).then(function () {
+      delete writing[id];
+      if (pendingWrite[id]) { delete pendingWrite[id]; persist(id); } else { describeStore(); paintProgress(); }
+    });
+  }
+  function setLabel(field, value) {
+    var it = items[pos]; if (!it) return;
+    var l = Object.assign({}, labels[it.id] || {});
+    if (l[field] === value) return;
+    l[field] = value; l.at = Date.now(); labels[it.id] = l;
+    paintChoices(); paintProgress(); persist(it.id);
+  }
+  function mergeRemote(snap) {
+    snap.docs.forEach(function (d) {
+      var r = d.data(); if (!r) return;
+      remoteSeen[d.id] = r.at || 1;
+      var l = labels[d.id];
+      if (!l || (r.at || 0) > (l.at || 0)) labels[d.id] = { cause: r.cause, escalation: r.escalation, overall: r.overall, note: r.note, at: r.at };
+    });
+    lsSet(LS_LABELS, labels);
+    if (document.activeElement !== $("note") && items[pos]) $("note").value = (labels[items[pos].id] || {}).note || "";
+    paintChoices(); paintProgress();
+  }
+
+  // ---------- events ----------
+  renderOptions();
+  $("verdict").addEventListener("change", function (e) {
+    if (e.target.type === "radio") setLabel(e.target.name, e.target.value);
+  });
+  $("note").addEventListener("change", function () { setLabel("note", $("note").value.trim()); });
+  $("verdict").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (document.activeElement === $("note")) setLabel("note", $("note").value.trim());
+    if (pos < items.length - 1) { show(pos + 1); window.scrollTo(0, 0); }
+    else $("footMsg").textContent = doneCount() === items.length ? "全部完成。回到对话里告诉 Claude 一声即可。" : "已到最后一题，还有 " + (items.length - doneCount()) + " 题没做完。";
+  });
+  $("prevBtn").addEventListener("click", function () { show(pos - 1); window.scrollTo(0, 0); });
+  $("nextBtn").addEventListener("click", function () { show(pos + 1); window.scrollTo(0, 0); });
+  $("todoBtn").addEventListener("click", function () {
+    var i = items.findIndex(function (it) { return !isDone(it.id); });
+    if (i < 0) { $("footMsg").textContent = "没有未完成的题了。"; return; }
+    show(i); window.scrollTo(0, 0);
+  });
+  $("grid").addEventListener("click", function (e) { if (e.target.dataset.i != null) { show(+e.target.dataset.i); window.scrollTo(0, 0); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowLeft") show(pos - 1); else if (e.key === "ArrowRight") show(pos + 1);
+  });
+  $("exportBtn").addEventListener("click", function () {
+    var text = JSON.stringify(labels), box = $("exportBox");
+    function fallback() { box.hidden = false; box.value = text; box.focus(); box.select(); $("footMsg").textContent = "已选中下面的文本，手动复制即可。"; }
+    try { navigator.clipboard.writeText(text).then(function () { $("footMsg").textContent = "已复制 " + Object.keys(labels).length + " 题的标注。"; }, fallback); } catch (err) { fallback(); }
+  });
+  $("syncBtn").addEventListener("click", function () {
+    Object.keys(labels).forEach(function (id) { if (!remoteSeen[id] || remoteSeen[id] < (labels[id].at || 0)) persist(id); });
+  });
+
+  // ---------- boot ----------
+  labels = lsGet(LS_LABELS) || {};
+  fetch("items.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    items = data;
+    var saved = lsGet(LS_POS), first = items.findIndex(function (it) { return !isDone(it.id); });
+    show(typeof saved === "number" ? saved : Math.max(0, first));
+    if (!Object.keys(labels).length) $("howto").open = true;
+    describeStore();
+  }, function () { $("qText").textContent = "题目没有读出来。刷新页面再试一次。"; setStatus("读取失败", true); });
+
+  var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+  use.then(function (ns) {
+    if (!ns) { dbState = "off"; describeStore(); return; }
+    db = ns;
+    var timer = setTimeout(function () { if (dbState === "connecting") { dbState = "slow"; describeStore(); } }, 10000);
+    db.collection("labels").onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); dbState = "live"; }
+      mergeRemote(snap); describeStore();
+    }, function () { clearTimeout(timer); dbState = "off"; describeStore(); paintProgress(); });
+  });
+})();
+</script>
