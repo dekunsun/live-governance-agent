@@ -12,6 +12,7 @@
 #   RESULT_PORT  http.server port for results                                 default 8000
 #   MAX_SECONDS  hard stop: kill the stage and mark TIMEOUT                   default 14400
 #   GRACE_SECONDS seconds to keep serving results after DONE before exiting  default 2700
+#   SAVE_LORA=1  B1: also publish each SFT adapter as lora_<name>.tgz (downloaded per file, not in the bundle)
 set -uo pipefail
 STAGE=${STAGE:-B0}; MODELS=${MODELS:-"Qwen/Qwen3-4B Qwen/Qwen3-8B"}; SEEDS=${SEEDS:-"1 2 3"}
 GRPO_ITERS=${GRPO_ITERS:-12}; GRPO_SECONDS=${GRPO_SECONDS:-7200}; GRPO_TASKS=${GRPO_TASKS:-48}; GRPO_GROUP=${GRPO_GROUP:-8}
@@ -99,6 +100,9 @@ case "$STAGE" in
         cp posttrain/runs/summary_sft_v2_${t}_s${s1}_k${PASSK}_test.json posttrain/runs/eval_sft_v2_${t}_s${s1}_k${PASSK}_test.jsonl $R/ 2>/dev/null
       fi
       stop_serve
+      if [ "${SAVE_LORA:-0}" != 0 ]; then   # publish the SFT adapters next to the results (kept out of bundle.tgz: ~130 MB each for 4B)
+        for s in $seeds; do tar czf $R/lora_sft_v2_${t}_s$s.tgz -C $W/lora/${t}_s$s adapter_config.json adapter_model.safetensors 2>>$R/LOG; done
+      fi
     done ;;
   B2)
     m=${MODELS%% *}; t=$(tag $m); export TOKENIZER_MODEL=$m BASE_MODEL=$m
@@ -133,7 +137,7 @@ case "$STAGE" in
   *) log "unknown STAGE $STAGE" ;;
 esac
 cp $R/LOG $R/LOG.txt; ls -1 $R > $R/MANIFEST.txt
-tar czf /workspace/bundle.tgz -C /workspace results && mv /workspace/bundle.tgz $R/bundle.tgz; ls -la $R/bundle.tgz >> $R/LOG
+tar czf /workspace/bundle.tgz --exclude='lora_*.tgz' -C /workspace results && mv /workspace/bundle.tgz $R/bundle.tgz; ls -la $R/bundle.tgz >> $R/LOG
 status DONE
 # Self-termination (optional): if the Pod was given a Runpod API key through a Runpod account secret
 # (env RUNPOD_SELF_KEY = {{ RUNPOD_SECRET_<name> }}), delete itself after the grace period so an unattended Pod
