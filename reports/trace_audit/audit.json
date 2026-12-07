@@ -1,0 +1,402 @@
+{
+ "runs": {
+  "seed 1": {
+   "all": {
+    "episodes": 194,
+    "mean_calls": 4.92,
+    "mean_repeated_calls": 0.05,
+    "repeated_calls": 9,
+    "reminder_shown": 6,
+    "says_abnormal_then_no_anomaly": 17,
+    "note_names_one_drills_another": 1,
+    "head_host_seen_not_escalated": 1,
+    "conclusion_names_wrong_scenario": 4,
+    "cites_version_not_in_evidence": 1,
+    "drilldown_window_changes": 24
+   },
+   "passed_only": {
+    "episodes": 184,
+    "mean_calls": 4.78,
+    "mean_repeated_calls": 0.02,
+    "repeated_calls": 4,
+    "reminder_shown": 3,
+    "says_abnormal_then_no_anomaly": 13,
+    "note_names_one_drills_another": 0,
+    "head_host_seen_not_escalated": 0,
+    "conclusion_names_wrong_scenario": 3,
+    "cites_version_not_in_evidence": 0,
+    "drilldown_window_changes": 22
+   },
+   "failed_only": {
+    "episodes": 10,
+    "mean_calls": 7.5,
+    "mean_repeated_calls": 0.5,
+    "repeated_calls": 5,
+    "reminder_shown": 3,
+    "says_abnormal_then_no_anomaly": 4,
+    "note_names_one_drills_another": 1,
+    "head_host_seen_not_escalated": 1,
+    "conclusion_names_wrong_scenario": 1,
+    "cites_version_not_in_evidence": 1,
+    "drilldown_window_changes": 2
+   }
+  },
+  "seed 2": {
+   "all": {
+    "episodes": 194,
+    "mean_calls": 5.07,
+    "mean_repeated_calls": 0.08,
+    "repeated_calls": 12,
+    "reminder_shown": 7,
+    "says_abnormal_then_no_anomaly": 14,
+    "note_names_one_drills_another": 2,
+    "head_host_seen_not_escalated": 1,
+    "conclusion_names_wrong_scenario": 6,
+    "cites_version_not_in_evidence": 0,
+    "drilldown_window_changes": 26
+   },
+   "passed_only": {
+    "episodes": 187,
+    "mean_calls": 4.88,
+    "mean_repeated_calls": 0.03,
+    "repeated_calls": 6,
+    "reminder_shown": 5,
+    "says_abnormal_then_no_anomaly": 12,
+    "note_names_one_drills_another": 0,
+    "head_host_seen_not_escalated": 0,
+    "conclusion_names_wrong_scenario": 4,
+    "cites_version_not_in_evidence": 0,
+    "drilldown_window_changes": 25
+   },
+   "failed_only": {
+    "episodes": 7,
+    "mean_calls": 10.29,
+    "mean_repeated_calls": 1.29,
+    "repeated_calls": 6,
+    "reminder_shown": 2,
+    "says_abnormal_then_no_anomaly": 2,
+    "note_names_one_drills_another": 2,
+    "head_host_seen_not_escalated": 1,
+    "conclusion_names_wrong_scenario": 2,
+    "cites_version_not_in_evidence": 0,
+    "drilldown_window_changes": 1
+   }
+  }
+ },
+ "failures": {
+  "seed 1": [
+   {
+    "task_id": "w22-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true
+   },
+   {
+    "task_id": "w24-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w16-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w26-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w28-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w19-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "policy_update",
+    "calls": 10,
+    "submitted": true,
+    "cites_version_not_in_evidence": true
+   },
+   {
+    "task_id": "w23-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "guild_concentration",
+    "calls": 11,
+    "submitted": true
+   },
+   {
+    "task_id": "w25-01",
+    "kind": "overturn_up",
+    "class": "ran out of turns",
+    "submitted_cause": null,
+    "calls": 14,
+    "reminder_shown": true
+   },
+   {
+    "task_id": "w17-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "strategy_change",
+    "calls": 12,
+    "reminder_shown": true,
+    "submitted": true,
+    "drilldown_window_changes": true
+   },
+   {
+    "task_id": "w27-01",
+    "kind": "overturn_up",
+    "class": "right cause, wrong escalation",
+    "submitted_cause": "model_drift_threshold",
+    "calls": 13,
+    "reminder_shown": true,
+    "submitted": true,
+    "head_host_seen_not_escalated": true,
+    "conclusion_names_wrong_scenario": true,
+    "drilldown_window_changes": true
+   }
+  ],
+  "seed 2": [
+   {
+    "task_id": "w26-01",
+    "kind": "overturn_up",
+    "class": "stopped at the market total",
+    "submitted_cause": "no_anomaly",
+    "calls": 3,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w19-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "new_strategy_launch",
+    "calls": 10,
+    "submitted": true,
+    "conclusion_names_wrong_scenario": true
+   },
+   {
+    "task_id": "w25-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "no_anomaly",
+    "calls": 11,
+    "submitted": true,
+    "says_abnormal_then_no_anomaly": true
+   },
+   {
+    "task_id": "w23-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "insufficient_data",
+    "calls": 10,
+    "submitted": true
+   },
+   {
+    "task_id": "w16-01",
+    "kind": "overturn_up",
+    "class": "wrong cause after drilling down",
+    "submitted_cause": "policy_update",
+    "calls": 11,
+    "submitted": true
+   },
+   {
+    "task_id": "w22-01",
+    "kind": "overturn_up",
+    "class": "right cause, wrong escalation",
+    "submitted_cause": "model_drift_threshold",
+    "calls": 13,
+    "reminder_shown": true,
+    "submitted": true,
+    "head_host_seen_not_escalated": true,
+    "conclusion_names_wrong_scenario": true,
+    "drilldown_window_changes": true
+   },
+   {
+    "task_id": "w21-01",
+    "kind": "overturn_up",
+    "class": "ran out of turns",
+    "submitted_cause": null,
+    "calls": 14,
+    "reminder_shown": true
+   }
+  ]
+ },
+ "by_kind": {
+  "seed 1": {
+   "clar": [
+    16,
+    16
+   ],
+   "enf_up": [
+    94,
+    94
+   ],
+   "guild_health": [
+    16,
+    16
+   ],
+   "overturn_up": [
+    6,
+    16
+   ],
+   "policy": [
+    16,
+    16
+   ],
+   "recall": [
+    11,
+    11
+   ],
+   "small": [
+    16,
+    16
+   ],
+   "traffic": [
+    9,
+    9
+   ]
+  },
+  "seed 2": {
+   "clar": [
+    16,
+    16
+   ],
+   "enf_up": [
+    94,
+    94
+   ],
+   "guild_health": [
+    16,
+    16
+   ],
+   "overturn_up": [
+    9,
+    16
+   ],
+   "policy": [
+    16,
+    16
+   ],
+   "recall": [
+    11,
+    11
+   ],
+   "small": [
+    16,
+    16
+   ],
+   "traffic": [
+    9,
+    9
+   ]
+  }
+ },
+ "demonstrations": {
+  "episodes": 831,
+  "mean_calls": 5.74,
+  "mean_repeated_calls": 0.13,
+  "repeated_calls": 106,
+  "reminder_shown": 0,
+  "says_abnormal_then_no_anomaly": 64,
+  "note_names_one_drills_another": 4,
+  "head_host_seen_not_escalated": 0,
+  "conclusion_names_wrong_scenario": 0,
+  "cites_version_not_in_evidence": 0,
+  "drilldown_window_changes": 168,
+  "calls_12_or_more": 94,
+  "after_21_day_query": {
+   "scenario named, enforcements | no 21-day query | -": 205,
+   "scenario named, enforcements | within normal fluctuation | submits no_anomaly": 140,
+   "no scenario named, overturns | within normal fluctuation | drills down by scenario": 68,
+   "no scenario named, None | no 21-day query | -": 64,
+   "no scenario named, enforcements | no 21-day query | -": 61,
+   "scenario named, hits | clearly abnormal | drills down by strategy_id": 58,
+   "no scenario named, overturns | no 21-day query | -": 55,
+   "scenario named, manual_reviews | no 21-day query | -": 54,
+   "scenario named, enforcements | clearly abnormal | submits no_anomaly": 48,
+   "scenario named, overturns | no 21-day query | -": 33,
+   "no scenario named, overturns | clearly abnormal | drills down by scenario": 12,
+   "no scenario named, overturns | clearly abnormal | continues with query_metrics": 12,
+   "scenario named, manual_reviews | clearly abnormal | continues with query_metrics": 8,
+   "scenario named, hits | within normal fluctuation | drills down by strategy_id": 7,
+   "scenario named, enforcements | clearly abnormal | continues with query_metrics": 4,
+   "scenario named, manual_reviews | within normal fluctuation | continues with query_metrics": 2
+  }
+ },
+ "overturn_up_after_21_day_query": {
+  "seed 1": {
+   "clearly abnormal | submits no_anomaly | fail": 4,
+   "no 21-day query | - | pass": 3,
+   "within normal fluctuation | drills down by scenario | pass": 3,
+   "clearly abnormal | continues with query_metrics | fail": 2,
+   "within normal fluctuation | drills down by scenario | fail": 2,
+   "within normal fluctuation | submits no_anomaly | fail": 1,
+   "no 21-day query | - | fail": 1
+  },
+  "seed 2": {
+   "no 21-day query | - | pass": 4,
+   "within normal fluctuation | drills down by scenario | pass": 3,
+   "clearly abnormal | drills down by scenario | fail": 2,
+   "clearly abnormal | continues with query_metrics | fail": 2,
+   "clearly abnormal | drills down by scenario | pass": 2,
+   "within normal fluctuation | drills down by scenario | fail": 2,
+   "clearly abnormal | submits no_anomaly | fail": 1
+  }
+ },
+ "reference_calls_by_kind": {
+  "clar": {
+   "median": 0,
+   "max": 0
+  },
+  "enf_up": {
+   "median": 3,
+   "max": 9
+  },
+  "guild_health": {
+   "median": 4,
+   "max": 5
+  },
+  "overturn_up": {
+   "median": 13,
+   "max": 13
+  },
+  "policy": {
+   "median": 6,
+   "max": 9
+  },
+  "recall": {
+   "median": 8,
+   "max": 8
+  },
+  "small": {
+   "median": 3,
+   "max": 3
+  },
+  "traffic": {
+   "median": 2,
+   "max": 2
+  }
+ }
+}

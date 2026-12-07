@@ -87,6 +87,12 @@ Defined in the PRD and the technical summary, and applied to every stage above:
 3. **Reward experiment.** GRPO from the same published adapter with the current reward and with the amended one,
    compared on pass rate and on two exploit indicators. Run only if the study adopts at least one amendment.
 
+4. **Trace audit (done, 2026-12-07) and the follow-up it proposes.** A step-by-step reading of both seeds
+   ([report](../reports/trace_audit/README.md)) puts all 17 remaining failures in one task family and traces
+   them to the demonstrations and the reference path, not to model size: notes that label a number with a
+   different test from the one that decides, and a reference that uses 13 of 14 allowed calls. Proposed next
+   run: regenerate the demonstrations with those two things fixed, two seeds, about US$2. Not run yet.
+
 ## What a real deployment would add
 
 The prototype removes the hard dependencies on purpose. With real data the program would need: a frozen snapshot

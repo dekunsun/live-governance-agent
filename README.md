@@ -23,6 +23,7 @@ The prototype is also a small post-training study: can a 4B open model learn too
 - **What moved the score.** Harness fixes first, then demonstration fixes (10–30 points per change, under US$1 each), and RL last (1–2 points). The chart below shows each data change landing on the task class it targeted.
 - **Evidence.** The current version was re-run on 2026-12-07 with two seeds: 184 and 187 of 194 attribution tasks, 147 and 147 of 150 strategy-adjustment tasks. Per-task records are in [reports/runs/4b_current/](reports/runs/4b_current/) and the two adapters are on [Hugging Face](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora).
 - **Grader audit.** Scripted probes show what the grader accepts without the work being done: a constant answer passes 48 of 194 tasks, and a correct cause submitted with every identifier on the platform passes all 194. A [pre-registered study](reports/verifier_audit/PREREGISTRATION.md) with 100 blind human labels measures false rejects and false accepts and tests four amendments; labelling is in progress.
+- **Trace audit.** Reading the episodes of the current version step by step: all 17 failures over two seeds are in one task family (questions about overturned appeals with no scenario named), where the reference follows a convention the prompt does not state and uses 13 of the 14 allowed calls. 64 of the 831 demonstrations carry a note that says "clearly abnormal" before a "no anomaly" card, and the model reproduces it. Ten answers name a scenario the episode never looked at, and seven of them pass. [Trace audit](reports/trace_audit/README.md).
 - **How it was run.** Stage by stage, with the question, the one change, the result and the decision: [program brief](docs/program-brief.en.md).
 
 ![Pass rate by task class after each data change (labels in Chinese)](docs/images/results-ablation.png)
@@ -142,6 +143,7 @@ A 5-minute demo script is in the [Chinese README](README.zh-CN.md).
 - **Per-task records of the current version:** [reports/runs/4b_current/](reports/runs/4b_current/). One row per test task with the full transcript and the grader's checks, for the untrained base model and both fine-tuned seeds, plus training logs and the commit the pod ran.
 - **Adapters:** [DekunSun/live-governance-agent-qwen3-4b-lora](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora) on Hugging Face, folders `seed1/` and `seed2/`, LoRA r=16 on `Qwen/Qwen3-4B`.
 - **Frontier API baselines:** [reports/external/](reports/external/), per-task records for Claude Sonnet 5.5 (zero-shot and 4-shot) and Qwen3.5-397B.
+- **Trace audit:** [reports/trace_audit/](reports/trace_audit/README.md). Per-episode checks on both seeds and on the 831 demonstrations, with the counts in `audit.json`.
 - **Grader audit:** [reports/verifier_audit/](reports/verifier_audit/). The pre-registration, the probe results, the v1 and candidate-v2 verdict for all 970 (task, run) pairs, and the 100-item sample with its labelling page.
 - **Not available:** per-task records and adapters of the October small-model runs were kept on a session disk and lost. The numbers of those runs are in the report; the December re-run is the public evidence for the current version.
 
@@ -162,6 +164,8 @@ live-governance-agent/
   reports/runs/4b_current/  per-task records of the December re-run of the current version (two seeds and the untrained base)
   reports/external/         per-task records of the frontier API baselines
   reports/verifier_audit/   grader calibration study: pre-registration, probe results, sample, labelling page, v1 and v2 verdicts
+  reports/trace_audit/      trace audit of the current version: where the failures are, what the notes and calls show, proposed changes
+  eval/trace_audit.py       the checks behind it, run on the model's episodes and on the demonstrations
   eval/verifier_probes.py   scripted probes of the grader: what passes without doing the work
   eval/verifier_sample.py   draws the pre-registered sample; eval/verifier_second_rater.py is the automated second rater
   reports/posttrain_report.en.md  post-training summary (English); posttrain_report.md is the full report (Chinese): baselines, harness v1/v2, SFT, added data, 8B, GRPO over three seeds, demonstration fixes for Policy-to-Strategy, controls, external API baselines
