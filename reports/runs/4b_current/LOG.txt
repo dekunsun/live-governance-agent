@@ -1,0 +1,14 @@
+2026-12-07T01:41:42Z STATUS SETUP
+2026-12-07T01:41:56Z building worlds
+2026-12-07T01:44:22Z extra train worlds=16 augment_rare=1
+    372 posttrain/runs/tasks_train.jsonl
+    831 posttrain/runs/sft_train_v2.jsonl
+    306 posttrain/runs/p2s_sft_train.jsonl
+   1509 total
+   194 posttrain/runs/tasks_test.jsonl
+   150 posttrain/runs/p2s_tasks_test.jsonl
+   344 total
+2026-12-07T01:47:03Z STATUS RUNNING_B1
+2026-12-07T01:47:03Z B1 train Qwen/Qwen3-4B seed 1
+2026-12-07T03:06:41Z B1 train Qwen/Qwen3-4B seed 2
+uploaded 2 adapters to DekunSun/live-governance-agent-qwen3-4b-lora

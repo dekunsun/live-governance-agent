@@ -1,0 +1,178 @@
+{
+ "name": "base_v2_qwen3_4b",
+ "split": "test",
+ "n": 194,
+ "passed": 7,
+ "failed": 187,
+ "first_error": {
+  "T-escalation": 2,
+  "T-cite": 11,
+  "T-cause": 171,
+  "H-format": 3
+ },
+ "any_issue": {
+  "T-escalation": 45,
+  "T-cause": 171,
+  "H-args": 97
+ },
+ "harness_first": 3,
+ "training_first": 184,
+ "examples": {
+  "T-escalation": [
+   {
+    "task_id": "w18-00",
+    "kind": "enf_up",
+    "phrasing": "A",
+    "query": "英国未成年人安全2026-10-12处罚涨了",
+    "step": 6,
+    "detail": "needs_escalation=False"
+   },
+   {
+    "task_id": "w17-00",
+    "kind": "enf_up",
+    "phrasing": "B",
+    "query": "能帮我查一下英国未成年人安全2026-10-11处罚为什么上涨吗",
+    "step": 7,
+    "detail": "needs_escalation=False"
+   }
+  ],
+  "T-cite": [
+   {
+    "task_id": "w27-00",
+    "kind": "enf_up",
+    "phrasing": "A",
+    "query": "英国暴力血腥10月14日处罚涨了",
+    "step": 6,
+    "detail": "缺 ['change_ids']"
+   },
+   {
+    "task_id": "w21-00",
+    "kind": "enf_up",
+    "phrasing": "B",
+    "query": "能帮我查一下US暴力血腥2026-10-12处罚为什么上涨吗",
+    "step": 6,
+    "detail": "缺 ['strategy_ids', 'change_ids']"
+   },
+   {
+    "task_id": "w30-00",
+    "kind": "enf_up",
+    "phrasing": "B",
+    "query": "能帮我查一下美国暴力血腥10月13日处罚为什么上涨吗",
+    "step": 7,
+    "detail": "缺 ['change_ids']"
+   }
+  ],
+  "T-cause": [
+   {
+    "task_id": "w16-00",
+    "kind": "enf_up",
+    "phrasing": "A",
+    "query": "10-12印尼的未成年人安全处罚量变多了",
+    "step": 8,
+    "detail": "提交 traffic_driven，应为 model_drift_threshold"
+   },
+   {
+    "task_id": "w28-00",
+    "kind": "enf_up",
+    "phrasing": "A",
+    "query": "2026-10-11美国的未成年人安全处罚量变多了",
+    "step": 8,
+    "detail": "提交 traffic_driven，应为 model_drift_threshold"
+   },
+   {
+    "task_id": "w29-00",
+    "kind": "enf_up",
+    "phrasing": "A",
+    "query": "2026-10-12ID的未成年人安全处罚量变多了",
+    "step": 8,
+    "detail": "提交 traffic_driven，应为 model_drift_threshold"
+   }
+  ],
+  "H-format": [
+   {
+    "task_id": "w17-01",
+    "kind": "overturn_up",
+    "phrasing": "B",
+    "query": "英国2026-10-11被推翻的申诉是不是变多了",
+    "step": 14,
+    "detail": "没有提交（门控退回 {'traffic': 1}，格式错误 0）"
+   },
+   {
+    "task_id": "w27-11",
+    "kind": "small",
+    "phrasing": "A",
+    "query": "KE昨天误杀申诉涨了",
+    "step": 0,
+    "detail": ""
+   },
+   {
+    "task_id": "w28-11",
+    "kind": "small",
+    "phrasing": "B",
+    "query": "肯尼亚昨天申诉推翻怎么多了",
+    "step": 0,
+    "detail": ""
+   }
+  ]
+ },
+ "labels": {
+  "H-format": [
+   "harness",
+   "输出无法解析成工具调用"
+  ],
+  "H-loop": [
+   "harness",
+   "同一个错误反复重试，直到回合用完"
+  ],
+  "H-args": [
+   "harness",
+   "工具参数不合法（指标名、时间窗、场景名等）"
+  ],
+  "H-enum": [
+   "harness",
+   "提交的主因不在可选列表里"
+  ],
+  "H-premature": [
+   "harness",
+   "没查流量或只查一次就提交结论"
+  ],
+  "H-budget": [
+   "harness",
+   "回合用完（14 次调用）仍未提交，一直在查"
+  ],
+  "H-ids": [
+   "harness",
+   "提交了编造的策略/变更/公会编号"
+  ],
+  "T-cause": [
+   "training",
+   "格式和步骤都没问题，但在证据面前选错主因"
+  ],
+  "T-escalation": [
+   "training",
+   "主因对了，但该不该升级判断错"
+  ],
+  "T-cite": [
+   "training",
+   "主因对了，但漏了证据里出现过的关键编号"
+  ]
+ },
+ "fix": {
+  "H-format": "工具调用格式用约束解码或解析容错；解析失败时给出正确格式的完整示例",
+  "H-loop": "同一错误连续出现时，在报错里给出合法取值的具体例子；连续 3 次相同错误就强制换工具或提交",
+  "H-args": "参数改成枚举并在报错里列出合法值；时间窗自动裁剪到数据范围并说明",
+  "H-enum": "submit_card 的 cause_type 强制枚举，不合法时拒收并列出可选值",
+  "H-premature": "提交前检查必做步骤（先查流量 sessions）；没做就拒收并提示下一步",
+  "H-budget": "剩余 2 次调用时在观察里提醒提交（v2.1 已加）；SFT 示范里学会何时停",
+  "H-ids": "提交时校验编号必须出现在本轮观察里，否则拒收并列出已见过的编号",
+  "T-cause": "SFT 示范轨迹 + RL（按主因是否正确给奖励）",
+  "T-escalation": "SFT 示范 + RL 奖励里加升级判断",
+  "T-cite": "SFT 示范；也可在 harness 里自动收集观察中出现的编号供选择（部分可由 harness 缓解）"
+ },
+ "gate_rejects": {
+  "ids": 31,
+  "traffic": 91
+ },
+ "normalized_calls": 5,
+ "blocked_repeats": 0
+}

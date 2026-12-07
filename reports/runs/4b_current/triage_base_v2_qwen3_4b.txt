@@ -1,0 +1,7 @@
+base_v2_qwen3_4b/test: 7/194 passed; failed 187: harness-first 3, training-first 184
+  T-cause       171  格式和步骤都没问题，但在证据面前选错主因
+  T-cite         11  主因对了，但漏了证据里出现过的关键编号
+  H-format        3  输出无法解析成工具调用
+  T-escalation    2  主因对了，但该不该升级判断错
+any-issue (multi-label): {'T-cause': 171, 'H-args': 97, 'T-escalation': 45}
+v2 gate rejects: {'ids': 31, 'traffic': 91} normalized calls: 5 blocked repeats: 0

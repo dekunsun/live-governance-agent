@@ -1,0 +1,164 @@
+{
+ "name": "sft_v2_qwen3_4b_s1",
+ "n": 150,
+ "passed": 147,
+ "by_kind": {
+  "action": {
+   "n": 32,
+   "passed": 32
+  },
+  "market": {
+   "n": 32,
+   "passed": 30
+  },
+  "tighten": {
+   "n": 54,
+   "passed": 53
+  },
+  "wording": {
+   "n": 32,
+   "passed": 32
+  }
+ },
+ "criteria": {
+  "submitted": 1.0,
+  "decision_correct": 0.987,
+  "no_hallucination": 1.0,
+  "target_correct": 0.983,
+  "action_correct": 1.0,
+  "threshold_ok": 0.992,
+  "financial_flag_correct": 1.0,
+  "backtested": 1.0
+ },
+ "decisions": {
+  "change": 88,
+  "no_change": 32,
+  "new": 30
+ },
+ "first_error": {
+  "T-threshold": 1,
+  "T-decision": 2
+ },
+ "harness_first": 0,
+ "training_first": 3,
+ "gate_rejects": {
+  "ids": 2
+ },
+ "tool_errors": {},
+ "examples": {
+  "T-threshold": [
+   {
+    "task_id": "w28-p00b",
+    "kind": "tighten",
+    "query": "暴力血腥 的人审排不过来了（P-11）：人审那条策略一天最多送 12 场，覆盖率还得保持在 73% 以上，精确率不低于 74%。怎么调？",
+    "got": {
+     "decision": "change",
+     "strategy_id": "S-113",
+     "markets": [
+      "ALL"
+     ],
+     "threshold": 0.71,
+     "action": "manual_review",
+     "needs_financial_approval": false
+    },
+    "want": {
+     "decision": "change",
+     "strategy_id": "S-113",
+     "markets": [
+      "ALL"
+     ],
+     "threshold": 0.73,
+     "action": "manual_review"
+    }
+   }
+  ],
+  "T-decision": [
+   {
+    "task_id": "w21-p03b",
+    "kind": "market",
+    "query": "巴西 那边要单独加强 色情低俗（P-14）：只在 巴西，中高分的都转人审，覆盖率至少 91%，精确率至少 37%，别动其他市场。怎么配？",
+    "got": {
+     "decision": "change",
+     "strategy_id": "S-103",
+     "markets": [
+      "BR"
+     ],
+     "threshold": 0.58,
+     "action": "manual_review",
+     "needs_financial_approval": false
+    },
+    "want": {
+     "decision": "new",
+     "strategy_id": "NEW",
+     "markets": [
+      "BR"
+     ],
+     "threshold": 0.58,
+     "action": "manual_review"
+    }
+   },
+   {
+    "task_id": "w19-p03b",
+    "kind": "market",
+    "query": "巴西 那边要单独加强 色情低俗（P-14）：只在 巴西，中高分的都转人审，覆盖率至少 92%，精确率至少 38%，别动其他市场。怎么配？",
+    "got": {
+     "decision": "change",
+     "strategy_id": "S-103",
+     "markets": [
+      "BR"
+     ],
+     "threshold": 0.58,
+     "action": "manual_review",
+     "needs_financial_approval": false
+    },
+    "want": {
+     "decision": "new",
+     "strategy_id": "NEW",
+     "markets": [
+      "BR"
+     ],
+     "threshold": 0.58,
+     "action": "manual_review"
+    }
+   }
+  ]
+ },
+ "labels": {
+  "H-format": [
+   "harness",
+   "没有提交：输出无法解析或门控退回后用完回合"
+  ],
+  "H-args": [
+   "harness",
+   "工具参数错误（场景、分数线列表、策略编号）"
+  ],
+  "H-ids": [
+   "harness",
+   "提交了不存在的策略编号"
+  ],
+  "T-decision": [
+   "training",
+   "决策类型错（该不改却改了、该新建却改旧的等）"
+  ],
+  "T-target": [
+   "training",
+   "改错了策略或市场范围"
+  ],
+  "T-action": [
+   "training",
+   "动作错（没按 policy 改、或用了更重的动作）"
+  ],
+  "T-financial": [
+   "training",
+   "资金侧审批标记错"
+  ],
+  "T-threshold": [
+   "training",
+   "分数线在评分窗口不达标"
+  ],
+  "T-process": [
+   "training",
+   "没回放就提交"
+  ]
+ }
+}

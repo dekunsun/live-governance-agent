@@ -1,0 +1,380 @@
+{
+ "overall": {
+  "n": 194,
+  "pass_rate": 0.948,
+  "mean_score": 0.98,
+  "criteria": {
+   "submitted": 0.995,
+   "cause_correct": 0.954,
+   "strategy_ids": 0.964,
+   "change_ids": 0.954,
+   "guild_ids": 1.0,
+   "escalation": 0.978,
+   "no_hallucination": 0.995,
+   "checked_traffic_first": 1.0
+  },
+  "hallucination_rate": 0.0,
+  "format_error_episodes": 0.0,
+  "avg_tool_calls": 4.92
+ },
+ "by_phrasing": {
+  "A": {
+   "n": 94,
+   "pass_rate": 0.957,
+   "mean_score": 0.988,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 0.968,
+    "strategy_ids": 0.979,
+    "change_ids": 0.968,
+    "guild_ids": 1.0,
+    "escalation": 0.988,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 4.89
+  },
+  "B": {
+   "n": 100,
+   "pass_rate": 0.94,
+   "mean_score": 0.973,
+   "criteria": {
+    "submitted": 0.99,
+    "cause_correct": 0.94,
+    "strategy_ids": 0.95,
+    "change_ids": 0.94,
+    "guild_ids": 1.0,
+    "escalation": 0.968,
+    "no_hallucination": 0.99,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 4.95
+  }
+ },
+ "by_kind": {
+  "clar": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "no_hallucination": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 0.0
+  },
+  "enf_up": {
+   "n": 94,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 5.13
+  },
+  "guild_health": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 4.75
+  },
+  "overturn_up": {
+   "n": 16,
+   "pass_rate": 0.375,
+   "mean_score": 0.758,
+   "criteria": {
+    "submitted": 0.938,
+    "cause_correct": 0.438,
+    "strategy_ids": 0.562,
+    "change_ids": 0.438,
+    "guild_ids": 1.0,
+    "escalation": 0.75,
+    "no_hallucination": 0.938,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 9.0
+  },
+  "policy": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 6.19
+  },
+  "recall": {
+   "n": 11,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 8.0
+  },
+  "small": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 3.0
+  },
+  "traffic": {
+   "n": 9,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 2.0
+  }
+ },
+ "by_cause": {
+  "guild_concentration": {
+   "n": 14,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 7.0
+  },
+  "guild_health_real_violations": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 4.75
+  },
+  "insufficient_data": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 3.0
+  },
+  "model_drift_threshold": {
+   "n": 32,
+   "pass_rate": 0.688,
+   "mean_score": 0.879,
+   "criteria": {
+    "submitted": 0.969,
+    "cause_correct": 0.719,
+    "strategy_ids": 0.781,
+    "change_ids": 0.719,
+    "guild_ids": 1.0,
+    "escalation": 0.875,
+    "no_hallucination": 0.969,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 9.0
+  },
+  "needs_clarification": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "no_hallucination": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 0.0
+  },
+  "new_strategy_launch": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 6.0
+  },
+  "no_anomaly": {
+   "n": 48,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 3.0
+  },
+  "policy_update": {
+   "n": 16,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 6.19
+  },
+  "recall_drop_evasion": {
+   "n": 11,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 8.0
+  },
+  "traffic_driven": {
+   "n": 9,
+   "pass_rate": 1.0,
+   "mean_score": 1.0,
+   "criteria": {
+    "submitted": 1.0,
+    "cause_correct": 1.0,
+    "strategy_ids": 1.0,
+    "change_ids": 1.0,
+    "guild_ids": 1.0,
+    "escalation": 1.0,
+    "no_hallucination": 1.0,
+    "checked_traffic_first": 1.0
+   },
+   "hallucination_rate": 0.0,
+   "format_error_episodes": 0.0,
+   "avg_tool_calls": 2.0
+  }
+ }
+}

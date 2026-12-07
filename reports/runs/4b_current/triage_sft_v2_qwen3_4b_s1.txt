@@ -1,0 +1,6 @@
+sft_v2_qwen3_4b_s1/test: 184/194 passed; failed 10: harness-first 1, training-first 9
+  T-cause         8  格式和步骤都没问题，但在证据面前选错主因
+  H-budget        1  回合用完（14 次调用）仍未提交，一直在查
+  T-escalation    1  主因对了，但该不该升级判断错
+any-issue (multi-label): {'T-cause': 8, 'T-escalation': 4}
+v2 gate rejects: {} normalized calls: 1 blocked repeats: 0

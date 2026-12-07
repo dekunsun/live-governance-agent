@@ -1,0 +1,5 @@
+p2s sft_v2_qwen3_4b_s2/test: 147/150 passed; harness-first 0, training-first 3
+by kind: {'action': {'n': 32, 'passed': 32}, 'market': {'n': 32, 'passed': 32}, 'tighten': {'n': 54, 'passed': 51}, 'wording': {'n': 32, 'passed': 32}}
+criteria: {'submitted': 1.0, 'decision_correct': 1.0, 'no_hallucination': 1.0, 'target_correct': 1.0, 'action_correct': 1.0, 'threshold_ok': 0.975, 'financial_flag_correct': 1.0, 'backtested': 1.0}
+decisions: {'change': 86, 'no_change': 32, 'new': 32} gate: {} tool errors: {}
+  T-threshold    3  分数线在评分窗口不达标

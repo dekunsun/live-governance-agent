@@ -1,0 +1,9 @@
+p2s base_v2_qwen3_4b/test: 33/150 passed; harness-first 16, training-first 101
+by kind: {'action': {'n': 32, 'passed': 4}, 'market': {'n': 32, 'passed': 5}, 'tighten': {'n': 54, 'passed': 8}, 'wording': {'n': 32, 'passed': 16}}
+criteria: {'submitted': 1.0, 'decision_correct': 0.84, 'no_hallucination': 0.893, 'target_correct': 0.602, 'action_correct': 1.0, 'threshold_ok': 0.347, 'financial_flag_correct': 0.831, 'backtested': 1.0}
+decisions: {'change': 110, 'no_change': 32, 'new': 8} gate: {} tool errors: {}
+  T-threshold   48  分数线在评分窗口不达标
+  T-decision    24  决策类型错（该不改却改了、该新建却改旧的等）
+  T-target      23  改错了策略或市场范围
+  H-ids         16  提交了不存在的策略编号
+  T-financial    6  资金侧审批标记错
