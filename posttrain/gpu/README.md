@@ -7,7 +7,7 @@
 1. Runpod 充值（预付费，余额就是硬上限）。
 2. 创建 API key（Settings → API Keys，权限含 Pods 读写）。
 3. 把 key 交给云环境，二选一：
-   - **网络密钥**（推荐）：环境设置 → Network secrets → Add secret，域名 `rest.runpod.io`，Header `Authorization`，值 `Bearer <key>`。代理会自动加认证头，代码和日志接触不到 key。
+   - **网络密钥**（推荐）：环境设置 → Network secrets → Add secret，域名 `api.runpod.io`（Runpod 的 REST v1 已在 2026-11-15 停用，控制脚本用 v2），Header `Authorization`，值 `Bearer <key>`。代理会自动加认证头，代码和日志接触不到 key。
    - **环境变量** `RUNPOD_API_KEY`：只有新开的会话能读到。
 4. 新开一个会话（如果用的是环境变量），对它说："按 posttrain/gpu/README.md 跑 B0"。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controller for GPU runs on Runpod (REST v1). Creates a fire-and-forget Pod running posttrain/gpu/pod_job.sh,
+"""Controller for GPU runs on Runpod (REST v2; v1 was retired on 2026-11-15). Creates a fire-and-forget Pod running posttrain/gpu/pod_job.sh,
 waits for it, downloads the result bundle, terminates the Pod, and keeps a rough cost tally.
 
 Auth: `Authorization: Bearer $RUNPOD_API_KEY` when the variable is set; otherwise no header is sent, which is
@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.request
 
-API = "https://rest.runpod.io/v1"
+API = "https://api.runpod.io/v2"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "posttrain", "runs", "gpu")
 IMAGE = "vllm/vllm-openai:latest"
@@ -48,16 +48,16 @@ def api(method, path, body=None):
         msg = e.read().decode(errors="replace")[:500]
         if e.code == 401:
             sys.exit("401 from Runpod: no credential reached the API. Either set RUNPOD_API_KEY in the environment (new session) "
-                     "or add it as a network secret for rest.runpod.io (header Authorization: Bearer <key>).")
+                     "or add it as a network secret for api.runpod.io (header Authorization: Bearer <key>).")
         raise SystemExit(f"{method} {path} -> {e.code}: {msg}")
 
 
 def cmd_check(a):
-    pods = api("GET", "/pods")
+    pods = api("GET", "/pods").get("pods", [])
     mode = "env RUNPOD_API_KEY" if os.environ.get("RUNPOD_API_KEY") else "proxy-injected secret"
-    print(f"auth ok ({mode}); pods: {len(pods) if isinstance(pods, list) else pods}")
-    for p in pods if isinstance(pods, list) else []:
-        print(f"  {p.get('id')} {p.get('name')} {p.get('desiredStatus')} {p.get('costPerHr')}/h {p.get('gpu', {}).get('id') if isinstance(p.get('gpu'), dict) else ''}")
+    print(f"auth ok ({mode}); pods: {len(pods)}")
+    for p in pods:
+        print(f"  {p.get('id')} {p.get('name')} {p.get('status')} {p.get('cost')}/h {(p.get('gpu') or {}).get('id', '')}")
 
 
 def cmd_list(a):
@@ -77,18 +77,28 @@ def cmd_create(a):
              "&& echo BOOT > /workspace/results/STATUS && exec > >(tee -a /workspace/results/boot.log) 2>&1; "
              "apt-get update -qq; apt-get install -y -qq git curl; "
              f"git clone -q --depth 1 -b {a.ref} {a.repo} /workspace/repo; bash /workspace/repo/posttrain/gpu/pod_job.sh; sleep infinity")
-    body = {"name": a.name or f"lga-{a.stage.lower()}-{int(time.time()) % 100000}", "imageName": a.image, "cloudType": a.cloud,
-            "gpuTypeIds": a.gpus.split(",") if a.gpus else GPU_DEFAULT, "gpuTypePriority": "custom", "gpuCount": 1,
-            "containerDiskInGb": 80, "volumeInGb": 60, "volumeMountPath": "/workspace",
-            "ports": ["8000/http", "8001/http"], "env": env, "interruptible": a.spot,
-            "dockerEntrypoint": ["bash", "-lc"], "dockerStartCmd": [start]}
-    est = max(PRICE_GUESS.get(g, 1.0) for g in body["gpuTypeIds"]) * a.max_hours
-    print(f"creating {body['name']} stage={a.stage} models={a.models!r} gpus={body['gpuTypeIds']} cap={a.max_hours}h (worst-case ≈ ${est:.0f})")
+    gpus = a.gpus.split(",") if a.gpus else GPU_DEFAULT
+    body = {"name": a.name or f"lga-{a.stage.lower()}-{int(time.time()) % 100000}", "image": a.image, "cloud": a.cloud,
+            "gpu": {"id": gpus[0], "count": 1}, "disk": 80, "mounts": {"persistent": {"size": 60, "path": "/workspace"}},
+            "ports": ["8000/http", "8001/http"], "env": env, "entrypoint": ["bash", "-lc"], "cmd": [start]}
+    est = max(PRICE_GUESS.get(g, 1.0) for g in gpus) * a.max_hours
+    print(f"creating {body['name']} stage={a.stage} models={a.models!r} gpus={gpus} cap={a.max_hours}h (worst-case ≈ ${est:.0f})")
     if a.dry_run:
         print(json.dumps(body, ensure_ascii=False, indent=1)); return
-    pod = api("POST", "/pods", body)
+    pod = None
+    for g in gpus:   # v2 takes one GPU type per request, so the priority list is tried in order
+        body["gpu"]["id"] = g
+        try:
+            pod = api("POST", "/pods", body)
+        except SystemExit as e:
+            print(f"  {g}: {str(e)[:200]}"); continue
+        if pod.get("id") and pod.get("status") in ("PROVISIONING", "STARTING", "RUNNING"):
+            break
+        print(f"  {g}: unexpected response {json.dumps(pod)[:200]}"); pod = None
+    if not pod:
+        sys.exit("no GPU type in the list could be provisioned")
     pid = pod.get("id")
-    print(f"created pod {pid}  status={pod.get('desiredStatus')}  cost/h={pod.get('costPerHr')}  gpu={pod.get('machine', {}).get('gpuTypeId') if isinstance(pod.get('machine'), dict) else pod.get('gpu')}")
+    print(f"created pod {pid}  status={pod.get('status')}  cost/h={pod.get('cost')}  gpu={(pod.get('gpu') or {}).get('id')}")
     os.makedirs(OUT, exist_ok=True)
     json.dump({"pod": pod, "created_at": time.time(), "stage": a.stage, "models": a.models}, open(os.path.join(OUT, f"{pid}.json"), "w"), indent=1, default=str)
     print(f"next: python posttrain/gpu/runpod_ctl.py wait {pid}")
@@ -113,7 +123,7 @@ def fetch(url, timeout=30, binary=False, quiet=True):
 def cmd_status(a):
     pod = api("GET", f"/pods/{a.pod}")
     st = fetch(pod_status_url(a.pod) + "/STATUS")
-    print(f"pod {a.pod}: desired={pod.get('desiredStatus')} cost/h={pod.get('costPerHr')} uptime_s={pod.get('uptimeSeconds') or pod.get('uptimeInSeconds')} job={st.strip() if st else '(no status yet)'}")
+    print(f"pod {a.pod}: status={pod.get('status')} cost/h={pod.get('cost')} started={pod.get('startedAt')} job={st.strip() if st else '(no status yet)'}")
     log = fetch(pod_status_url(a.pod) + "/LOG")
     if log:
         print("--- job log (tail) ---"); print("\n".join(log.strip().splitlines()[-15:]))
@@ -178,7 +188,7 @@ def cmd_wait(a):
             elif not ok:
                 print(f"NOT terminating {a.pod}: results incomplete. Re-run `results {a.pod}`; terminate by hand when done.")
             hrs = (time.time() - t0) / 3600
-            print(f"finished with {st}; waited {hrs:.2f} h; approx cost this wait ≈ ${hrs * float(pod.get('costPerHr') or 0):.2f}")
+            print(f"finished with {st}; waited {hrs:.2f} h; approx cost this wait ≈ ${hrs * float(pod.get('cost') or 0):.2f}")
             return
         if (time.time() - t0) / 3600 > a.max_hours:
             print("wait cap reached"); ok = cmd_results(a)
@@ -200,7 +210,7 @@ def main():
     c.add_argument("--env", default="", help='extra Pod env, e.g. "EXTRA_TRAIN=16 AUGMENT_RARE=1 PASSK=4 SEEDS_qwen3_8b=1"'); c.add_argument("--models", default="Qwen/Qwen3-4B Qwen/Qwen3-8B")
     c.add_argument("--seeds", default="1 2 3"); c.add_argument("--gpus", default=None, help="comma-separated gpuTypeIds in priority order")
     c.add_argument("--image", default=IMAGE); c.add_argument("--cloud", default="SECURE", choices=["SECURE", "COMMUNITY"])
-    c.add_argument("--spot", action="store_true"); c.add_argument("--max-hours", type=float, default=4.0)
+    c.add_argument("--max-hours", type=float, default=4.0)
     c.add_argument("--repo", default="https://github.com/dekunsun/live-governance-agent"); c.add_argument("--ref", default="main")
     c.add_argument("--name", default=None); c.add_argument("--dry-run", action="store_true")
     c.add_argument("--grace-min", type=float, default=120.0, help="minutes the Pod keeps serving results after DONE before self-terminating (needs --self-key-secret)")

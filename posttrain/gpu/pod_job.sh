@@ -144,6 +144,6 @@ status DONE
 # stops billing. Without a key it just idles; the controller / cost guard must terminate it.
 sleep ${GRACE_SECONDS:-2700}
 if [ -n "${RUNPOD_SELF_KEY:-}" ] && [ -n "${RUNPOD_POD_ID:-}" ]; then
-  status SELF_TERMINATE; curl -s -X DELETE -H "Authorization: Bearer $RUNPOD_SELF_KEY" "https://rest.runpod.io/v1/pods/$RUNPOD_POD_ID" >/dev/null
+  status SELF_TERMINATE; curl -s -X DELETE -H "Authorization: Bearer $RUNPOD_SELF_KEY" "https://api.runpod.io/v2/pods/$RUNPOD_POD_ID" >/dev/null
 fi
 sleep infinity
