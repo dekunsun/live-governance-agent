@@ -1,0 +1,4 @@
+sft_v2_qwen3_4b_s1/test: 184/194 passed; failed 10: harness-first 0, training-first 10
+  T-cause         6  格式和步骤都没问题，但在证据面前选错主因
+  T-escalation    4  主因对了，但该不该升级判断错
+any-issue (multi-label): {'T-escalation': 7, 'T-cause': 6, 'H-args': 1, 'H-format': 1}

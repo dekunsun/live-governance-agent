@@ -18,7 +18,10 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = {"seed 1": "reports/runs/4b_current/eval_sft_v2_qwen3_4b_s1_test.jsonl",
-        "seed 2": "reports/runs/4b_current/eval_sft_v2_qwen3_4b_s2_test.jsonl"}
+        "seed 2": "reports/runs/4b_current/eval_sft_v2_qwen3_4b_s2_test.jsonl",
+        # the follow-up run with DEMO_FIX=1 demonstrations (reports/trace_audit/README.md, section 5)
+        "demo-fix seed 1": "reports/runs/4b_demo_fix/eval_sft_v2_qwen3_4b_s1_test.jsonl",
+        "demo-fix seed 2": "reports/runs/4b_demo_fix/eval_sft_v2_qwen3_4b_s2_test.jsonl"}
 SCN = {"adult_content": "色情低俗", "minor_safety": "未成年人安全", "scam_fraud": "诈骗引流", "violence": "暴力血腥", "spam_bot": "垃圾刷量",
        "gambling": "赌博", "hate_harassment": "仇恨骚扰", "counterfeit": "假冒侵权"}
 CALL_RE = re.compile(r"<tool_call>\s*(\{.*\})\s*</tool_call>", re.S)

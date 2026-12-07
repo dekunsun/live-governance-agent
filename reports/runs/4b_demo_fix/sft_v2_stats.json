@@ -1,0 +1,10 @@
+{
+ "demo_fix": true,
+ "a": 372,
+ "c_kept": 365,
+ "c_dropped": 7,
+ "mismatch_with_v1": 0,
+ "x_kept": 94,
+ "x_dropped": 67,
+ "augment": true
+}

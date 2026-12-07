@@ -1,0 +1,6 @@
+p2s sft_v2_qwen3_4b_s1/test: 144/150 passed; harness-first 0, training-first 6
+by kind: {'action': {'n': 32, 'passed': 32}, 'market': {'n': 32, 'passed': 28}, 'tighten': {'n': 54, 'passed': 52}, 'wording': {'n': 32, 'passed': 32}}
+criteria: {'submitted': 1.0, 'decision_correct': 0.973, 'no_hallucination': 1.0, 'target_correct': 0.966, 'action_correct': 1.0, 'threshold_ok': 0.983, 'financial_flag_correct': 1.0, 'backtested': 1.0}
+decisions: {'change': 90, 'no_change': 32, 'new': 28} gate: {'ids': 6} tool errors: {}
+  T-decision     4  决策类型错（该不改却改了、该新建却改旧的等）
+  T-threshold    2  分数线在评分窗口不达标

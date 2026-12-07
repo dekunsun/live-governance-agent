@@ -11,7 +11,7 @@ platform's own standard, and which lever gets it there. Setup: synthetic worlds 
 engine that writes reference answers and demonstrations, and a deterministic grader used both as the exam and as
 the RL reward. Result: a fine-tuned 4B model passes 94–96% of 194 held-out attribution tasks and 91–98% of 150
 policy-to-strategy tasks; an untrained 4B model passes 3.6%; frontier API models without training pass 61–81% on
-the same harness and grader. Cost: about US$34 of GPU and US$13 of API over more than a dozen GPU runs; the main work took about a week.
+the same harness and grader. Cost: about US$36 of GPU and US$13 of API over more than a dozen GPU runs; the main work took about a week.
 
 ## The working rule
 
@@ -57,7 +57,7 @@ Defined in the PRD and the technical summary, and applied to every stage above:
 
 | Item | Spend | Note |
 |---|---|---|
-| GPU, more than a dozen runs | About US$34 | US$26 in the report, about US$6 of later runs including two lost 14B runs, US$2 for the December re-run. One training run is about an hour and under US$1 |
+| GPU, more than a dozen runs | About US$36 | US$26 in the report, about US$6 of later runs including two lost 14B runs, US$2 for the December re-run, US$2 for the demonstration-fix run. One training run is about an hour and under US$1 |
 | Of which avoidable | About US$3 | Two failed pod runs, one pod idling behind a usage limit, one early stop |
 | Frontier API baselines | About US$13 | Against a US$25 budget |
 | Calendar time | About a week for stages 1–12 | 2026-10-17 to 2026-10-23 |
@@ -87,11 +87,15 @@ Defined in the PRD and the technical summary, and applied to every stage above:
 3. **Reward experiment.** GRPO from the same published adapter with the current reward and with the amended one,
    compared on pass rate and on two exploit indicators. Run only if the study adopts at least one amendment.
 
-4. **Trace audit (done, 2026-12-07) and the follow-up it proposes.** A step-by-step reading of both seeds
-   ([report](../reports/trace_audit/README.md)) puts all 17 remaining failures in one task family and traces
-   them to the demonstrations and the reference path, not to model size: notes that label a number with a
-   different test from the one that decides, and a reference that uses 13 of 14 allowed calls. Proposed next
-   run: regenerate the demonstrations with those two things fixed, two seeds, about US$2. Not run yet.
+4. **Trace audit and its follow-up run (done, 2026-12-07).** A step-by-step reading of both seeds
+   ([report](../reports/trace_audit/README.md)) puts all 17 remaining failures in one task family and points at
+   the demonstrations and the reference path: notes that label a number with a different test from the one that
+   decides, and a reference that uses 13 of 14 allowed calls. The follow-up regenerated the demonstrations with
+   those two things fixed and retrained two seeds, with the reading rule written down first. Result: no support.
+   The weak family went from 6 and 9 of 16 to 8 and 7. The contradictory notes disappeared from the model's
+   episodes and so did the early stops, but the same episodes then failed further down. Decision: keep the
+   December version. The remaining lever is the environment, which does not show the quantity the reference
+   decides on; that needs a new harness version and a re-run of the baselines, and has not been started.
 
 ## What a real deployment would add
 

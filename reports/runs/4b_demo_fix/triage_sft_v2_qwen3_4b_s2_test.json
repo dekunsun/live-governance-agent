@@ -1,0 +1,140 @@
+{
+ "name": "sft_v2_qwen3_4b_s2",
+ "split": "test",
+ "n": 194,
+ "passed": 184,
+ "failed": 10,
+ "first_error": {
+  "T-cause": 6,
+  "H-budget": 3,
+  "T-escalation": 1
+ },
+ "any_issue": {
+  "T-cause": 6,
+  "H-args": 4,
+  "T-escalation": 3
+ },
+ "harness_first": 3,
+ "training_first": 7,
+ "examples": {
+  "T-cause": [
+   {
+    "task_id": "w16-01",
+    "kind": "overturn_up",
+    "phrasing": "B",
+    "query": "ID昨天被推翻的申诉是不是变多了",
+    "step": 8,
+    "detail": "提交 new_strategy_launch，应为 model_drift_threshold"
+   },
+   {
+    "task_id": "w21-01",
+    "kind": "overturn_up",
+    "phrasing": "A",
+    "query": "美国10月13日误杀申诉涨了，帮我看看",
+    "step": 10,
+    "detail": "提交 no_anomaly，应为 model_drift_threshold"
+   },
+   {
+    "task_id": "w20-01",
+    "kind": "overturn_up",
+    "phrasing": "A",
+    "query": "US 2026-10-15 申诉推翻涨了",
+    "step": 11,
+    "detail": "提交 no_anomaly，应为 model_drift_threshold"
+   }
+  ],
+  "H-budget": [
+   {
+    "task_id": "w19-01",
+    "kind": "overturn_up",
+    "phrasing": "A",
+    "query": "GB 昨天 申诉推翻涨了",
+    "step": 14,
+    "detail": "14 次调用后回合结束，始终没有提交"
+   },
+   {
+    "task_id": "w27-01",
+    "kind": "overturn_up",
+    "phrasing": "A",
+    "query": "巴西2026-10-15误杀申诉涨了，帮我看看",
+    "step": 14,
+    "detail": "14 次调用后回合结束，始终没有提交"
+   },
+   {
+    "task_id": "w18-09",
+    "kind": "enf_up",
+    "phrasing": "B",
+    "query": "能帮我查一下GB色情低俗昨天处罚为什么上涨吗",
+    "step": 14,
+    "detail": "14 次调用后回合结束，始终没有提交"
+   }
+  ],
+  "T-escalation": [
+   {
+    "task_id": "w22-01",
+    "kind": "overturn_up",
+    "phrasing": "B",
+    "query": "BR2026-10-12被推翻的申诉是不是变多了",
+    "step": 13,
+    "detail": "needs_escalation=False"
+   }
+  ]
+ },
+ "labels": {
+  "H-format": [
+   "harness",
+   "输出无法解析成工具调用"
+  ],
+  "H-loop": [
+   "harness",
+   "同一个错误反复重试，直到回合用完"
+  ],
+  "H-args": [
+   "harness",
+   "工具参数不合法（指标名、时间窗、场景名等）"
+  ],
+  "H-enum": [
+   "harness",
+   "提交的主因不在可选列表里"
+  ],
+  "H-premature": [
+   "harness",
+   "没查流量或只查一次就提交结论"
+  ],
+  "H-budget": [
+   "harness",
+   "回合用完（14 次调用）仍未提交，一直在查"
+  ],
+  "H-ids": [
+   "harness",
+   "提交了编造的策略/变更/公会编号"
+  ],
+  "T-cause": [
+   "training",
+   "格式和步骤都没问题，但在证据面前选错主因"
+  ],
+  "T-escalation": [
+   "training",
+   "主因对了，但该不该升级判断错"
+  ],
+  "T-cite": [
+   "training",
+   "主因对了，但漏了证据里出现过的关键编号"
+  ]
+ },
+ "fix": {
+  "H-format": "工具调用格式用约束解码或解析容错；解析失败时给出正确格式的完整示例",
+  "H-loop": "同一错误连续出现时，在报错里给出合法取值的具体例子；连续 3 次相同错误就强制换工具或提交",
+  "H-args": "参数改成枚举并在报错里列出合法值；时间窗自动裁剪到数据范围并说明",
+  "H-enum": "submit_card 的 cause_type 强制枚举，不合法时拒收并列出可选值",
+  "H-premature": "提交前检查必做步骤（先查流量 sessions）；没做就拒收并提示下一步",
+  "H-budget": "剩余 2 次调用时在观察里提醒提交（v2.1 已加）；SFT 示范里学会何时停",
+  "H-ids": "提交时校验编号必须出现在本轮观察里，否则拒收并列出已见过的编号",
+  "T-cause": "SFT 示范轨迹 + RL（按主因是否正确给奖励）",
+  "T-escalation": "SFT 示范 + RL 奖励里加升级判断",
+  "T-cite": "SFT 示范；也可在 harness 里自动收集观察中出现的编号供选择（部分可由 harness 缓解）"
+ },
+ "gate_rejects": {},
+ "normalized_calls": 0,
+ "blocked_repeats": 0
+}

@@ -23,7 +23,7 @@ The prototype is also a small post-training study: can a 4B open model learn too
 - **What moved the score.** Harness fixes first, then demonstration fixes (10–30 points per change, under US$1 each), and RL last (1–2 points). The chart below shows each data change landing on the task class it targeted.
 - **Evidence.** The current version was re-run on 2026-12-07 with two seeds: 184 and 187 of 194 attribution tasks, 147 and 147 of 150 strategy-adjustment tasks. Per-task records are in [reports/runs/4b_current/](reports/runs/4b_current/) and the two adapters are on [Hugging Face](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora).
 - **Grader audit.** Scripted probes show what the grader accepts without the work being done: a constant answer passes 48 of 194 tasks, and a correct cause submitted with every identifier on the platform passes all 194. A [pre-registered study](reports/verifier_audit/PREREGISTRATION.md) with 100 blind human labels measures false rejects and false accepts and tests four amendments; labelling is in progress.
-- **Trace audit.** Reading the episodes of the current version step by step: all 17 failures over two seeds are in one task family (questions about overturned appeals with no scenario named), where the reference follows a convention the prompt does not state and uses 13 of the 14 allowed calls. 64 of the 831 demonstrations carry a note that says "clearly abnormal" before a "no anomaly" card, and the model reproduces it. Ten answers name a scenario the episode never looked at, and seven of them pass. [Trace audit](reports/trace_audit/README.md).
+- **Trace audit.** Reading the episodes of the current version step by step: all 17 failures over two seeds are in one task family (questions about overturned appeals with no scenario named), where the reference follows a convention the prompt does not state and uses 13 of the 14 allowed calls. 64 of the 831 demonstrations carry a note that says "clearly abnormal" before a "no anomaly" card, and the model reproduces it. Ten answers name a scenario the episode never looked at, and seven of them pass. A follow-up run with the notes fixed removed that pattern and did not raise the pass rate (8 and 7 of 16 on the weak family against 6 and 9): the decision the notes were covering for depends on a quantity the tool output does not show. [Trace audit](reports/trace_audit/README.md).
 - **How it was run.** Stage by stage, with the question, the one change, the result and the decision: [program brief](docs/program-brief.en.md).
 
 ![Pass rate by task class after each data change (labels in Chinese)](docs/images/results-ablation.png)
@@ -46,7 +46,7 @@ The prototype is also a small post-training study: can a 4B open model learn too
    | 8B model, same data | Attribution 96% | Only 4 more tasks correct than 4B |
    | Frontier models, no training (API baseline) | Attribution: Sonnet 5.5 zero-shot 79%, few-shot 81%; Qwen3.5-397B zero-shot 61%; 0 hallucinations for all | Same harness and grader. The gap is in platform conventions (cumulative metric definitions, escalation that depends on sampling, guild questions that need no date), not in tool use. Four demonstrations add only 4 correct tasks |
    | Reinforcement learning (GRPO, 3 seeds) | Attribution +4 / +1 / 0 tasks, strategy adjustment +3 / +7 / +17 tasks | Much smaller gain than improving the demonstrations |
-   | Cost | About US$34 of GPU and US$13 of API in total; one training run takes about 1 hour and costs under US$1 | GPU: US$26 in the report's ledger, about US$6 of later runs, US$2 for the December re-run |
+   | Cost | About US$36 of GPU and US$13 of API in total; one training run takes about 1 hour and costs under US$1 | GPU: US$26 in the report's ledger, about US$6 of later runs, US$2 for the December re-run |
 
    Attribution leaderboard: the same 194 tasks, the same grader, the same harness. Synthetic data, greedy decoding. A task passes only if all 8 checks are correct.
 
@@ -162,6 +162,7 @@ live-governance-agent/
   eval/run_eval.py          evaluation: accuracy, hallucination, traps, metric definitions, consistency, small-market escalation, health-check false and missed alerts, cost and latency, full-sweep false-alert rate
   reports/eval_report.en.md evaluation summary (English); eval_report.md is the full report (Chinese)
   reports/runs/4b_current/  per-task records of the December re-run of the current version (two seeds and the untrained base)
+  reports/runs/4b_demo_fix/ per-task records of the follow-up run with fixed demonstrations (a negative result)
   reports/external/         per-task records of the frontier API baselines
   reports/verifier_audit/   grader calibration study: pre-registration, probe results, sample, labelling page, v1 and v2 verdicts
   reports/trace_audit/      trace audit of the current version: where the failures are, what the notes and calls show, proposed changes

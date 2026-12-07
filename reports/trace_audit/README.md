@@ -9,7 +9,8 @@ it was taught.
   ([per-task records](../runs/4b_current/)). 388 episodes, 371 passes, 17 failures.
 - Script: [`eval/trace_audit.py`](../../eval/trace_audit.py). Output: [`audit.json`](audit.json). All data is synthetic.
 - Scope: this is a reading of two runs. The counts below are small, and the causes proposed in section 3 are
-  hypotheses with a test attached, not results.
+  hypotheses. Section 5 reports the first test of them: the note fix removed the pattern it targeted and did not
+  raise the pass rate.
 
 ## 1. Error types, the change made for each, and the effect
 
@@ -136,7 +137,8 @@ identifiers, escalation and evidence references, and does not read the conclusio
 
 ## 4. Changes this suggests
 
-None of these has been run. Each is one change with one measurable prediction.
+Each is one change with one measurable prediction. The first two were run together afterwards (section 5) and did not
+raise the pass rate; the table is kept as it was written.
 
 | Change | Where | Prediction |
 |---|---|---|
@@ -166,7 +168,50 @@ Written before the run started (2026-12-07).
   17 and 14 to 3 or fewer per seed. Episodes with a repeated call drop from 9 and 12.
 - **What it cannot show.** The two changes are applied together, so a gain cannot be assigned to one of them.
 
-Result: pending.
+### Result (2026-12-07): no support
+
+Records: [reports/runs/4b_demo_fix/](../runs/4b_demo_fix/). Same checks, same script.
+
+| | December run (control) | With the fixed demonstrations |
+|---|---|---|
+| All attribution tasks, seed 1 / seed 2 | 184 / 187 | 184 / 184 |
+| Weak family (16 tasks) | 6 / 9 | 8 / 7 |
+| The other seven families (178 tasks) | 178 / 178 | 176 / 177 |
+| Policy-to-strategy (150 tasks) | 147 / 147 | 144 / 143 |
+| Episodes with a "clearly abnormal" note before a "no anomaly" card | 17 / 14 | 0 / 0 |
+| Episodes with a repeated call | 9 / 12 | 1 / 3 |
+| Episodes that reached the "2 calls left" reminder | 6 / 7 | 10 / 9 |
+| Mean tool calls per episode | 4.92 / 5.07 | 5.11 / 5.11 |
+
+By the rule written above, 8 and 7 of 16 is no support: the change did not raise the pass rate on the weak family.
+The other families lost 2 and 1 tasks, inside the limit, but one of those tasks (w18-09) failed on both seeds in
+the same way, so it is an effect of the change and not noise.
+
+What the traces show:
+
+- **The two trace-level predictions held.** The contradictory note is gone and repeated calls nearly so.
+- **The failure moved downstream.** "Stopped at the market total" went from 6 episodes to 0. The same episodes
+  now continue and fail later: wrong cause after drilling down (7 to 11 on the weak family), out of turns (2 to 2),
+  wrong escalation (2 to 4).
+- **The contradictory note was doing work.** After the 21-day query the model has to choose between three
+  continuations: stop, split by scenario, or restart on a 7-day window. The quantity that decides this is not in
+  the observation (section 3.1). In the old demonstrations the label was a cue the model could key on, wrong as
+  it was. With the label removed the model reads the printed ratio itself. In w18-09 the 21-day ratio is ×1.50,
+  the reference stops there, the December model wrote "clearly abnormal" and stopped as taught, and the new
+  model restarts on the 21-day window and runs to a wrong cause (seed 1) or out of turns (seed 2). On the weak
+  family the restart branch was taken 4 times in December and 8 times here, and 7 of those 8 fail.
+- **More calls, not fewer.** Dropping the repeated traffic query saved one call on the demonstrated path, but
+  episodes that no longer stop early are long ones, so more of them reach the reminder.
+- **Policy-to-strategy is 3 and 4 tasks lower.** Its demonstrations did not change. 11 of the 13 failures are in
+  the phrasing class the report already describes as unstable, so this is read as spread, with the caveat that
+  an effect cannot be excluded on two seeds.
+
+Decision: the December version stays the current version, and `DEMO_FIX` stays off by default. Cleaning the notes
+is not enough while the observation hides the quantity the reference decides on. That is the third row of the
+table in section 4, and it needs a new harness version and a re-run of the baselines. It has not been started.
+
+Cost: one A40 for 3 h 02 min, about US$1.8. Adapters are at `demo_fix/seed1` and `demo_fix/seed2` in the
+[model repository](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora).
 
 ## 6. Limits
 
