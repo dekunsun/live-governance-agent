@@ -15,7 +15,7 @@
 - **结果**：Qwen3-4B 不训练 3.6%，LoRA 微调后 94%–96%；前沿 API 模型不训练，在同一 harness 和评分器下是 61%–81%。
 - **什么起了作用**：先修 harness，再改示范（每次改动 10–30 个百分点，成本不到 1 美元），强化学习放最后（1–2 个百分点）。下图是每一步数据改动落在它针对的那类题上。
 - **证据**：当前版本于 2026-12-07 用两个种子重跑：归因 184/194、187/194，策略调整 147/150、147/150。逐题记录在 [reports/runs/4b_current/](reports/runs/4b_current/)，两份权重在 [Hugging Face](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora)。
-- **评分器审计**：脚本探针测"不做事也能过"的情况：固定答案能过 194 题中的 48 题；主因答对、再把平台上所有编号都填上，194 题全过。[预登记的研究](reports/verifier_audit/PREREGISTRATION.md)用 100 条盲评人工标注测量误拒和误收，并检验四条修订规则；标注进行中。
+- **评分器审计**：脚本探针测"不做事也能过"的情况：固定答案能过 194 题中的 48 题；主因答对、再把平台上所有编号都填上，194 题全过。[预登记的研究](reports/verifier_audit/PREREGISTRATION.md)在 100 题抽样上测量误拒和误收，并检验四条修订规则。人工盲评其中 30 题的核心子集（因判题人时间有限，在任何标注产生之前修订）；标注进行中。
 - **轨迹审计**：逐步读当前版本的做题过程。两个种子共 17 道错题全部落在同一类题上（问申诉推翻数上升、没有指定场景）：这类题的参考答案遵循一条提示词里没写的惯例，并且用掉 14 次调用上限中的 13 次。831 条示范里有 64 条先写“明显异常”再提交“没有异常”，模型照着学了。另有 10 个答案的结论写了过程中没查过的场景，其中 7 个被判通过。随后按审计把示范笔记改对、重训两个种子：那种矛盾笔记消失了，但通过率没有提高（弱题 16 道里对 8 和 7 道，对照是 6 和 9 道），因为笔记背后的那一步判断依赖工具返回里看不到的量。见[轨迹审计（英文）](reports/trace_audit/README.md)。
 - **怎么推进的**：每个阶段的问题、唯一改动、结果和决定，见[项目说明（英文）](docs/program-brief.en.md)。
 
@@ -69,7 +69,7 @@ live-governance-agent/
   reports/trace_audit/      当前版本的轨迹审计：错在哪类题、笔记和调用里看到什么、建议的改动
   eval/trace_audit.py       审计用的检查，同时跑在模型的做题记录和示范上
   eval/verifier_probes.py   评分器探针：不做事能过多少题
-  eval/verifier_sample.py   按预登记抽样；eval/verifier_second_rater.py 是自动第二评分员
+  eval/verifier_sample.py   按预登记抽样（eval/verifier_core.py：30 题核心子集）；eval/verifier_second_rater.py 是自动第二评分员
   reports/posttrain_report.md  后训练原型报告（第 0 节总览）：基线、Harness v1/v2、SFT、补数据、8B、GRPO 三种子、P2S 示范修复、对照、外部 API 模型基线
   demo/                     合作方演示页与流程动画的源码（见 demo/README.md）；feedback_to_tasks.py 把合作方反馈转成待标注的新题
   docs/program-brief.en.md  把后训练工作当作一个项目来讲（英文）：阶段、决定、预算、出过的问题
@@ -94,7 +94,7 @@ live-governance-agent/
 - **权重**：Hugging Face 上的 [DekunSun/live-governance-agent-qwen3-4b-lora](https://huggingface.co/DekunSun/live-governance-agent-qwen3-4b-lora)，`seed1/` 和 `seed2/` 两个目录，基座 `Qwen/Qwen3-4B`，LoRA r=16。
 - **前沿 API 模型基线**：[reports/external/](reports/external/)，Claude Sonnet 5.5（零样本、4 条示范）和 Qwen3.5-397B 的逐题记录。
 - **轨迹审计**：[reports/trace_audit/](reports/trace_audit/README.md)。两个种子和 831 条示范的逐条检查，计数在 `audit.json`。
-- **评分器审计**：[reports/verifier_audit/](reports/verifier_audit/)。预登记、探针结果、全部 970 个（题目，运行）组合的 v1 与候选 v2 判定、100 题抽样和判题页。
+- **评分器审计**：[reports/verifier_audit/](reports/verifier_audit/)。预登记、探针结果、全部 970 个（题目，运行）组合的 v1 与候选 v2 判定、100 题抽样、人工判题的 30 题核心子集和判题页。
 - **缺失的部分**：10 月小模型运行的逐题记录和权重当时只存在会话磁盘上，已经丢失。那些运行的数字在报告里；当前版本的公开证据是 12 月的重跑。
 
 ## 一图看懂

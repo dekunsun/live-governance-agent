@@ -43,6 +43,32 @@ The rule-engine reference answers pass v2 on all 194 tasks (checked at this comm
 - Target size 100. If the reviewer stops early, items are analysed in the randomised presentation order and the
   achieved size is reported.
 
+## Amendment 1 (2026-12-08): the reviewer labels a core subset of 30
+
+Made before any label was recorded (the label store was empty when this was committed). Reason: the reviewer's
+time. Labelling 100 items was not going to happen, and the early-stop clause above would have left the number
+of labelled items per rule to chance.
+
+- The 100-item sample, the blinding, the three questions per item and the adoption rule are unchanged.
+- The reviewer labels a core subset of 30 first, drawn by `eval/verifier_core.py` and listed (ids only) in
+  `core_items.json`: all 5 items whose verdict C1 changes (2 of them also changed by E1); then, with
+  `random.Random(20261208)` and each group sorted by item id, 7 of the 20 items only E1 changes, 7 of the 20
+  items only I1 changes, 5 of the 30 in stratum B and 6 of the 25 in stratum C. The page shows the core items
+  first, in their original randomised order. The other 70 follow and are optional.
+- The reviewer knows the composition above (21 of 30 core items are ones where v1 and v2 disagree, against 45
+  of 100 before), but not which items they are.
+- Per-rule agreement and the adoption decision use every item the reviewer labelled. With the core complete
+  that is 9 labelled changes for E1, 7 for I1 and 5 for C1. C1 can be adopted only if all 5 are labelled with
+  something other than "cannot tell" and at least 4 agree.
+- False-reject and false-accept rates are still estimated per stratum and weighted by population stratum
+  size. Stratum A is weighted within itself by rule group, because the core takes a different share of each.
+  With 5 labelled items in B and 6 in C the intervals will be wide; they are reported as they come out, and
+  the write-up says that these rates are not measured with useful precision at this size.
+- The automated rater still labels all 100. Its agreement with the reviewer is computed on the items the
+  reviewer labelled. Its labels on the remaining items are shown as a description of the sample and decide
+  nothing.
+- If the reviewer stops before the core is complete, the original early-stop clause applies to the core.
+
 ## Labels
 
 One human reviewer (the author, who wrote the platform conventions) labels each item blind to: which run produced

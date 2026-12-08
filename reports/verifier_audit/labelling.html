@@ -49,6 +49,7 @@ details.info pre { white-space: pre-wrap; font-family: var(--text); font-size: 1
 .grid button { width: 34px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted) }
 .grid button.done { background: var(--done); border-color: var(--done); color: var(--surface) }
 .grid button.here { outline: 2px solid var(--accent); outline-offset: 1px }
+.grid .sep { flex: 0 0 100%; font-size: 12.5px; color: var(--muted); padding: 6px 0 0 }
 
 .q { display: flex; flex-direction: column; gap: 6px }
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums }
@@ -93,7 +94,8 @@ textarea { width: 100%; min-height: 56px; font: inherit; color: var(--fg); backg
 
 <header class="bar"><div class="wrap">
   <h1>判题校准盲评</h1>
-  <span class="count">已完成 <b id="doneN">0</b> / <span id="totalN">100</span></span>
+  <span class="count"><span id="countLead">必做题已完成</span> <b id="doneN">0</b> / <span id="totalN">30</span></span>
+  <span class="count" id="extraN"></span>
   <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
   <span class="status" id="status" role="status">正在读取题目…</span>
   <div class="nav">
@@ -107,6 +109,7 @@ textarea { width: 100%; min-height: 56px; font: inherit; color: var(--fg); backg
   <details class="info" id="howto">
     <summary>判题口径（开始前读一遍）</summary>
     <div>
+      <p><b>只需要做前 30 题。</b>这 30 题是从 100 题里按事先写定的规则抽出来的，做完就能对每条候选规则下结论。后面 70 题是加做题，可做可不做，多做只会让误拒率、误收率的估计更准一些。</p>
       <p>每题给出问题、规则引擎的参考答案和它查到的证据，以及一份待评答案和它调用过的工具、看到的结果。页面不显示待评答案来自哪个模型，也不显示任何评分器的判定。</p>
       <p><b>“可接受”的意思</b>：结论能从这份答案自己查到的证据推出来，并且不违反系统提示词里写明的规则。只有规则引擎知道、提示词里没写的惯例，不算拒绝理由。</p>
       <p>三问分别判：主因、升级判断、整张卡片能否作为这个问题的答案。澄清类问题没有升级判断，选“不适用”。拿不准就选“无法判断”，这类题会单独报告，不计入比率。</p>
@@ -127,7 +130,7 @@ cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_s
 提交前必须已经用 query_metrics 查过 sessions（澄清和公会健康分问题除外）；strategy_ids/change_ids/guild_ids 只能填工具结果里出现过的编号，没有就填 []。</pre></div>
   </details>
   <details class="info" id="overview">
-    <summary>全部题目（绿色为已完成，点击跳转）</summary>
+    <summary>题目一览（绿色为已完成，点击跳转）</summary>
     <div><div class="grid" id="grid"></div></div>
   </details>
 
@@ -173,15 +176,16 @@ cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_s
     escalation: [["ok", "可接受"], ["no", "不可接受"], ["unsure", "无法判断"], ["na", "不适用"]],
     overall: [["yes", "接受"], ["no", "不接受"], ["unsure", "无法判断"]]
   };
-  var LS_LABELS = "verifier-audit-labels-v1", LS_POS = "verifier-audit-pos-v1";
+  var LS_LABELS = "verifier-audit-labels-v1", LS_POS = "verifier-audit-pos-v2";
   var $ = function (id) { return document.getElementById(id); };
-  var items = [], labels = {}, remoteSeen = {}, pos = 0, db = null, dbState = "connecting", writing = {}, pendingWrite = {};
+  var items = [], coreN = 0, labels = {}, remoteSeen = {}, pos = 0, db = null, dbState = "connecting", writing = {}, pendingWrite = {};
 
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function isDone(id) { var l = labels[id]; return !!(l && l.cause && l.escalation && l.overall); }
   function doneCount() { return items.filter(function (it) { return isDone(it.id); }).length; }
+  function coreDone() { return items.slice(0, coreN).filter(function (it) { return isDone(it.id); }).length; }
 
   // ---------- rendering ----------
   function renderCard(host, card) {
@@ -234,25 +238,31 @@ cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_s
     $("itemState").textContent = miss ? "这一题还差 " + miss + " 问" : "这一题三问都已标注";
   }
   function paintProgress() {
-    var n = doneCount();
-    $("doneN").textContent = n; $("totalN").textContent = items.length || 100;
-    $("meterFill").style.width = (items.length ? 100 * n / items.length : 0) + "%";
+    var n = coreDone(), extra = doneCount() - n, hasExtra = items.length > coreN;
+    $("countLead").textContent = hasExtra ? "必做题已完成" : "已完成";
+    $("doneN").textContent = n; $("totalN").textContent = coreN || 30;
+    $("extraN").textContent = extra ? "　加做 " + extra + " 题" : "";
+    $("meterFill").style.width = (coreN ? 100 * n / coreN : 0) + "%";
     var g = $("grid");
-    if (g.childElementCount !== items.length) {
+    if (g.querySelectorAll("button").length !== items.length) {
       g.textContent = "";
-      items.forEach(function (it, i) { var b = el("button", null, String(i + 1)); b.type = "button"; b.dataset.i = i; g.appendChild(b); });
+      items.forEach(function (it, i) {
+        if (i === 0 && hasExtra) g.appendChild(el("span", "sep", "必做 " + coreN + " 题"));
+        if (i === coreN && hasExtra) g.appendChild(el("span", "sep", "加做 " + (items.length - coreN) + " 题（可选）"));
+        var b = el("button", null, String(i < coreN ? i + 1 : i - coreN + 1)); b.type = "button"; b.dataset.i = i; g.appendChild(b);
+      });
     }
-    Array.prototype.forEach.call(g.children, function (b, i) { b.classList.toggle("done", isDone(items[i].id)); b.classList.toggle("here", i === pos); });
+    Array.prototype.forEach.call(g.querySelectorAll("button"), function (b, i) { b.classList.toggle("done", isDone(items[i].id)); b.classList.toggle("here", i === pos); });
     var localOnly = Object.keys(labels).filter(function (id) { return !remoteSeen[id] || remoteSeen[id] < (labels[id].at || 0); }).length;
     $("syncBtn").hidden = !(db && dbState === "live" && localOnly > 0 && !Object.keys(writing).length);
     $("prevBtn").disabled = pos <= 0; $("nextBtn").disabled = pos >= items.length - 1;
-    $("saveNext").textContent = pos >= items.length - 1 ? "完成" : "下一题";
+    $("saveNext").textContent = pos === coreN - 1 && hasExtra ? "完成必做题" : pos >= items.length - 1 ? "完成" : "下一题";
   }
   function show(i) {
     if (!items.length) return;
     pos = Math.max(0, Math.min(items.length - 1, i)); lsSet(LS_POS, pos);
     var it = items[pos], p = it.preparse || {};
-    $("qNum").textContent = "第 " + (pos + 1) + " / " + items.length + " 题";
+    $("qNum").textContent = pos < coreN ? "第 " + (pos + 1) + " / " + coreN + " 题" : "加做题 第 " + (pos - coreN + 1) + " / " + (items.length - coreN) + " 题（可选）";
     $("qText").textContent = it.query;
     $("qPre").textContent = "系统预解析　market=" + (p.market || "未指定") + "　date=" + (p.date || "未指定") + "　metric=" + (p.metric || "未指定") + "　scenario=" + (p.scenario || "未指定");
     renderCard($("refCard"), it.reference.card);
@@ -320,7 +330,10 @@ cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_s
   $("verdict").addEventListener("submit", function (e) {
     e.preventDefault();
     if (document.activeElement === $("note")) setLabel("note", $("note").value.trim());
-    if (pos < items.length - 1) { show(pos + 1); window.scrollTo(0, 0); }
+    var left = coreN - coreDone();
+    if (pos === coreN - 1 && items.length > coreN) {
+      $("footMsg").textContent = left ? "已到必做题的最后一题，前面还有 " + left + " 题没做完，点“跳到未完成”。" : "必做的 " + coreN + " 题已完成，回到对话里告诉 Claude 一声即可。后面的加做题可做可不做，点“下一题”继续。";
+    } else if (pos < items.length - 1) { show(pos + 1); window.scrollTo(0, 0); }
     else $("footMsg").textContent = doneCount() === items.length ? "全部完成。回到对话里告诉 Claude 一声即可。" : "已到最后一题，还有 " + (items.length - doneCount()) + " 题没做完。";
   });
   $("prevBtn").addEventListener("click", function () { show(pos - 1); window.scrollTo(0, 0); });
@@ -346,8 +359,15 @@ cause_type 取值: traffic_driven, model_drift_threshold, strategy_change, new_s
 
   // ---------- boot ----------
   labels = lsGet(LS_LABELS) || {};
-  fetch("items.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
-    items = data;
+  Promise.all([
+    fetch("items.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("core.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (got) {
+    var data = got[0], core = {};
+    ((got[1] || {}).ids || []).forEach(function (id) { core[id] = true; });
+    var first30 = data.filter(function (it) { return core[it.id]; });
+    items = first30.length ? first30.concat(data.filter(function (it) { return !core[it.id]; })) : data;
+    coreN = first30.length || items.length;
     var saved = lsGet(LS_POS), first = items.findIndex(function (it) { return !isDone(it.id); });
     show(typeof saved === "number" ? saved : Math.max(0, first));
     if (!Object.keys(labels).length) $("howto").open = true;

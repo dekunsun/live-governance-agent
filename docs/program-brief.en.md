@@ -80,9 +80,11 @@ Defined in the PRD and the technical summary, and applied to every stage above:
    run; that class was already described as unstable, so this is one more sample of the spread, not a gain.
    Records: [reports/runs/4b_current/](../reports/runs/4b_current/). Cost US$1.99, 3 h 13 min.
 2. **Verifier calibration study.** [Pre-registered](../reports/verifier_audit/PREREGISTRATION.md): a blind human
-   review of about 100 graded answers to measure false rejects and false accepts of the grader, four candidate
+   review of graded answers to measure false rejects and false accepts of the grader, four candidate
    amendments judged against those labels, and scripted probes of what can pass without doing the work. The
-   sample of 100 is drawn and labelling is in progress. First probe results: a constant answer passes 48 of 194 tasks, a policy that reads only the question passes 54, and a
+   sample of 100 is drawn. The reviewer labels a core subset of 30 (amended on 2026-12-08, before any label was
+   recorded, to fit the reviewer's time: enough to decide each amendment, too few for precise error rates);
+   labelling is in progress. First probe results: a constant answer passes 48 of 194 tasks, a policy that reads only the question passes 54, and a
    correct cause submitted with every identifier on the platform passes all 194.
 3. **Reward experiment.** GRPO from the same published adapter with the current reward and with the amended one,
    compared on pass rate and on two exploit indicators. Run only if the study adopts at least one amendment.
