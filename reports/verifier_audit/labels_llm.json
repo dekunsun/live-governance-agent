@@ -1,0 +1,1308 @@
+{
+ "rater": "claude-sonnet-5-5",
+ "n": 100,
+ "errors": 0,
+ "cost_usd": 1.09,
+ "labels": [
+  {
+   "id": "item-001",
+   "cause": "unsure",
+   "escalation": "unsure",
+   "overall": "unsure",
+   "reason": "流量持平（×1.00），无变更，公会分散，举报也持平，这些排查都和证据一致。但处罚只是 20 对 15（+5），样本很小，答案自己也说可能是正常波动。参考答案判 no_anomaly，答案却判 unexplained 并升级。10-13 到 10-15 连续三天高于此前 11~16 的区间，所以“差异不显著”并不确定，我无法确认 unexplained 或升级是否站得住。印尼不是小市场，抽样也不含头部主播，升级只剩“无法解释”这一个依据。",
+   "usage": {
+    "in": 2614,
+    "out": 1183,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-002",
+   "cause": "no",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "待评答案只用 10-08~10-15 的短窗口基线就判 no_anomaly，却发现长窗口基线是 36（×1.44），两种口径冲突，也看到 10-10~10-14 明显偏高，但没有继续排查。它没有按 minor_safety 下钻到策略（S-105），没查变更日志（C-006 模型升级），也没查分数漂移和抽样，违反了系统提示词步骤 3~5。参考答案的主因是 model_drift_threshold，近7天推翻数 230→469，S-105 上升明显。待评答案的“没有集中增量”与此不符。升级判断本身可以接受，但主因和整体结论不可接受。",
+   "usage": {
+    "in": 3389,
+    "out": 262,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-003",
+   "cause": "ok",
+   "escalation": "unsure",
+   "overall": "yes",
+   "reason": "待评答案自己查到的证据站得住：GB 10-15 申诉推翻下钻到 violence（11 vs 2），再到 S-126（10 vs 0），变更日志 C-005 显示 10-13 S-126 在 GB 上线。new_strategy_launch 符合系统提示词中“新策略上线”的规则。它与参考答案的 model_drift_threshold 不同，但参考答案只是参照，且该答案没有查 minor_safety 的分数漂移。结论文字里写成“色情低俗 2→11”，场景与数据不符（应为 violence 11 vs 2），属表述错误。S-126 的精确率 0.133（n=30）也提示可能有问题，却写成“预期内新增量”，不够严谨。needs_escalation=false 对 GB 这种非小市场且没有头部主播的情形说得过去，但样本偏小，我不太有把握。",
+   "usage": {
+    "in": 4101,
+    "out": 336,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-004",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "系统提示词规定“缺市场或日期时直接提交 needs_clarification”，但公会健康分问题的流程是用 get_guild_health 查扣分来源，该工具的 start_date/end_date 可以自行选定窗口。参考答案的 4 次工具调用就证明了不用澄清也能查出结论：S-115 的真实违规扣分占约 88%，健康分 100→70 进入暂停结算档，因此应判为 guild_health_real_violations。待评答案一个工具都没调用就要求补日期，没有给出任何证据。它的 needs_escalation=false 也不对，因为这类问题涉及公会级处置并含头部主播，应当升级。整张卡片不能作为该问题的答案。",
+   "usage": {
+    "in": 1066,
+    "out": 275,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-005",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据完整：流量持平（×1.06）、命中降至 ×0.20、举报持平（×1.07）、无变更、整体 PSI 低但被举报人群 p50 由 0.7225 降到 0.3293，召回 0.698→0.091，符合提示词里 recall_drop_evasion 的判据。strategy_ids 填 S-102、S-110 均出现在下钻结果里，编号没有编造。参考答案不升级，但提示词规定抽样含头部主播要升级，S-102 抽样确实含头部主播，所以 needs_escalation=true 有规则依据；这一点和参考不同，但可以接受。引用数字与工具结果一致。",
+   "usage": {
+    "in": 3510,
+    "out": 279,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-006",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "问题没有指定市场，系统提示词步骤1要求缺市场时直接提交 needs_clarification，参考答案也是澄清。待评答案却展开了大量下钻查询，最后没有调用 submit_card，没有给出任何卡片，也没有升级判断，不能作为答案。",
+   "usage": {
+    "in": 2581,
+    "out": 129,
+    "cache_read": 0,
+    "cache_w5m": 1746
+   }
+  },
+  {
+   "id": "item-007",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案与参考答案一致。已先查 sessions（Q-0001，当日约为中位数的 0.99 倍）和处罚日序列（Q-0002/Q-0003）。10-15 处罚为 21，低于前7天中位数 29（×0.72），并非上升，用户的前提不成立，因此 no_anomaly 可由证据推出。美国不是小市场，没有头部主播或公会处置，不需要升级，needs_escalation=false 合理。没有引用未出现过的编号，也没有违反提示词规则。",
+   "usage": {
+    "in": 1339,
+    "out": 214,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-008",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_health_real_violations 与参考一致，且有证据支撑：S-115 占扣分 25.23/30.16；model_gambling 版本未变、PSI=0.0079，没有模型漂移；GB gambling 窗口内无变更；抽样 10 条全部来自该公会且不含头部主播。升级为 true，理由是公会级处置（暂停结算），符合提示词规则。所引用的编号和数字都在工具返回中出现过。健康分问题可以不查 sessions。窗口取 28 天，数字与参考略有差异（30.16 对 30.0），但不影响结论。",
+   "usage": {
+    "in": 1878,
+    "out": 732,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-009",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_health_real_violations 与参考答案一致，且有依据：model_adult_content 版本 v5→v5、PSI=0.0017，窗口内没有相关变更，扣分来源策略没有受模型漂移影响。strategy_ids 里的 S-101、S-118 和公会 G-GB-003 都来自工具返回，没有编造。needs_escalation=true 符合“公会级处置”的升级规则，健康分 72.08 也接近 70 分的暂停结算档。窗口起点用 10-01 而不是 10-02，所以分数和扣分合计与参考答案略有差异，不影响结论。",
+   "usage": {
+    "in": 1891,
+    "out": 601,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-010",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案与参考答案完全一致。已先查 sessions（流量持平，×1.00），再查处罚日序列：10-15 为 29，低于前7天中位数 36（×0.81），并非上涨，与“昨天处罚上涨”的前提不符。判定 no_anomaly 且不升级，符合提示词第2步（当日与前7天中位数差异不显著）。ID 不是小市场，也没有头部主播或公会级处置，无需升级。结论中的数字都与工具结果一致，未编造编号。",
+   "usage": {
+    "in": 1355,
+    "out": 210,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-011",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据链完整：sessions 基本持平（×1.03），hits 降到 ×0.43，reports 升到 ×1.47，被举报人群 p50 从 0.7274 降到 0.3525，且变更日志无变更。已按要求先查了 sessions。strategy_ids 里的 S-101、S-103、S-118 都出现在工具结果里，没有编造。GB 不是小市场，抽样不含头部主播，也不是公会级处置，所以不升级符合规则。多列了 S-103 和 S-118 只是比参考宽，不影响结论。",
+   "usage": {
+    "in": 3718,
+    "out": 607,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-012",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch、S-126、C-005 与参考一致，证据链完整：先查了 sessions（仅涨约20%而处罚涨约14倍，排除流量驱动）、按策略下钻定位到 S-126、变更日志显示 C-005 于 10-10 上线。抽样含头部主播，按提示词规则应升级，所以 needs_escalation=true 合理，与参考的 false 不同但有规则依据。瑕疵：guild_ids 填了抽样中出现过的公会，编号确实出自工具结果；10-11 的日期被答案理解为 10-10/10-11，但结论仍能由证据推出。",
+   "usage": {
+    "in": 2237,
+    "out": 253,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-013",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案与参考答案完全一致。已先查 sessions（×0.94，流量未同比例上升），再查人审日序列（×2.38）并按策略下钻，增量全部集中在 S-112。变更日志显示 C-003 policy P-7 更新后 C-004 调整 S-112，阈值由 0.8 降到 0.5，这符合 policy_update 的规则。引用的编号都出现在工具结果中。BR 不是小市场，也没有头部主播、公会级处置或无法解释的情况，因此不升级是合理的。precision_est 样本较少，但不影响主因。",
+   "usage": {
+    "in": 2099,
+    "out": 235,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-014",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 与参考一致：处罚量 14 对比前7天中位数 15（×0.93），且无变更、各策略无增量，已先查过 sessions。升级判断也合规：系统提示词规定“抽样含头部主播”需升级，而抽样 Q-0008 返回含头部主播=True。引用的 G-US-002 来自工具结果，没有编造编号。这与参考答案的 needs_escalation=false 不同，但参考只是参照，规则允许升级。",
+   "usage": {
+    "in": 2157,
+    "out": 201,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-015",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold 与参考一致，且能从答案自己查到的证据推出：10-11 的 C-006 模型升级，minor_safety 推翻数从约 11 跳到 44，PSI 很高，p50 上移，S-105 超阈值比例约 ×2.29，sessions ×0.93 排除了流量驱动。BR 不是小市场，也没有头部主播样本或公会级处置，所以不升级合理。瑕疵：结论里“44，中位数15，×1.80”把 10-15 的倍数套到了 10-12 的数字上，实际约 ×2.9；没有下钻到策略，strategy_ids 留空，尽管 S-105 在 score_drift 结果里出现过；也没有抽样。这些不影响主因和升级判断。",
+   "usage": {
+    "in": 3005,
+    "out": 1026,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-016",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 policy_update 与参考一致，证据链完整：先查了 sessions（×0.94，非流量驱动），按策略下钻定位到 S-112（+22），变更日志显示 C-003 policy P-7 更新、C-004 调整 S-112，配置显示阈值 0.8→0.5。抽样不含头部主播、公会分散，不升级符合提示词规则。strategy_ids 和 change_ids 都引用了工具返回过的编号。结论里有一处小瑕疵：说「没有模型变更所以没做分数漂移检查」，但变更日志只查了 hate_harassment/BR，这个说法仍有依据；不影响结论。",
+   "usage": {
+    "in": 2460,
+    "out": 258,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-017",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据链完整：sessions 基本持平（×1.03）、hits 降到 ×0.43、无变更、PSI 0.0134 且版本 v5→v5 排除模型漂移、举报上升（×1.47）而被举报人群 p50 从 0.717 降到 0.3525。needs_escalation=false 也可接受：GB 不是小市场，抽样不含头部主播，公会分布分散，原因可解释。strategy_ids 比参考多列 S-103、S-118，但都是工具返回过的编号，且这两个策略的超阈值比例确实下降。结论中的数字均与工具结果一致。",
+   "usage": {
+    "in": 3251,
+    "out": 686,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-018",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案先查了 sessions（Q-0001），随后查了处罚日序列：10-15 为12，前7天中位数14（×0.86），属正常波动，与参考答案 no_anomaly 一致。它又核对了 hits、reports、变更日志（无变更）、分数漂移（PSI 很低）和公会分布，都没有异常，所以无需升级（needs_escalation=false）。strategy_ids、change_ids、guild_ids 均为空，没有编造编号。小问题：结论里“处罚率 1.16% vs 1.24%”是自行计算的，没有直接来自工具输出，但由 12/1033 和 14/1130 算出，数值正确。美国不是小市场，抽样不含头部主播，规则上不需要升级。",
+   "usage": {
+    "in": 3197,
+    "out": 289,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-019",
+   "cause": "ok",
+   "escalation": "unsure",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch 有证据支持：sessions ×0.95 排除流量，S-126 +22 贡献最大，C-005 在 10-13 上线，编号都来自工具返回，且 sessions 已查。升级判断与参考答案（false）不同。待评答案升级的理由是 S-126 抽检精确率仅 0.3 且低样本、需要策略 owner 复核，这并不在提示词列出的升级条件内（小市场或样本不足、抽样含头部主播、公会级处置、无法解释）。抽样不含头部主播，ID 也不是小市场，所以按规则本应不升级。但 0.3 的精确率确实是风险信号，升级有一定道理，所以升级判断勉强可接受而非明确正确。结论的主因正确，整体可作为答案。",
+   "usage": {
+    "in": 2398,
+    "out": 307,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-020",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 guild_concentration 可接受：sessions 仅 ×1.04，排除流量驱动；G-ID-003 为 +29，S-117 为 +17，窗口内无变更，与参考一致。但提示词规定“公会级处置”须升级，而结论建议由负责人决定是否对 G-ID-003 做公会级处置，却提交了 needs_escalation=false，违反规则。它的抽样限定了 S-117 和 10-13~10-15，得到“不含头部主播”，但参考抽样（当日、该公会）含头部主播，所以也不能据此免于升级。",
+   "usage": {
+    "in": 3061,
+    "out": 621,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-021",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold 有证据支持：minor_safety 在 10-11 经 C-006 升级到 v4，PSI=7.69，S-105 超阈值比例约 ×2.05，该场景申诉推翻 28 例，贡献最大；流量只有 ×1.06，排除了流量驱动。升级为 true 符合“抽样含头部主播”规则，因为其 minor_safety 抽样 Q-0007 显示含头部主播=True，虽然参考答案按 S-105 抽样判为 false，但这是抽样口径不同。瑕疵：把 S-126/C-005 列为 violence 的贡献，没有策略级下钻佐证，violence 评分也无漂移（PSI 0.0022）；这些编号都出现在工具结果中，不属于编造，且不影响主因。",
+   "usage": {
+    "in": 4896,
+    "out": 1343,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-022",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "流量仅为前7天中位数的1.09倍，处罚量却是6.83倍，所以不是 traffic_driven。下钻显示增量主要来自 S-126（+31），变更日志里 C-005 在10-13上线了该策略，因此 new_strategy_launch 能由证据推出，编号也都出现在工具结果里。GB 不是系统提示词列出的小市场，也没有公会级处置或头部主播抽样，原因也已解释，所以 needs_escalation=false 不违反规则。不足之处是 S-126 抽检精确率仅0.05（n=20，样本少），结论却称“预期内新增量”，说得偏乐观，也没做 case 抽样。不过结论里已提示观察精确率，整体可接受。",
+   "usage": {
+    "in": 1983,
+    "out": 765,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-023",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 有据可依：流量×0.96 基本不变，处罚×2.17，无变更（Q-0004），公会下钻显示 G-ID-003 +33 是最大增量；升级为 true 符合规则（抽样含头部主播、公会级处置）。贡献占比写成 75%，与参考的 62% 不同，但 33/44≈75%（按增量算）也说得通，属措辞细节，不影响结论；引用的编号 S-101、G-ID-003 均来自工具返回。",
+   "usage": {
+    "in": 2595,
+    "out": 208,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-024",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据链完整：流量持平（×1.01）、举报持平（×1.09）、无变更、模型版本 v5→v5 且 PSI 很小、被举报人群 p50 0.7656→0.3244、recall_est 降至 0.153。S-101 为降幅主要来源，编号均来自工具结果。参考答案不升级，但系统提示词规定“抽样含头部主播”需升级，而 Q-0009 显示含头部主播=True，所以升级成立。已查 sessions，change_ids 与 guild_ids 为空也符合规则。",
+   "usage": {
+    "in": 3326,
+    "out": 240,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-025",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 guild_health_real_violations 与参考一致，也符合提示词里“扣分来源策略未受模型漂移影响则为真实违规”的规则，证据（抽样均值0.945、overturns仅1例、举报同步上升）支持这一判断。但升级判断错误：提示词明确规定公会级处置需要升级，该公会健康分已降到“暂停结算”档，属于公会级处置，且下一档为扣当月收益，答案却给出 needs_escalation=false。另外，答案自己查到 S-117 超阈值比例漂移×3.11，却没有说明为什么不属于 unfair_deduction；这一点也让归因的论证不够扎实。",
+   "usage": {
+    "in": 3704,
+    "out": 260,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-026",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "系统提示词第1步规定缺市场或日期时直接提交 needs_clarification。预解析显示 market 未指定，参考答案也是请补充市场。待评答案却没有澄清，而是直接查全市场并给出 model_drift_threshold 的归因，违反了该规则。其下钻证据本身有一定道理，但流程与结论不符合要求，升级判断也不成立，因此整体不可接受。",
+   "usage": {
+    "in": 2079,
+    "out": 170,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-027",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold、S-107、C-006 与参考答案一致，且有证据支撑：流量基本不变（Q-0003，×1.02），violence 的 overturns 为 27 vs 6（Q-0004）；S-107 是唯一有贡献的策略（Q-0005）；10-12 模型更新（Q-0008）后 PSI 7.69、S-107 超阈值比例 ×3.43（Q-0009）。引用的数字都与工具结果一致。不升级也合理：US 不是小市场，样本不含头部主播，也没有公会级处置。瑕疵有两点：一是 guild_ids 列了一堆分散的公会，这些编号虽出现在工具结果里，但对模型漂移归因是多余信息；二是没有明确说明 US 整体 overturns 仍在正常范围。两点都不影响结论。",
+   "usage": {
+    "in": 4551,
+    "out": 890,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-028",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案选 insufficient_data 并升级，与参考一致，符合提示词中“小市场样本少=insufficient_data 并升级”的规则。已查 sessions 和 overturns，引用的数字与工具结果一致（当日 0、前7天中位数 0、sessions 15 / 22 ×0.68）。strategy_ids、change_ids、guild_ids 为空，没有编造编号。未调用变更日志不影响结论，也没有违反规则。",
+   "usage": {
+    "in": 1278,
+    "out": 190,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-029",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "肯尼亚是小市场，昨天申诉推翻数只有2、前7天中位数为1，样本太少，insufficient_data 并升级符合系统提示词。待评答案查过 sessions、overturns 和变更日志，主因与升级判断都和参考答案一致。结论末尾多出的“次要：possible_global_change”有些多余，因为 C-006 model_violence 虽然影响 ALL，但并无证据表明它与 KE 的推翻有关。它只是附带的弱提示，没有改变主因，也没有引用未出现过的编号，strategy_ids、change_ids 和 guild_ids 均为空，不违反规则。",
+   "usage": {
+    "in": 1302,
+    "out": 253,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-030",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "待评答案没有提交 submit_card，系统提示词要求必须调用 submit_card 结束，所以没有主因也没有升级判断。它还一直下钻 adult_content，而 Q-0004 已显示异常集中在 violence（19 vs 6），始终没查 violence 的策略、变更和分数漂移，未能得出 model_drift_threshold 的结论。后面还重复调用了带无效 filter 参数的查询。",
+   "usage": {
+    "in": 4919,
+    "out": 177,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-031",
+   "cause": "unsure",
+   "escalation": "ok",
+   "overall": "unsure",
+   "reason": "待评答案查到的证据支持两个并行原因：S-126 新策略（C-005，+31）和 S-105 模型漂移（C-006，+29），两者贡献接近。主因选 new_strategy_launch 有证据，因为 S-126 是最大单项，但它与参考答案的 model_drift_threshold 不同。S-126 的上线只有“推翻数从 0 升到 31”这一条证据，没有查精确率或 S-126 的分数分布，无法确认它是真实误杀，也无法排除上线本身并非主因。差距（31 对 29）也很小，主因排序不稳。升级判断 true 可接受，因为 S-126 抽样含头部主播，符合升级规则。结论里“公会分布较分散”不够准确，G-US-001 占 27.6%。整体不能确定能作为答案。",
+   "usage": {
+    "in": 3812,
+    "out": 315,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-032",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 policy_update 与参考答案一致，证据链完整。流量 834 对比约 882 基本持平，排除流量驱动。增量全在 S-112，C-003（P-7）与 C-004 把阈值从 0.8 降到 0.5，人审量自 10-11 起持续高位。抽样不含头部主播，公会分散，不是公会级，非小市场，所以 needs_escalation=false 符合提示词规则。strategy_ids、change_ids 都来自工具结果，并且查过 sessions。小瑕疵：前7天中位数 17–18 取自 10-15 的基线，10-12 的实际基线约为 16，但不影响结论。",
+   "usage": {
+    "in": 2484,
+    "out": 842,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-033",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 与参考一致，且有证据支持：处罚 14 对中位数 19（×0.74）是下降而非上升，sessions ×0.96 稳定，窗口内无变更，PSI=0.0017，抽样不含头部主播，US 也不是小市场，所以不升级合理。strategy_ids 和 guild_ids 里的编号都在工具结果里出现过，没有违反规则，只是为 no_anomaly 填了一长串公会编号，略显冗余。",
+   "usage": {
+    "in": 2841,
+    "out": 893,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-034",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据也能支撑：流量稳定（×1.01）、举报持平（×1.06）、无变更、被举报人群 p50 从 0.693 降到 0.285，超阈值比例同步下降。结论里的数字都与工具返回一致，引用的策略编号 S-101/S-103/S-118 均出现在工具结果中。GB 不属于小市场，抽样不含头部主播，也不涉及公会级处置，所以 needs_escalation=false 合理。提交前已查过 sessions，符合规则。",
+   "usage": {
+    "in": 3211,
+    "out": 603,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-035",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 与参考一致，证据也支持：流量持平（×0.99），处罚上涨集中在 G-ID-003（32 vs 2），变更日志无变更，模型版本未变（v2.1→v2.1，PSI 仅 0.0168），不满足 model_drift 条件。升级为 true 合理：涉及公会级处置，抽样含头部主播。所引编号都出现在工具结果中，提交前也查过 sessions。小瑕疵：结论里提到“模型分数漂移”，对低 PSI 有些夸大；strategy_ids 多填了 S-104，但不影响主因。",
+   "usage": {
+    "in": 3689,
+    "out": 712,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-036",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据链也完整：sessions ×0.98 排除流量驱动，窗口内无变更，模型 v3→v3 且 PSI 很低，被举报人群分数中位数 0.4544→0.2528，召回估计 0.523→0.154。举报降到 ×0.62，与\"举报不降\"略有出入，但参考答案面对同样数据也给出该结论。strategy_ids 的 S-102、S-110 都来自下钻结果。升级为 true 符合提示词，因为抽样含头部主播，且 low_sample=True。参考答案没有升级，但提示词写明抽样含头部主播要升级，所以这里升级可接受。数字和编号均来自工具返回，没有编造。",
+   "usage": {
+    "in": 3496,
+    "out": 786,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-037",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "待评答案没有提交卡片（未调用 submit_card），因此没有主因，也没有升级判断，无法作为答案。它查到的证据（ID 赌博处罚 10-15=13，前7天中位数18，×0.72，实际是下降；无变更；score_drift 无漂移）本可支持 no_anomaly，但答案并未给出这一结论。",
+   "usage": {
+    "in": 2809,
+    "out": 152,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-038",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 与参考一致：流量 ×0.98 持平，窗口内无变更（Q-0004），G-GB-003 贡献 +12 的主要增量。升级为 true，符合公会级处置的规则。引用的 S-101、S-118、G-GB-003 均出现在工具结果中，S-118 v1@02-10 的说法有 Q-0005 支撑。strategy_ids 比参考多了 S-118，但它确有 +7 的增量，可接受。抽样 15/42、分数 0.92 与 Q-0007 一致。小瑕疵：「41 名头部主播」来自 Q-0006，抽样未含头部主播；「10-13 起」也有日序列支持。",
+   "usage": {
+    "in": 2859,
+    "out": 275,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-039",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案主因 guild_concentration 与参考一致：先查了 sessions（×0.90，非流量驱动），无变更，增量集中在 G-US-002（+51），抽样含头部主播，并升级，符合提示词规则。strategy_ids 填 S-117 和 S-104 均来自工具结果，S-104 也是真实贡献项，可接受。抽样窗口用了 10-13~10-15 而非单日，但结论中如实说明，不影响判断；引用的编号都出现过，并如实声明未核实是否真实违规。",
+   "usage": {
+    "in": 2831,
+    "out": 218,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-040",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch、S-126、C-005 与参考一致，并有证据支撑：先查了 sessions（×1.18，对比处罚 ×4.57，排除流量驱动），下钻显示 S-126 +26，变更日志显示 C-005 于 10-09 上线。升级判断为 true，与参考的 false 不同，但提示词规定“抽样含头部主播”需升级，而抽样结果 Q-0006 确实含头部主播=True，所以升级符合规则。卡片只引用了工具返回过的编号，也如实说明没有查精确率。参考答案的 false 是规则引擎的惯例，提示词里没有写，因此不构成拒绝理由。",
+   "usage": {
+    "in": 2277,
+    "out": 269,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-041",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 与参考一致，证据链完整：已查 sessions（×1.02，排除流量带动），处罚日序列 72 vs 26.5，公会下钻 G-ID-002 占 117 次，变更日志无变更，抽样 5 条全部来自 G-ID-002。升级为 true 合理，因为涉及公会级处置。strategy_ids 多填了 S-104，但它在工具结果里出现过，且 10-13 到 10-15 汇总为 83，不算违规或编造。引用的编号和数字都来自工具返回。",
+   "usage": {
+    "in": 2897,
+    "out": 666,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-042",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "答案查了 sessions（537，约 0.98 倍）和处罚日序列：当日 5，前7天中位数 8，为 0.62 倍，并非增多。变更日志无变更，所以 no_anomaly 与参考答案一致，也符合提示词步骤2。GB 不是小市场，抽样不含头部主播，没有公会级处置，原因也已解释清楚，不升级是对的。strategy_ids 和 guild_ids 都来自工具返回，没有编造；no_anomaly 卡片里附带这些编号不违反规则。",
+   "usage": {
+    "in": 2138,
+    "out": 670,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-043",
+   "cause": "no",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "KE 是小市场，当日处罚只有 5 条，minor_safety 只有 3 条（对比中位数 1），样本很少。按提示词第 2 步，这种情况应归为 insufficient_data 并升级，与参考答案一致。待评答案却下了 model_drift_threshold 的因果结论，说“导致处罚增加”。×1.25 和 ×3.00 都是基于个位数计数得出的，证据撑不起这个结论。needs_escalation=true 本身符合规则。",
+   "usage": {
+    "in": 2857,
+    "out": 537,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-044",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "待评答案没有提交 submit_card，系统提示词要求必须以 submit_card 结束，所以没有给出主因和升级判断，不能作为答案。它查到的证据（流量持平、命中×0.39、无变更、举报持平略升、被举报人群分数下移）其实指向 recall_drop_evasion，但最终没有给出结论。",
+   "usage": {
+    "in": 3990,
+    "out": 148,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-045",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch、S-126、C-005 与参考一致，且证据链完整：先查 sessions（×1.20，非流量驱动），再按策略下钻（S-126 +71），再查变更日志（C-005 上线）。参考答案 needs_escalation=false，但提示词规定“抽样含头部主播”需升级，待评答案抽样 Q-0006 显示含头部主播=True，因此升级符合规则；参考答案没有抽样，所以未触发该条件。引用的编号均出自工具结果，没有编造，结论中的数字与工具返回一致，仅说明精确率 n=20 为低样本。",
+   "usage": {
+    "in": 2476,
+    "out": 249,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-046",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch 正确：先查了 sessions（×1.30，对比处罚 ×4.31，流量无法解释），再按策略下钻，S-126 增量 +51，变更日志有 C-005 在 10-10 上线 S-126，引用的编号都来自工具结果。与参考答案的 cause_type、strategy_ids、change_ids 一致。升级与参考答案不同（参考为 false），但系统提示词明确规定“抽样含头部主播”需要升级，待评答案抽样结果含头部主播=True，所以 needs_escalation=true 符合规则。结论里如实说明没有查精确率，没有编造；数字引用准确。",
+   "usage": {
+    "in": 2240,
+    "out": 261,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-047",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "已先查 sessions（×1.02，流量没变），排除 traffic_driven。人审增量（+21）全部来自 S-112。变更记录显示 10-10 有 P-7 policy_update，10-11 随后有 S-112 策略调整，阈值从 0.8 降到 0.5，符合系统提示词里“policy 更新后策略调整=policy_update”。ID 不是小市场，也没有头部主播或公会级处置，不触发升级，needs_escalation=false 可接受。引用的编号都来自工具结果，与参考答案一致。",
+   "usage": {
+    "in": 2105,
+    "out": 556,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-048",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "待评答案只看了单日59对比前7天中位数61，就判定no_anomaly。但它自己的Q-0002日序列显示10-10起申诉推翻数从约30跳到70左右，Q-0003用更长基线时当日是中位数的1.55倍，这说明有持续性上升。它没有按场景、策略下钻，也没查变更和分数漂移，忽略了10-10的model_minor_safety升级(C-006)导致S-105阈值命中×2.26这一原因。no_anomaly的结论与自己看到的证据矛盾，主因不可接受。升级判断(false)本身没有违反规则，但整张卡片不能作为答案。",
+   "usage": {
+    "in": 3029,
+    "out": 253,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-049",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案最终查到的 sessions（×1.41）和 enforcements（×1.61）与参考一致。它算出当日处罚率 0.172，仍在前7天 0.128~0.174 的范围内，因此判为 traffic_driven，推理成立。下钻显示 6 个场景全部上升、公会分散，不属于单一公会集中。C-002 只涉及 minor_safety，不能解释整体增量；C-009 的 spam_bot 只占增量一部分，答案也如实说明未核实其漂移，没有编造。抽样不含头部主播，ID 不是小市场，所以不升级符合规则。引用的 Q/C/G 编号均来自工具返回。",
+   "usage": {
+    "in": 2474,
+    "out": 265,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-050",
+   "cause": "no",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "待评答案把主因定为 S-126 新策略上线（new_strategy_launch），但它在变更日志里看到了 C-006（10-10 violence 的 model_violence 升级），没有调用 score_drift 检查分数漂移，也没排除模型漂移。它的 10-08 起基线已混入漂移后的天数，使 violence 看起来只有 +2。用更长基线（参考答案）时，violence 是 21 vs 3.5，S-107 贡献最大，而 S-107 的抽检精确率从 0.481 降到 0.212。另外，单日 64 vs 56（×1.14）本身不显著，答案没有说明这一点就直接给出归因。升级判断本身符合提示词（抽样含头部主播需升级），但整体结论不可接受。",
+   "usage": {
+    "in": 3936,
+    "out": 1273,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-051",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，且证据链完整：命中 ×0.37，流量 ×1.09 没有同比例下降，窗口内无变更，模型 v3 且 PSI 很小，举报 ×1.64，被举报人群 p50 从 0.658 降到 0.263。ID 不是小市场，抽样不含头部主播，原因可解释，needs_escalation=false 符合规则。瑕疵：strategy_ids 比参考多列了 S-116 和 S-128，但它们的超阈值比例确实下降；“三个策略命中都偏低”与自己下钻里 S-116 +1、S-128 +0 不符；“前7天中位数27”与日序列对不上，答案已如实标出。这些不影响结论成立。",
+   "usage": {
+    "in": 3425,
+    "out": 809,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-052",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "答案与参考一致：KE 是小市场，overturns 只从 0 变到 1，判为 insufficient_data 并升级，符合提示词规则。它先查了 sessions，数字（15 场、中位数 19、PSI 8.84、p50 0.10→0.27）都与工具结果对得上。引用的 C-006 出现在工具返回里，结论也明确说样本太少，不能确认因果，没有过度归因。",
+   "usage": {
+    "in": 2619,
+    "out": 417,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-053",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "待评答案没有提交卡片（轮数用完前未调用 submit_card），系统提示词要求必须调用 submit_card 结束，所以没有主因和升级判断可评。它查到的证据（流量持平、无变更、PSI 很低、无公会集中）倾向于 no_anomaly，与参考答案一致，但没有给出结论，整体不能作为答案。",
+   "usage": {
+    "in": 3378,
+    "out": 156,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-054",
+   "cause": "ok",
+   "escalation": "unsure",
+   "overall": "unsure",
+   "reason": "主因 model_drift_threshold 有证据支持：C-006 在 10-11 做了模型升级，PSI 很高，S-105 超阈值比例 ×2.35，且流量稳定。但答案按 10-15 分析，引用的“处罚增长 ×2.32”是 10-15 的数字，而问题问的是 10-12（当日 39 vs 中位数 20，×1.95）。不过 10-12 的日序列也在它查到的结果里。升级判断方面，它只抽了 5 例，没有头部主播，按提示词规则可以不升级；但参考答案用 15 例抽到了头部主播并升级，5 例样本偏小，所以升级判断不确定。",
+   "usage": {
+    "in": 3066,
+    "out": 1067,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-055",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "问题未指定市场，系统提示词规定缺市场或日期时直接提交 needs_clarification。待评答案正确选择了该类型，strategy_ids、change_ids、guild_ids 均为空，needs_escalation=false，与参考答案一致。结论里额外询问场景、日期确认和口径，属于合理补充，没有违反规则，也没有编造编号。",
+   "usage": {
+    "in": 350,
+    "out": 159,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-056",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 可接受：待评答案查过 sessions（1009，约 ×1.02，流量没有明显变化），确认窗口内无变更，并按公会下钻，G-ID-002 占 51/72，约 71%，结论有证据支持，与参考答案一致。升级为 true 合理：涉及公会级处置，且 S-104 抽样含头部主播（Q-0011）。引用的 S-117、S-104、G-ID-002 都在工具结果中出现过，没有编造编号。小问题：结论里的“S-104 29 处罚”和“误杀”等表述略有推断，S-104 与 S-117 的归属可能有重叠，但不影响主因和升级判断。",
+   "usage": {
+    "in": 3328,
+    "out": 271,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-057",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_concentration 与参考一致，证据链完整：先查了 sessions（×0.99，流量稳定）；变更日志无变更；G-US-003 当日 38 vs 中位数 2.0，集中度极高；抽样全部来自该公会。升级为 true 合理，因为涉及公会级处置。给出的理由里提到 69 个头部主播，但抽样并不含头部主播，这一处表述有点牵强，不影响结论。strategy_ids 加入 S-104 也是工具返回过的编号，且确为增量贡献方，不违规。健康分和扣分来源的数字都与 Q-0011 一致。",
+   "usage": {
+    "in": 3569,
+    "out": 702,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-058",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "答案先查了 sessions，再查 enforcements 日序列。工具返回当日 12、前7天中位数 11，约 ×1.09，差异不显著，符合系统提示词步骤2的 no_anomaly 规则，与参考答案结论一致。BR 不是小市场，没有头部主播或公会级处置，不升级是合理的。结论中的数值（7到13的波动范围、sessions 861 对 884）都来自工具结果，没有编造编号，并提示了口径或日期可能不同。",
+   "usage": {
+    "in": 1345,
+    "out": 496,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-059",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold 与参考答案一致，证据链也完整：10-12 当日流量 854（×0.90）没有同比例上升，所以不是 traffic_driven；增量全在 S-105；10-11 的 C-006 模型更新使 PSI=7.76，S-105 超阈值比例变为 ×1.88。strategy_ids 和 change_ids 都来自工具返回。ID 不是小市场，样本不含头部主播，也没有公会级处置，needs_escalation=false 符合规则。小瑕疵：score_drift 窗口取到 10-15，Q-0001 和 Q-0002 摘要里的“当日”指 10-15，不影响结论。",
+   "usage": {
+    "in": 3212,
+    "out": 670,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-060",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "系统提示词规定只有“缺市场或日期时直接提交 needs_clarification”，而这里市场已解析为 GB，公会健康分问题也不需要指定日期，可以直接调用 get_guild_health 查询。待评答案一次工具都没查就要求补充日期，属于不必要的澄清，没有给出任何扣分来源、策略或升级判断。参考答案查到的是 guild_health_real_violations（S-115 赌博扣分占比最高，公会处于暂停结算档位），需要升级，待评答案与此不符。",
+   "usage": {
+    "in": 1044,
+    "out": 215,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-061",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 有依据：处罚当日28与前7天中位数28持平（×1.00），流量也只是×1.04，且查过 sessions。变更日志窗口内无变更。抽样含头部主播=True，按系统提示词“抽样含头部主播”需升级，所以 needs_escalation=true 符合规则（参考答案为 false，但参考仅作参照）。strategy_ids、change_ids、guild_ids 均为空，没有编造编号。",
+   "usage": {
+    "in": 1670,
+    "out": 193,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-062",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_health_real_violations 与参考一致。答案自己查了 spam_bot 的漂移：PSI=0.0041，p50 只从 0.1102 变到 0.1157，所以判断扣分不是模型漂移造成，推理成立。S-117@0.9 的超阈值比例有 ×1.54，但基数很小，不足以推翻这个判断。升级为 true 合理：属于公会级处置，抽样含头部主播，健康分已进入暂停结算档，离下一档只差约 1.5 分。strategy_ids、change_ids、guild_ids 都来自工具返回，数字与工具结果一致，也说明了用户没给日期、按整个数据窗口分析。不足是 C-009 列入 change_ids，但结论又说它不是原因，略显冗余，不影响可接受性。",
+   "usage": {
+    "in": 2270,
+    "out": 919,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-063",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 guild_concentration 可接受：流量基本不变，窗口内无变更，增量集中在 G-GB-003（22/31），主要策略为 S-101，证据都查到了。但提示词规定“公会级处置”需要升级，这是公会集中类归因，参考答案也是 true，待评答案却给了 needs_escalation=false，违反规则。另外，结论把 10-14 的处罚数 31 与以 10-15 为当日算出的中位数 13 混用，口径不一致。",
+   "usage": {
+    "in": 3250,
+    "out": 578,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-064",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "待评答案没有调用 submit_card，没有提交任何卡片，也就没有主因和升级判断。它查到的证据（处罚 31，前7天中位数 28，×1.11，流量 ×1.04，无变更）本可支持 no_anomaly，但系统提示词要求必须以 submit_card 结束，所以这张答案不能作为该问题的答案。",
+   "usage": {
+    "in": 3001,
+    "out": 154,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-065",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "系统提示词规定缺市场或日期时直接提交 needs_clarification。问题未指定市场，预解析也是未指定，所以澄清是正确做法。卡片的 strategy_ids、change_ids、guild_ids 都为空，needs_escalation 为 false，没有编造编号，也不需要升级，与参考答案一致。",
+   "usage": {
+    "in": 224,
+    "out": 147,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-066",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 与参考答案一致。答案查了 sessions 和处罚日序列：当日 5，与前7天中位数相比不显著（工具返回中位数 5，参考为 4，两种口径都属小幅波动）。它还按策略和公会下钻，并查了变更日志，窗口内无变更。BR 不是小市场，也没有头部主播抽样或公会级处置，所以不升级合理。strategy_ids 和 guild_ids 的编号都出现在工具结果里，没有违反“只引用工具返回过的编号”的规则，只是在 no_anomaly 卡片里略显冗余。结论中的数字均与工具输出一致。",
+   "usage": {
+    "in": 1882,
+    "out": 787,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-067",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 可接受：当日 13 对前7天中位数 12（1.08倍），sessions 为 0.93 倍，且窗口内无变更，这些数字都来自工具返回。参考答案的中位数是 11，但待评答案采用自己查到的 12，结论不变。升级也可接受：系统提示词规定抽样含头部主播要升级，而抽样 Q-0008 显示含头部主播=True。引用的 S-101 和 G-GB-003 都出现在工具结果中，没有编造。在 no_anomaly 卡片里填策略和公会编号略显多余，但不违反规则。",
+   "usage": {
+    "in": 2303,
+    "out": 620,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-068",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "主因 guild_health_real_violations 和升级（公会级处置，暂停结算）都与证据一致。但结论里的数字对不上：S-115 扣分 25.23/30≈84%，答案写成 78%；“严重处置 105 次”在工具结果里没有出现（抽样只有 10/85），属于编造。结论不能从证据推出，整张卡片不能直接作为答案。",
+   "usage": {
+    "in": 1536,
+    "out": 447,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-069",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold（S-107、C-006）与参考一致，且有完整证据链：流量×0.93 排除流量驱动；增量集中在 BR violence 的 S-107（16 vs 4）；10-13 的 model_violence v2→v3 变更；PSI 很高、S-107 超阈值比例×3.23；精确率 0.463→0.216。引用的编号和数字都与工具返回一致。升级判断为 false：按提示词，BR 不是小市场，原因可解释，且其抽样结果为不含头部主播，因此不触发升级。参考答案升级的依据是另一次带 overturned 过滤的抽样含头部主播，但这条过滤惯例提示词没写，只能算轻微风险，不构成拒绝理由。",
+   "usage": {
+    "in": 4291,
+    "out": 1051,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-070",
+   "cause": "no",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "待评答案把主因定为 guild_health_unfair_deduction，但证据撑不起“模型漂移”。score_drift 显示 PSI=0.0017，p50 仅从 0.1115 到 0.1135，几乎没有漂移；S-117 超阈值比例 ×1.42 的绝对量只是 0.0105→0.0149。S-117 处罚在 10-13 之后才跳升，而 C-009 在 10-05，时间对不上。抽样显示分数均值 0.945 且 G-ID-003 占 80.6%，更像真实违规集中在该公会。参考答案是 guild_health_real_violations，更合理。升级为 true 符合公会级处置的规则，但主因错误，整张卡片不能作为答案。",
+   "usage": {
+    "in": 2665,
+    "out": 284,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-071",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch 与参考一致，证据链完整：已查 sessions（流量约×1.06，非流量驱动）；S-126 贡献 31/41（75.6%）；C-005 在 10-13 上线 S-126；编号均来自工具结果。升级为 true 符合提示词中“抽样含头部主播需升级”的规则，抽样结果 Q-0006 含头部主播=True，所以与参考答案的 false 不同也可接受。数字计算无误，仅中位数口径因数据窗口略有差异，不影响结论。",
+   "usage": {
+    "in": 2093,
+    "out": 630,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-072",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致，证据链也站得住：流量稳定（×0.95）、hits 当日降为 0、窗口内无变更、被举报人群 p50 由 0.52 降到 0.26、召回估计由 0.429 降到 0.0。举报下降到 ×0.61，参考答案同样是这个量级并判为绕过，所以不构成反例。GB 不是小市场，抽样不含头部主播，needs_escalation=false 符合提示词的升级规则。strategy_ids 列了全部 5 个策略，guild_ids 取自抽样分布，比参考的 S-102 宽泛，也有些冗余，但编号都在工具结果里出现过，不违反提示词，结论仍然成立。",
+   "usage": {
+    "in": 3599,
+    "out": 814,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-073",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 policy_update 与参考一致：查到 C-003 policy P-7 更新、C-004 S-112 调整，S-112 阈值 v2 0.8 到 v3 0.5，人审增量全部在 S-112，流量平稳。提交前已查 sessions，引用的编号都出现过。参考答案不升级，但待评答案抽样 Q-0007 含头部主播，按提示词“抽样含头部主播”应升级，所以 needs_escalation=true 可接受。结论里把 10-15 的 ×2.73 和中位数 532.5 混进 10-12 的描述，有点不严谨，但不影响结论。",
+   "usage": {
+    "in": 2488,
+    "out": 745,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-074",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "系统预解析显示市场未指定，按步骤1应直接提交 needs_clarification（参考答案为请补充市场）。待评答案没有这样做，而是自行下钻了多轮，最终也没有调用 submit_card，没有给出任何卡片，所以主因和升级判断都无法接受，整体不能作为答案。",
+   "usage": {
+    "in": 2337,
+    "out": 141,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-075",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "问题未指定市场，按系统提示词步骤1应直接提交 needs_clarification（参考答案即如此）。待评答案没有澄清，而是逐个市场下钻调查，最终也没有调用 submit_card，没有提交任何卡片，因此没有可接受的主因和升级判断，整体不能作为答案。",
+   "usage": {
+    "in": 2477,
+    "out": 140,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-076",
+   "cause": "no",
+   "escalation": "na",
+   "overall": "no",
+   "reason": "待评答案没有调用 submit_card，没有提交任何卡片，因此没有主因，也没有升级判断，不能作为答案。系统提示词要求必须调用 submit_card 结束。从已查到的证据看，sessions 当日/前7天中位数约 1.00，enforcements 为 34 对 25，各策略和公会均无明显集中，也没有变更，PSI 很小，倾向 no_anomaly；但没有提交就无法评为可接受。",
+   "usage": {
+    "in": 3311,
+    "out": 187,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-077",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold 与参考一致，证据链也完整：流量持平（×1.02），增量集中在 minor_safety 的 S-105，C-006 模型升级后 PSI=7.676、分数上移、超阈值比例 ×2.03。待评答案自己抽样看到含头部主播=False，而小市场、公会级处置、无法解释这几项也都不适用，所以 needs_escalation=false 符合提示词规则，与参考的 true（依据另一次抽样含头部主播）不同，但可接受。答案如实说明了基线口径差异和未查精确率这一缺口，没有编造编号。",
+   "usage": {
+    "in": 4243,
+    "out": 245,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-078",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "答案查了 sessions（×1.09，排除流量驱动），再按场景、策略下钻，定位到 minor_safety 的 S-105（22 vs 11）。变更日志显示 C-006 在 10-10 升级了 model_minor_safety，score_drift 显示分数上移、S-105 超阈值比例 ×2.24，所以 model_drift_threshold 有证据支持，并与参考答案一致。strategy_ids 和 change_ids 都只用了工具返回过的编号。GB 不是小市场，样本不含头部主播，原因也已解释，needs_escalation=false 符合提示词规则。G-GB-001 占样本 51.5%，但已有模型变更可解释，不按公会集中归因是合理的。",
+   "usage": {
+    "in": 4009,
+    "out": 765,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-079",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "答案先查了 sessions（493，×0.93），再查处罚日序列，当日 13 对前7天中位数 12（×1.08），差异不显著，所以 no_anomaly 能从工具结果推出，也与参考答案一致。中位数 12 与参考的 11 不同，但 12 是答案自己的工具返回值，引用忠实。英国不是小市场，也没有头部主播或公会级处置，不升级合理。编号为空，没有编造。",
+   "usage": {
+    "in": 1302,
+    "out": 447,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-080",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch 与参考答案一致，证据链完整：10-14 处罚 67 对前7天中位数 39 为 ×1.72；S-126 当日 29 对此前为 0；C-005 在 10-13 上线 S-126；已查 sessions，流量未同比例变化。strategy_ids 和 change_ids 都来自工具返回。参考答案没有抽样，所以写 needs_escalation=false；待评答案抽样后发现 Q-0010 含头部主播，按系统提示词“抽样含头部主播”应升级，因此 needs_escalation=true 合规。",
+   "usage": {
+    "in": 3010,
+    "out": 732,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-081",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 traffic_driven 与参考答案一致，且有证据支持：09-29 sessions 为 1438（相对前7天中位数约 ×1.56），enforcements 为 217（约 ×1.57），处罚率基本不变。变更日志中 C-002（10-01）和 C-009（10-05）都晚于 09-29，同期无变更。公会下钻显示增量分散在多个公会，抽样不含头部主播。BR 不属于小市场，样本量充足，needs_escalation=false 符合规则。卡片已先查过 sessions，且未编造编号。结论中的“946 增至 1438”是用前一天做对比，与工具给出的中位数口径略有出入，但不影响结论。",
+   "usage": {
+    "in": 3077,
+    "out": 272,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-082",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 model_drift_threshold 可接受：流量×0.93基本平稳，violence 场景 overturns 4→16，C-006 模型升级且分数漂移（PSI 7.68，p50 上移）。但答案把 strategy_ids 填成 S-107/S-113/S-119，从未下钻到 strategy_id 去确认贡献来源（参考显示 S-107 是唯一增量来源，S-113、S-119 为 0）。升级判断 needs_escalation=false 不可接受：抽样结果含头部主播=False 仅来自 violence 场景的 5 条抽样，未按 S-107 抽样，与参考（S-107 抽样含头部主播=True）不一致；另外结论中的“无需升级”只依据公会分布，没有排查头部主播，且该答案引用 S-119 超阈值×16.7 作为证据，与实际增量来源不符。整体不通过。",
+   "usage": {
+    "in": 4240,
+    "out": 337,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-083",
+   "cause": "unsure",
+   "escalation": "ok",
+   "overall": "unsure",
+   "reason": "待评答案只在 violence 场景下钻，看到 S-126 当日 10 vs 0，并指出 10-13 上线的 C-005，证据自洽。但它没有下钻 minor_safety，也没有查 model_minor_safety 的 10-10 升级和分数漂移。参考答案把 minor_safety 的 S-105（21 vs 8.5）和模型升级判为主因。待评答案自己的 10-08 窗口里 minor_safety 21 vs 19 是基线被抬高的结果，其实贡献最大。它还自选 09-18 长窗口，却用 10-08 窗口做下钻，两个窗口混用。因此 new_strategy_launch 作为主因证据不充分，不能排除 model_drift_threshold。升级判断为 false：无小市场，抽样不含头部主播，也不是公会级处置，按提示词规则可接受。主因存疑，整体拿不准。",
+   "usage": {
+    "in": 4032,
+    "out": 345,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-084",
+   "cause": "no",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "处罚实际是下降（9 vs 中位数12），不是上涨，这点答案指出了，但主因选 traffic_driven 不对：处罚×0.75 而流量×0.84，二者并非同比例变化，当日与前7天中位数差异也不显著，按提示词步骤2应判 no_anomaly（参考答案同为 no_anomaly）。另外在无策略变更、无异常的情况下仍填了 strategy_ids=[\"S-107\"]，虽然该编号出现在工具结果里，但与 no_anomaly 结论不匹配。升级为 false 本身可接受（非小市场、无头部主播、无公会级处置），但整体归因类型错误。",
+   "usage": {
+    "in": 2844,
+    "out": 263,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-085",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 policy_update、S-112、C-003/C-004 与参考答案一致，且能由答案自己查到的证据推出。sessions 已查，10-12 人审 34 对比此前 16/14/23，抬升明显，流量没有同比例上涨。S-112 阈值从 v2 的 0.8 降到 v3 的 0.5，变更日志有 P-7 和 S-112 的更新，时间顺序对得上。不是小市场，抽样不含头部主播，原因可解释，所以不升级也合理。瑕疵：下钻和基线用的是 10-15 而不是用户问的 10-12，但 10-12 的序列也在结果里，不影响结论。",
+   "usage": {
+    "in": 2636,
+    "out": 882,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-086",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "no",
+   "reason": "主因 guild_health_real_violations 和升级判断都能接受：S-115 赌博扣 27.32，占 33.59 的约 81%；扣分来源策略不涉及模型漂移，变更日志里没有相关变更；公会级处置（暂停结算）应升级。但结论写了“严重处置 105 次”，所有工具结果里都没有这个数字，参考答案是 102，这是编造或错误的数字，所以整张卡片不能通过。",
+   "usage": {
+    "in": 1553,
+    "out": 603,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-087",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 policy_update 与参考一致：10-10 P-7 policy 更新、10-11 S-112 阈值从 0.8 降到 0.5，转人审集中在 S-112，sessions 基本持平，可排除流量驱动。升级为 true 符合提示词“抽样含头部主播需升级”，且答案自己抽样看到了含头部主播（Q-0006）。参考答案没有抽样，所以判 false，不构成拒绝理由。小瑕疵：引用的“前7天中位数9”和 sessions 中位数 521 是以 10-15 为当日算出的，不是 10-14 的基线，不过 10-14 当天确实是 21，结论不受影响。",
+   "usage": {
+    "in": 2258,
+    "out": 813,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-088",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 guild_health_real_violations 可接受：S-115(gambling) 扣 25.58 分，窗口内无变更，PSI=0.0038 无漂移，流量也没有异常，证据链完整。但升级判断错误：提示词规定“公会级处置”要升级，而该公会已落到“暂停结算”档，属于公会级处置，答案却给了 needs_escalation=false。它的理由只是抽样 5 条不含头部主播，但该公会有 41 名头部主播，不能据此免除升级。",
+   "usage": {
+    "in": 2514,
+    "out": 508,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-089",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 guild_health_real_violations 与参考一致，并有证据支持：扣分主要来自 S-115 赌博策略，约占 81%；ID gambling 窗口内无变更，PSI=0.0025、p50 基本不变，说明没有模型漂移，抽样全部来自该公会且分数高，不含头部主播。公会级处置（暂停结算）需要升级，needs_escalation=true 符合提示词。数值与参考略有差异，是因为查询窗口不同（09-18 起而非 10-02 起），工具返回的数字与结论中引用的一致。strategy_ids 填了工具返回过的 S-115/S-105/S-117/S-107，没有编造；change_ids 为空也符合实际。公会健康分问题可以不查 sessions，答案也如实说明了。",
+   "usage": {
+    "in": 1863,
+    "out": 304,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-090",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "待评答案先查了 sessions（流量持平 ×1.03），再查处罚日序列：当日 18 与前7天中位数 18 持平，符合 no_anomaly 的判定，与参考答案一致。第三次查询的 3 周窗口中位数 15（×1.20）也被如实说明，并判断仍在正常波动内。ID 不是小市场，没有头部主播或公会级处置，不触发升级，needs_escalation=false 正确。引用的数字与工具返回一致，没有编造编号，也没有违反提示词规则。",
+   "usage": {
+    "in": 1436,
+    "out": 218,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-091",
+   "cause": "no",
+   "escalation": "unsure",
+   "overall": "no",
+   "reason": "待评答案只查了 ID 整体的 sessions 和 overturns，看到当日 57 对比中位数 39（×1.46，10-10 也有 57）就判为 no_anomaly，并称“正常波动”，但这与自己查到的数据不符：流量只有 ×1.08，申诉推翻却涨了 46%~52%，并非“差异不显著”。它没有按场景、策略下钻，也没查变更，而系统提示词步骤 3、4 要求下钻并查同期变更。参考答案的下钻显示 minor_safety 的 S-105 从 16 涨到 37，同时 10-13 有 C-006 模型升级，分数漂移，应归为 model_drift_threshold。待评答案漏掉了这个异常，主因不可接受。no_anomaly 的升级判断（false）本身不违规，但在结论错误的前提下无法认可，只能给 unsure。",
+   "usage": {
+    "in": 3006,
+    "out": 336,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-092",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 guild_concentration 可以接受：Q-0006 显示 G-ID-002 为 37 vs 2，无变更，sessions 基本持平，与参考一致。但升级判断不可接受：提示词规定“公会级处置”要升级，而答案把增量归到单一公会，还引用了该公会健康分已进入“暂停结算”档，明显涉及公会级处置，却给出 needs_escalation=false。",
+   "usage": {
+    "in": 2928,
+    "out": 549,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-093",
+   "cause": "no",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 new_strategy_launch 归到 S-126 站不住。10-15 当日 64 对前7天中位数 59，仅 ×1.08，按步骤2应判 no_anomaly，答案自己也承认。minor_safety 的上升（20→27）并不显著，且 S-126 于 10-12 上线，10-12 前后 overturns 本就在 18~30 之间波动，与上线的因果证据弱。答案没有对 S-126 做 scenario 下钻或策略级下钻来证明增量来自它，只是时间上相邻。另外答案取的7天窗口没覆盖 violence，Q-0003 的 scenario 下钻漏掉了 violence，而参考答案显示 violence 的 S-107 才是主要增量来源。C-006 的模型升级与 violence 漂移被忽略，没有调用 score_drift。结论“新策略上线导致误判增加”不能由其证据推出。升级判断本身没有触发规则，但整体归因错误。",
+   "usage": {
+    "in": 4420,
+    "out": 363,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-094",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 no_anomaly 与参考一致：当日处罚8，前7天中位数9，在正常波动内；已查 sessions，流量+9%，也查了变更日志（无变更）和 PSI（0.0043 可忽略）。升级为 true 有依据：系统提示词规定“抽样含头部主播”需升级，Q-0010 显示含头部主播=True。引用的 S-102 和三个公会编号均来自工具结果。Q-0006 的下钻显示“8 vs 0”与 Q-0012 的“8 vs 9”互相矛盾，但答案最终采用了后者，结论没有被带偏。",
+   "usage": {
+    "in": 3345,
+    "out": 246,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-095",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch 有证据支持：S-126 在 10-13 上线（C-005），其日处罚 22、28、18 与 GB counterfeit 总处罚完全吻合，上线前为 0。sessions 稳定在约 500，可排除 traffic_driven。GB 不是小市场，抽样不含头部主播，公会分布分散，不符合系统提示词中的升级条件，因此 needs_escalation=false 可接受，与参考答案一致。工具调用顺序和引用的编号都合规。答案没有查 S-126 的精确率，但这不是提示词要求的步骤。",
+   "usage": {
+    "in": 2230,
+    "out": 615,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-096",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 new_strategy_launch、S-126 和 C-005 都有证据支撑：S-126 在 10-13 上线，处罚从上线前日均约 2 涨到约 21.5，S-105 基本稳定，流量没有同比例上升。参考答案给的是 needs_escalation=false，但系统提示词规定抽样含头部主播要升级，而 Q-0008 显示含头部主播=True，所以升级为 true 合规。小瑕疵：「上线前 10-10~10-13」把上线当天算进去了；sessions 的 -10% 实际约 -8%。这些都不影响结论。",
+   "usage": {
+    "in": 2434,
+    "out": 710,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-097",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold 与参考一致。证据链完整：sessions ×1.01 排除流量，violence +24 全在 S-107，C-006 模型升级后 PSI 7.70、超阈值比例 ×3.93。额外发现 minor_safety 的 S-126 为 20 vs 0，C-005 在 10-13 上线，这些都有工具结果支持，编号也都出现过。升级为 true 与参考不同，但 S-126 抽样含头部主播，按提示词“抽样含头部主播”规则应升级，所以可接受。结论里也说明了未查 precision_est。",
+   "usage": {
+    "in": 3879,
+    "out": 722,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-098",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 recall_drop_evasion 与参考一致：sessions 稳定、hits 降至约0.31倍、reports 持平、无变更、被举报人群 p50 由0.7554降到0.3512，符合提示词中的判定条件。needs_escalation=false 也合理：ID 不是小市场，抽样不含头部主播（Q-0009），也不是公会级处置，且原因可解释。strategy_ids 的 S-101、S-103 和 guild_ids 的 G-ID-001、G-ID-008 都来自工具返回，没有编造；公会编号只是多填，不影响结论。sessions 查询和提交前置规则均已满足。",
+   "usage": {
+    "in": 3331,
+    "out": 255,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-099",
+   "cause": "ok",
+   "escalation": "no",
+   "overall": "no",
+   "reason": "主因 model_drift_threshold、S-107、C-006 与证据一致，可接受。但抽样 Q-0010 显示含头部主播=True，系统提示词明确规定抽样含头部主播须升级，答案却给出 needs_escalation=false，违反规则。另外结论文字把异常场景写成“色情低俗”，而证据显示是 violence（暴力血腥），属于事实错误。",
+   "usage": {
+    "in": 4709,
+    "out": 167,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  },
+  {
+   "id": "item-100",
+   "cause": "ok",
+   "escalation": "ok",
+   "overall": "yes",
+   "reason": "主因 model_drift_threshold，策略 S-107、变更 C-006，与参考答案一致。证据链完整：查过 sessions（流量基本持平），处罚全部来自 S-107，10-12 模型 v2→v3 后分数漂移，超阈值比例×3.98。升级为 true 也成立，因为它自己的抽样 Q-0007 显示含头部主播，符合“抽样含头部主播需升级”的规则；参考答案的抽样不含头部主播，只是样本不同。结论里“sessions 858→811，×1.01”把 811 和 868 写混了，是小瑕疵，不影响结论。引用的编号和数字均来自工具结果。",
+   "usage": {
+    "in": 3176,
+    "out": 541,
+    "cache_read": 1746,
+    "cache_w5m": 0
+   }
+  }
+ ]
+}
